@@ -1,0 +1,41 @@
+开始 2026-12-08 03:07:21  并行=4  上限=21600s
+Linux 37b90b7f0d2b 5.13.0-30-generic #33~20.04.1-Ubuntu SMP Mon Feb 7 14:25:10 UTC 2022 x86_64 x86_64 x86_64 GNU/Linux
+80
+               total        used        free      shared  buff/cache   available
+Mem:             251          35          77           0         140         216
+*** This is NuSMV 2.5.4 (compiled on Fri Oct 28 13:47:30 UTC 2011)
+2026-12-08 03:07:21 开始 input theta1
+2026-12-08 03:07:21 开始 input theta2
+2026-12-08 03:07:21 开始 input theta3
+2026-12-08 03:07:21 开始 input theta4
+2026-12-08 03:07:22 结束 input theta1: theta1 INVARSPEC true 0.52  峰值内存(KB): 25752
+2026-12-08 03:07:22 开始 input theta5
+2026-12-08 05:33:38 结束 input theta3: theta3 INVARSPEC false 8777.4  峰值内存(KB): 399096
+2026-12-08 05:33:38 开始 input theta6
+2026-12-08 05:47:42 结束 input theta2: theta2 INVARSPEC true 9621.14  峰值内存(KB): 467996
+2026-12-08 05:47:42 开始 state theta1
+2026-12-08 05:47:43 结束 state theta1: theta1 INVARSPEC true 0.96  峰值内存(KB): 28356
+2026-12-08 05:47:43 开始 state theta2
+2026-12-08 09:07:21 结束 input theta4: theta4 CTLSPEC timeout 21600.21  峰值内存(KB): 658428
+2026-12-08 09:07:21 开始 state theta3
+2026-12-08 09:07:22 结束 input theta5: theta5 CTLSPEC timeout 21600.19  峰值内存(KB): 658416
+2026-12-08 09:07:22 开始 state theta4
+2026-12-08 11:17:53 结束 state theta3: theta3 INVARSPEC false 7831.8  峰值内存(KB): 453992
+2026-12-08 11:17:53 开始 state theta5
+2026-12-08 11:33:39 结束 input theta6: theta6 CTLSPEC timeout 21600.15  峰值内存(KB): 702668
+2026-12-08 11:33:39 开始 state theta6
+2026-12-08 11:47:43 结束 state theta2: theta2 INVARSPEC timeout 21600.16  峰值内存(KB): 716348
+2026-12-08 15:07:22 结束 state theta4: theta4 CTLSPEC timeout 21600.16  峰值内存(KB): 715836
+2026-12-08 16:17:18 结束 state theta5: KeyboardInterrupt  峰值内存(KB): 716060
+2026-12-08 16:17:18 结束 state theta6: KeyboardInterrupt  峰值内存(KB): 715904
+开始 2026-12-08 16:21:58  并行=2  上限=21600s
+Linux 37b90b7f0d2b 5.13.0-30-generic #33~20.04.1-Ubuntu SMP Mon Feb 7 14:25:10 UTC 2022 x86_64 x86_64 x86_64 GNU/Linux
+80
+               total        used        free      shared  buff/cache   available
+Mem:             251          26          82           0         144         225
+*** This is NuSMV 2.5.4 (compiled on Fri Oct 28 13:47:30 UTC 2011)
+2026-12-08 16:21:58 开始 state theta5
+2026-12-08 16:21:58 开始 state theta6
+2026-12-08 22:21:58 结束 state theta6: theta6 CTLSPEC timeout 21600.16  峰值内存(KB): 716028
+2026-12-08 22:21:58 结束 state theta5: theta5 CTLSPEC timeout 21600.16  峰值内存(KB): 716060
+全部结束 2026-12-08 22:21:58

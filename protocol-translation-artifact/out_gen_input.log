@@ -1,0 +1,5 @@
+Properties: 3 LTL, 3 CTL (replace)
+IR:          /root/project/protocol-translation-artifact/out/gen/dccp1/dccp1.ir.json
+SMV:         /root/project/protocol-translation-artifact/out/gen/dccp1/dccp1.smv
+Verify IR:   /root/project/protocol-translation-artifact/out/gen/dccp1/dccp1.verify.ir.json
+Verify SMV:  /root/project/protocol-translation-artifact/out/gen/dccp1/dccp1.verify.smv

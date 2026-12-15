@@ -1,0 +1,72 @@
+
+(Spin Version 6.5.2 -- 6 December 2019)
+	+ Partial Order Reduction
+	+ Compression
+
+Full statespace search for:
+	never claim         	+ (phi2)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	+ (fairness enabled)
+	invalid end states	- (disabled by never claim)
+
+State-vector 108 byte, depth reached 615, errors: 0
+     1772 states, stored (4272 visited)
+     3144 states, matched
+     7416 transitions (= visited+matched)
+        3 atomic steps
+hash conflicts:         5 (resolved)
+
+Stats on memory usage (in Megabytes):
+    0.243	equivalent memory usage for states (stored*(State-vector + overhead))
+    0.320	actual memory usage for states
+    8.000	memory used for hash table (-w20)
+    5.341	memory used for DFS stack (-m100000)
+   13.634	total actual memory usage
+
+
+nr of templates: [ 0:globals 1:chans 2:procs ]
+collapse counts: [ 0:517 2:10 3:56 4:2 5:55 ]
+unreached in proctype Network
+	m.pml:42, state 12, "-end-"
+	(1 of 12 states)
+unreached in proctype TCP
+	m.pml:75, state 26, "rcv?SYN"
+	m.pml:75, state 27, "snd!ACK"
+	m.pml:115, state 67, "state[i] = -(1)"
+	m.pml:116, state 68, "-end-"
+	(4 of 68 states)
+unreached in init
+	(0 of 7 states)
+unreached in claim phi2
+	_spin_nvr.tmp:88, state 170, "(((state[0]==9)&&(state[1]==9)))"
+	_spin_nvr.tmp:92, state 175, "(((state[0]==9)&&(state[1]==8)))"
+	_spin_nvr.tmp:100, state 185, "(((state[0]==9)&&(state[1]==6)))"
+	_spin_nvr.tmp:112, state 200, "(((state[0]==9)&&(state[1]==3)))"
+	_spin_nvr.tmp:124, state 215, "(((state[0]==8)&&(state[1]==9)))"
+	_spin_nvr.tmp:132, state 225, "(((state[0]==8)&&(state[1]==7)))"
+	_spin_nvr.tmp:136, state 230, "(((state[0]==8)&&(state[1]==6)))"
+	_spin_nvr.tmp:148, state 245, "(((state[0]==8)&&(state[1]==3)))"
+	_spin_nvr.tmp:164, state 265, "(((state[0]==7)&&(state[1]==8)))"
+	_spin_nvr.tmp:168, state 270, "(((state[0]==7)&&(state[1]==7)))"
+	_spin_nvr.tmp:176, state 280, "(((state[0]==7)&&(state[1]==5)))"
+	_spin_nvr.tmp:184, state 290, "(((state[0]==7)&&(state[1]==3)))"
+	_spin_nvr.tmp:192, state 300, "(((state[0]==7)&&(state[1]==10)))"
+	_spin_nvr.tmp:196, state 305, "(((state[0]==6)&&(state[1]==9)))"
+	_spin_nvr.tmp:200, state 310, "(((state[0]==6)&&(state[1]==8)))"
+	_spin_nvr.tmp:208, state 320, "(((state[0]==6)&&(state[1]==6)))"
+	_spin_nvr.tmp:220, state 335, "(((state[0]==6)&&(state[1]==3)))"
+	_spin_nvr.tmp:240, state 360, "(((state[0]==5)&&(state[1]==7)))"
+	_spin_nvr.tmp:300, state 435, "(((state[0]==4)&&(state[1]==10)))"
+	_spin_nvr.tmp:304, state 440, "(((state[0]==3)&&(state[1]==9)))"
+	_spin_nvr.tmp:308, state 445, "(((state[0]==3)&&(state[1]==8)))"
+	_spin_nvr.tmp:312, state 450, "(((state[0]==3)&&(state[1]==7)))"
+	_spin_nvr.tmp:316, state 455, "(((state[0]==3)&&(state[1]==6)))"
+	_spin_nvr.tmp:336, state 480, "(((state[0]==3)&&(state[1]==10)))"
+	_spin_nvr.tmp:384, state 540, "(((state[0]==10)&&(state[1]==7)))"
+	_spin_nvr.tmp:396, state 555, "(((state[0]==10)&&(state[1]==4)))"
+	_spin_nvr.tmp:400, state 560, "(((state[0]==10)&&(state[1]==3)))"
+	_spin_nvr.tmp:410, state 573, "-end-"
+	(28 of 573 states)
+
+pan: elapsed time 0.01 seconds
+warning: only one claim defined, -N ignored

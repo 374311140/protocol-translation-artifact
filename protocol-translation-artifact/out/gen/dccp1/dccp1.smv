@@ -1,0 +1,1502 @@
+-- Generated from normalized IR using explicit bounded FIFO channels.
+-- Each IR edge commits atomically; split blocking sequences when interleaving matters.
+MODULE main
+IVAR
+  step : {ACT_0, ACT_1, ACT_2, ACT_3, ACT_4, ACT_5, ACT_6, ACT_7, ACT_8, ACT_9, ACT_10, ACT_11, ACT_12, ACT_13, ACT_14, ACT_15, ACT_16, ACT_17, ACT_18, ACT_19, ACT_20, ACT_21, ACT_22, ACT_23, ACT_24, ACT_25, ACT_26, ACT_27, ACT_28, ACT_29, ACT_30, ACT_31, ACT_32, ACT_33, ACT_34, ACT_35, ACT_36, ACT_37, ACT_38, ACT_39, ACT_40, ACT_41, ACT_42, ACT_43, ACT_44, ACT_45, ACT_46, ACT_47, ACT_48, ACT_49, ACT_50, ACT_51, ACT_52, ACT_53, ACT_54, ACT_55, ACT_56, ACT_57, ACT_58, ACT_59, ACT_60, ACT_61, ACT_62, ACT_63, ACT_64, ACT_65, ACT_66, ACT_67, ACT_68, ACT_69, ACT_70, ACT_71, ACT_72, ACT_73, ACT_74, ACT_75, ACT_76, ACT_77, ACT_78, ACT_79, ACT_80, ACT_81, ACT_82, ACT_83, ACT_84, ACT_85, ACT_86, ACT_87, ACT_88, ACT_89, ACT_90, ACT_91, ACT_92, ACT_93, ACT_94, ACT_95, ACT_96, ACT_97, ACT_98, ACT_99, ACT_100, ACT_101, ACT_102, ACT_103, ACT_104, ACT_105, ACT_106, ACT_107, ACT_108, ACT_109, ACT_110, ACT_111, ACT_112, ACT_113, ACT_114, ACT_115, ACT_116, ACT_117, ACT_118, ACT_119, ACT_120, ACT_121, ACT_122, ACT_123, ACT_124, ACT_125, ACT_126, ACT_127, ACT_128, ACT_129, ACT_130, ACT_131, ACT_132, ACT_133, ACT_134, ACT_135, ACT_136, ACT_137, ACT_138, ACT_139, ACT_140, ACT_141, ACT_142, ACT_143, ACT_144, ACT_145, ACT_146, ACT_147, ACT_148, ACT_149, ACT_150, ACT_151, ACT_152, ACT_153, ACT_154, ACT_155, ACT_156, ACT_157, ACT_158, ACT_159, ACT_160, ACT_161, ACT_162, ACT_163, ACT_164, ACT_165, ACT_166, ACT_167, ACT_168, ACT_169, ACT_170, ACT_171, ACT_172, ACT_173, ACT_174, ACT_175, ACT_176, ACT_177, ACT_178, ACT_179, ACT_180, ACT_181, ACT_182, ACT_183, ACT_184, ACT_185, ACT_186, ACT_187, ACT_188, ACT_189, ACT_190, ACT_191, ACT_192, ACT_193, ACT_194, ACT_195, ACT_196, ACT_197, ACT_198, ACT_199, ACT_200, ACT_201, ACT_202, ACT_203, ACT_204, ACT_205, ACT_206, ACT_207, ACT_208, ACT_209, ACT_210, ACT_211, ACT_212, ACT_213, ACT_214, ACT_215, ACT_216, ACT_217, ACT_218, ACT_219, ACT_220, ACT_221, ACT_222, ACT_223, ACT_224, ACT_225, ACT_226, ACT_227, ACT_228, ACT_229, ACT_230, ACT_231, ACT_232, ACT_233, ACT_234, ACT_235, ACT_236, ACT_237, ACT_238, ACT_239, ACT_240, ACT_241, ACT_242, ACT_243, ACT_244, ACT_245, ACT_246, ACT_247, ACT_248, ACT_249, ACT_250, ACT_251, ACT_252, ACT_253, ACT_254, ACT_255, ACT_256, ACT_257, ACT_258, ACT_259, ACT_260, ACT_261, ACT_262, ACT_263, ACT_264, ACT_265, ACT_266, ACT_267, ACT_268, ACT_269, ACT_270, ACT_271, ACT_272, ACT_273, ACT_274, ACT_275, ACT_276, ACT_277, ACT_278, ACT_279, ACT_280, ACT_281, ACT_282, ACT_283, ACT_284, ACT_285, ACT_286, ACT_287, ACT_288, ACT_289, ACT_290, ACT_291, IDLE};
+VAR
+  last_proc : {NONE, P_Network, P_DCCP_AtoN, P_DCCP_BtoN};
+  AtoN_len : 0..1;
+  AtoN_0 : {EMPTY, M_DCCP_REQUEST, M_DCCP_RESPONSE, M_DCCP_DATA, M_DCCP_ACK, M_DCCP_DATAACK, M_DCCP_CLOSEREQ, M_DCCP_CLOSE, M_DCCP_RESET, M_DCCP_SYNC, M_DCCP_SYNCACK};
+  NtoA_len : 0..1;
+  NtoA_0 : {EMPTY, M_DCCP_REQUEST, M_DCCP_RESPONSE, M_DCCP_DATA, M_DCCP_ACK, M_DCCP_DATAACK, M_DCCP_CLOSEREQ, M_DCCP_CLOSE, M_DCCP_RESET, M_DCCP_SYNC, M_DCCP_SYNCACK};
+  BtoN_len : 0..1;
+  BtoN_0 : {EMPTY, M_DCCP_REQUEST, M_DCCP_RESPONSE, M_DCCP_DATA, M_DCCP_ACK, M_DCCP_DATAACK, M_DCCP_CLOSEREQ, M_DCCP_CLOSE, M_DCCP_RESET, M_DCCP_SYNC, M_DCCP_SYNCACK};
+  NtoB_len : 0..1;
+  NtoB_0 : {EMPTY, M_DCCP_REQUEST, M_DCCP_RESPONSE, M_DCCP_DATA, M_DCCP_ACK, M_DCCP_DATAACK, M_DCCP_CLOSEREQ, M_DCCP_CLOSE, M_DCCP_RESET, M_DCCP_SYNC, M_DCCP_SYNCACK};
+  Network_s : {ST___entry_Network, ST___nested_if_Network_1, ST___nested_if_Network_2};
+  DCCP_AtoN_s : {ST_CLOSED, ST_LISTEN, ST_REQUEST, ST_RESPOND, ST_PARTOPEN, ST_OPEN, ST_CLOSEREQ, ST_CLOSING, ST_TIMEWAIT, ST___entry_DCCP, ST___nested_if_DCCP_3, ST___nested_join_DCCP_4, ST___choice_DCCP_AtoN_CLOSED_1, ST___choice_DCCP_AtoN_REQUEST_14, ST___choice_DCCP_AtoN_RESPOND_26, ST___micro_DCCP_AtoN_4_0, ST___micro_DCCP_AtoN_6_0, ST___micro_DCCP_AtoN_7_0, ST___micro_DCCP_AtoN_8_0, ST___micro_DCCP_AtoN_9_0, ST___micro_DCCP_AtoN_10_0, ST___micro_DCCP_AtoN_11_0, ST___micro_DCCP_AtoN_12_0, ST___micro_DCCP_AtoN_13_0, ST___micro_DCCP_AtoN_16_0, ST___micro_DCCP_AtoN_18_0, ST___micro_DCCP_AtoN_19_0, ST___micro_DCCP_AtoN_20_0, ST___micro_DCCP_AtoN_21_0, ST___micro_DCCP_AtoN_22_0, ST___micro_DCCP_AtoN_23_0, ST___micro_DCCP_AtoN_24_0, ST___micro_DCCP_AtoN_25_0, ST___micro_DCCP_AtoN_31_0, ST___micro_DCCP_AtoN_32_0, ST___micro_DCCP_AtoN_33_0, ST___micro_DCCP_AtoN_34_0, ST___micro_DCCP_AtoN_35_0, ST___micro_DCCP_AtoN_37_0, ST___micro_DCCP_AtoN_45_0, ST___micro_DCCP_AtoN_46_0, ST___micro_DCCP_AtoN_49_0, ST___micro_DCCP_AtoN_50_0, ST___micro_DCCP_AtoN_52_0, ST___micro_DCCP_AtoN_53_0, ST___micro_DCCP_AtoN_55_0, ST___micro_DCCP_AtoN_62_0, ST___micro_DCCP_AtoN_63_0, ST___micro_DCCP_AtoN_64_0, ST___micro_DCCP_AtoN_65_0, ST___micro_DCCP_AtoN_67_0, ST___micro_DCCP_AtoN_68_0, ST___micro_DCCP_AtoN_70_0, ST___micro_DCCP_AtoN_72_0, ST___micro_DCCP_AtoN_78_0, ST___micro_DCCP_AtoN_79_0, ST___micro_DCCP_AtoN_80_0, ST___micro_DCCP_AtoN_85_0, ST___micro_DCCP_AtoN_90_0, ST___micro_DCCP_AtoN_91_0, ST___micro_DCCP_AtoN_92_0};
+  DCCP_BtoN_s : {ST_CLOSED, ST_LISTEN, ST_REQUEST, ST_RESPOND, ST_PARTOPEN, ST_OPEN, ST_CLOSEREQ, ST_CLOSING, ST_TIMEWAIT, ST___entry_DCCP, ST___nested_if_DCCP_3, ST___nested_join_DCCP_4, ST___choice_DCCP_BtoN_CLOSED_1, ST___choice_DCCP_BtoN_REQUEST_14, ST___choice_DCCP_BtoN_RESPOND_26, ST___micro_DCCP_BtoN_4_0, ST___micro_DCCP_BtoN_6_0, ST___micro_DCCP_BtoN_7_0, ST___micro_DCCP_BtoN_8_0, ST___micro_DCCP_BtoN_9_0, ST___micro_DCCP_BtoN_10_0, ST___micro_DCCP_BtoN_11_0, ST___micro_DCCP_BtoN_12_0, ST___micro_DCCP_BtoN_13_0, ST___micro_DCCP_BtoN_16_0, ST___micro_DCCP_BtoN_18_0, ST___micro_DCCP_BtoN_19_0, ST___micro_DCCP_BtoN_20_0, ST___micro_DCCP_BtoN_21_0, ST___micro_DCCP_BtoN_22_0, ST___micro_DCCP_BtoN_23_0, ST___micro_DCCP_BtoN_24_0, ST___micro_DCCP_BtoN_25_0, ST___micro_DCCP_BtoN_31_0, ST___micro_DCCP_BtoN_32_0, ST___micro_DCCP_BtoN_33_0, ST___micro_DCCP_BtoN_34_0, ST___micro_DCCP_BtoN_35_0, ST___micro_DCCP_BtoN_37_0, ST___micro_DCCP_BtoN_45_0, ST___micro_DCCP_BtoN_46_0, ST___micro_DCCP_BtoN_49_0, ST___micro_DCCP_BtoN_50_0, ST___micro_DCCP_BtoN_52_0, ST___micro_DCCP_BtoN_53_0, ST___micro_DCCP_BtoN_55_0, ST___micro_DCCP_BtoN_62_0, ST___micro_DCCP_BtoN_63_0, ST___micro_DCCP_BtoN_64_0, ST___micro_DCCP_BtoN_65_0, ST___micro_DCCP_BtoN_67_0, ST___micro_DCCP_BtoN_68_0, ST___micro_DCCP_BtoN_70_0, ST___micro_DCCP_BtoN_72_0, ST___micro_DCCP_BtoN_78_0, ST___micro_DCCP_BtoN_79_0, ST___micro_DCCP_BtoN_80_0, ST___micro_DCCP_BtoN_85_0, ST___micro_DCCP_BtoN_90_0, ST___micro_DCCP_BtoN_91_0, ST___micro_DCCP_BtoN_92_0};
+  Network_msg : {EMPTY, M_DCCP_REQUEST, M_DCCP_RESPONSE, M_DCCP_DATA, M_DCCP_ACK, M_DCCP_DATAACK, M_DCCP_CLOSEREQ, M_DCCP_CLOSE, M_DCCP_RESET, M_DCCP_SYNC, M_DCCP_SYNCACK};
+  DCCP_AtoN_I_am_active : boolean;
+  DCCP_AtoN_i : 0..2;
+  DCCP_BtoN_I_am_active : boolean;
+  DCCP_BtoN_i : 0..2;
+DEFINE
+  enabled_ACT_0 := Network_s = ST___entry_Network & AtoN_len > 0;
+  enabled_ACT_1 := Network_s = ST___nested_if_Network_1 & NtoB_len < 1;
+  enabled_ACT_2 := (Network_s = ST___nested_if_Network_1) & !((Network_s = ST___nested_if_Network_1 & NtoB_len < 1));
+  enabled_ACT_3 := Network_s = ST___entry_Network & BtoN_len > 0;
+  enabled_ACT_4 := Network_s = ST___nested_if_Network_2 & NtoA_len < 1;
+  enabled_ACT_5 := (Network_s = ST___nested_if_Network_2) & !((Network_s = ST___nested_if_Network_2 & NtoA_len < 1));
+  enabled_ACT_6 := DCCP_AtoN_s = ST___entry_DCCP;
+  enabled_ACT_7 := DCCP_AtoN_s = ST_CLOSED;
+  enabled_ACT_8 := DCCP_AtoN_s = ST___choice_DCCP_AtoN_CLOSED_1;
+  enabled_ACT_9 := DCCP_AtoN_s = ST___choice_DCCP_AtoN_CLOSED_1 & AtoN_len < 1;
+  enabled_ACT_10 := DCCP_AtoN_s = ST_LISTEN & NtoA_len > 0 & NtoA_0 = M_DCCP_REQUEST;
+  enabled_ACT_11 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_4_0 & AtoN_len < 1;
+  enabled_ACT_12 := DCCP_AtoN_s = ST_LISTEN & NtoA_len > 0 & NtoA_0 = M_DCCP_RESET;
+  enabled_ACT_13 := DCCP_AtoN_s = ST_LISTEN & NtoA_len > 0 & NtoA_0 = M_DCCP_RESPONSE;
+  enabled_ACT_14 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_6_0 & AtoN_len < 1;
+  enabled_ACT_15 := DCCP_AtoN_s = ST_LISTEN & NtoA_len > 0 & NtoA_0 = M_DCCP_DATA;
+  enabled_ACT_16 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_7_0 & AtoN_len < 1;
+  enabled_ACT_17 := DCCP_AtoN_s = ST_LISTEN & NtoA_len > 0 & NtoA_0 = M_DCCP_ACK;
+  enabled_ACT_18 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_8_0 & AtoN_len < 1;
+  enabled_ACT_19 := DCCP_AtoN_s = ST_LISTEN & NtoA_len > 0 & NtoA_0 = M_DCCP_DATAACK;
+  enabled_ACT_20 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_9_0 & AtoN_len < 1;
+  enabled_ACT_21 := DCCP_AtoN_s = ST_LISTEN & NtoA_len > 0 & NtoA_0 = M_DCCP_CLOSEREQ;
+  enabled_ACT_22 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_10_0 & AtoN_len < 1;
+  enabled_ACT_23 := DCCP_AtoN_s = ST_LISTEN & NtoA_len > 0 & NtoA_0 = M_DCCP_CLOSE;
+  enabled_ACT_24 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_11_0 & AtoN_len < 1;
+  enabled_ACT_25 := DCCP_AtoN_s = ST_LISTEN & NtoA_len > 0 & NtoA_0 = M_DCCP_SYNC;
+  enabled_ACT_26 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_12_0 & AtoN_len < 1;
+  enabled_ACT_27 := DCCP_AtoN_s = ST_LISTEN & NtoA_len > 0 & NtoA_0 = M_DCCP_SYNCACK;
+  enabled_ACT_28 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_13_0 & AtoN_len < 1;
+  enabled_ACT_30 := DCCP_AtoN_s = ST_REQUEST;
+  enabled_ACT_31 := DCCP_AtoN_s = ST___choice_DCCP_AtoN_REQUEST_14 & NtoA_len > 0 & NtoA_0 = M_DCCP_RESPONSE;
+  enabled_ACT_32 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_16_0 & AtoN_len < 1;
+  enabled_ACT_33 := DCCP_AtoN_s = ST___choice_DCCP_AtoN_REQUEST_14 & NtoA_len > 0 & NtoA_0 = M_DCCP_RESET;
+  enabled_ACT_34 := DCCP_AtoN_s = ST___choice_DCCP_AtoN_REQUEST_14 & NtoA_len > 0 & NtoA_0 = M_DCCP_SYNC;
+  enabled_ACT_35 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_18_0 & AtoN_len < 1;
+  enabled_ACT_36 := DCCP_AtoN_s = ST___choice_DCCP_AtoN_REQUEST_14 & NtoA_len > 0 & NtoA_0 = M_DCCP_REQUEST;
+  enabled_ACT_37 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_19_0 & AtoN_len < 1;
+  enabled_ACT_38 := DCCP_AtoN_s = ST___choice_DCCP_AtoN_REQUEST_14 & NtoA_len > 0 & NtoA_0 = M_DCCP_DATA;
+  enabled_ACT_39 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_20_0 & AtoN_len < 1;
+  enabled_ACT_40 := DCCP_AtoN_s = ST___choice_DCCP_AtoN_REQUEST_14 & NtoA_len > 0 & NtoA_0 = M_DCCP_ACK;
+  enabled_ACT_41 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_21_0 & AtoN_len < 1;
+  enabled_ACT_42 := DCCP_AtoN_s = ST___choice_DCCP_AtoN_REQUEST_14 & NtoA_len > 0 & NtoA_0 = M_DCCP_DATAACK;
+  enabled_ACT_43 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_22_0 & AtoN_len < 1;
+  enabled_ACT_44 := DCCP_AtoN_s = ST___choice_DCCP_AtoN_REQUEST_14 & NtoA_len > 0 & NtoA_0 = M_DCCP_CLOSEREQ;
+  enabled_ACT_45 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_23_0 & AtoN_len < 1;
+  enabled_ACT_46 := DCCP_AtoN_s = ST___choice_DCCP_AtoN_REQUEST_14 & NtoA_len > 0 & NtoA_0 = M_DCCP_CLOSE;
+  enabled_ACT_47 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_24_0 & AtoN_len < 1;
+  enabled_ACT_48 := DCCP_AtoN_s = ST___choice_DCCP_AtoN_REQUEST_14 & NtoA_len > 0 & NtoA_0 = M_DCCP_SYNCACK;
+  enabled_ACT_49 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_25_0 & AtoN_len < 1;
+  enabled_ACT_50 := DCCP_AtoN_s = ST___choice_DCCP_AtoN_REQUEST_14 & AtoN_len < 1;
+  enabled_ACT_52 := DCCP_AtoN_s = ST_RESPOND;
+  enabled_ACT_53 := DCCP_AtoN_s = ST___choice_DCCP_AtoN_RESPOND_26 & NtoA_len > 0 & NtoA_0 = M_DCCP_ACK;
+  enabled_ACT_54 := DCCP_AtoN_s = ST___choice_DCCP_AtoN_RESPOND_26 & NtoA_len > 0 & NtoA_0 = M_DCCP_DATAACK;
+  enabled_ACT_55 := DCCP_AtoN_s = ST___choice_DCCP_AtoN_RESPOND_26 & NtoA_len > 0 & NtoA_0 = M_DCCP_REQUEST;
+  enabled_ACT_56 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_31_0 & AtoN_len < 1;
+  enabled_ACT_57 := DCCP_AtoN_s = ST___choice_DCCP_AtoN_RESPOND_26 & NtoA_len > 0 & NtoA_0 = M_DCCP_DATA;
+  enabled_ACT_58 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_32_0 & AtoN_len < 1;
+  enabled_ACT_59 := DCCP_AtoN_s = ST___choice_DCCP_AtoN_RESPOND_26 & NtoA_len > 0 & NtoA_0 = M_DCCP_RESPONSE;
+  enabled_ACT_60 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_33_0 & AtoN_len < 1;
+  enabled_ACT_61 := DCCP_AtoN_s = ST___choice_DCCP_AtoN_RESPOND_26 & NtoA_len > 0 & NtoA_0 = M_DCCP_CLOSEREQ;
+  enabled_ACT_62 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_34_0 & AtoN_len < 1;
+  enabled_ACT_63 := DCCP_AtoN_s = ST___choice_DCCP_AtoN_RESPOND_26 & NtoA_len > 0 & NtoA_0 = M_DCCP_CLOSE;
+  enabled_ACT_64 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_35_0 & AtoN_len < 1;
+  enabled_ACT_65 := DCCP_AtoN_s = ST___choice_DCCP_AtoN_RESPOND_26 & NtoA_len > 0 & NtoA_0 = M_DCCP_RESET;
+  enabled_ACT_66 := DCCP_AtoN_s = ST___choice_DCCP_AtoN_RESPOND_26 & NtoA_len > 0 & NtoA_0 = M_DCCP_SYNC;
+  enabled_ACT_67 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_37_0 & AtoN_len < 1;
+  enabled_ACT_68 := DCCP_AtoN_s = ST___choice_DCCP_AtoN_RESPOND_26 & NtoA_len > 0 & NtoA_0 = M_DCCP_SYNCACK;
+  enabled_ACT_70 := DCCP_AtoN_s = ST___nested_if_DCCP_3 & AtoN_len < 1;
+  enabled_ACT_71 := DCCP_AtoN_s = ST___nested_if_DCCP_3;
+  enabled_ACT_72 := DCCP_AtoN_s = ST___nested_join_DCCP_4;
+  enabled_ACT_73 := DCCP_AtoN_s = ST___choice_DCCP_AtoN_RESPOND_26 & AtoN_len < 1;
+  enabled_ACT_74 := DCCP_AtoN_s = ST___choice_DCCP_AtoN_RESPOND_26 & AtoN_len < 1;
+  enabled_ACT_75 := DCCP_AtoN_s = ST_PARTOPEN & NtoA_len > 0 & NtoA_0 = M_DCCP_DATA;
+  enabled_ACT_76 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_45_0 & AtoN_len < 1;
+  enabled_ACT_77 := DCCP_AtoN_s = ST_PARTOPEN & NtoA_len > 0 & NtoA_0 = M_DCCP_DATAACK;
+  enabled_ACT_78 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_46_0 & AtoN_len < 1;
+  enabled_ACT_79 := DCCP_AtoN_s = ST_PARTOPEN & AtoN_len < 1;
+  enabled_ACT_81 := DCCP_AtoN_s = ST_PARTOPEN & NtoA_len > 0 & NtoA_0 = M_DCCP_CLOSEREQ;
+  enabled_ACT_82 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_49_0 & AtoN_len < 1;
+  enabled_ACT_83 := DCCP_AtoN_s = ST_PARTOPEN & NtoA_len > 0 & NtoA_0 = M_DCCP_CLOSE;
+  enabled_ACT_84 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_50_0 & AtoN_len < 1;
+  enabled_ACT_85 := DCCP_AtoN_s = ST_PARTOPEN & NtoA_len > 0 & NtoA_0 = M_DCCP_ACK;
+  enabled_ACT_86 := DCCP_AtoN_s = ST_PARTOPEN & NtoA_len > 0 & NtoA_0 = M_DCCP_RESPONSE;
+  enabled_ACT_87 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_52_0 & AtoN_len < 1;
+  enabled_ACT_88 := DCCP_AtoN_s = ST_PARTOPEN & NtoA_len > 0 & NtoA_0 = M_DCCP_REQUEST;
+  enabled_ACT_89 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_53_0 & AtoN_len < 1;
+  enabled_ACT_90 := DCCP_AtoN_s = ST_PARTOPEN & NtoA_len > 0 & NtoA_0 = M_DCCP_RESET;
+  enabled_ACT_91 := DCCP_AtoN_s = ST_PARTOPEN & NtoA_len > 0 & NtoA_0 = M_DCCP_SYNC;
+  enabled_ACT_92 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_55_0 & AtoN_len < 1;
+  enabled_ACT_93 := DCCP_AtoN_s = ST_PARTOPEN & NtoA_len > 0 & NtoA_0 = M_DCCP_SYNCACK;
+  enabled_ACT_94 := DCCP_AtoN_s = ST_OPEN & AtoN_len < 1;
+  enabled_ACT_95 := DCCP_AtoN_s = ST_OPEN & AtoN_len < 1;
+  enabled_ACT_96 := DCCP_AtoN_s = ST_OPEN & NtoA_len > 0 & NtoA_0 = M_DCCP_ACK;
+  enabled_ACT_97 := DCCP_AtoN_s = ST_OPEN & NtoA_len > 0 & NtoA_0 = M_DCCP_DATA;
+  enabled_ACT_98 := DCCP_AtoN_s = ST_OPEN & NtoA_len > 0 & NtoA_0 = M_DCCP_DATAACK;
+  enabled_ACT_99 := DCCP_AtoN_s = ST_OPEN & ((DCCP_AtoN_I_am_active = TRUE));
+  enabled_ACT_100 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_62_0 & AtoN_len < 1;
+  enabled_ACT_101 := DCCP_AtoN_s = ST_OPEN & NtoA_len > 0 & NtoA_0 = M_DCCP_CLOSE;
+  enabled_ACT_102 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_63_0 & AtoN_len < 1;
+  enabled_ACT_103 := DCCP_AtoN_s = ST_OPEN & ((DCCP_AtoN_I_am_active = TRUE));
+  enabled_ACT_104 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_64_0 & AtoN_len < 1;
+  enabled_ACT_105 := DCCP_AtoN_s = ST_OPEN & NtoA_len > 0 & NtoA_0 = M_DCCP_CLOSEREQ;
+  enabled_ACT_106 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_65_0 & AtoN_len < 1;
+  enabled_ACT_107 := DCCP_AtoN_s = ST_OPEN;
+  enabled_ACT_108 := DCCP_AtoN_s = ST_OPEN & NtoA_len > 0 & NtoA_0 = M_DCCP_REQUEST;
+  enabled_ACT_109 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_67_0 & AtoN_len < 1;
+  enabled_ACT_110 := DCCP_AtoN_s = ST_OPEN & NtoA_len > 0 & NtoA_0 = M_DCCP_RESPONSE;
+  enabled_ACT_111 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_68_0 & AtoN_len < 1;
+  enabled_ACT_112 := DCCP_AtoN_s = ST_OPEN & NtoA_len > 0 & NtoA_0 = M_DCCP_RESET;
+  enabled_ACT_113 := DCCP_AtoN_s = ST_OPEN & NtoA_len > 0 & NtoA_0 = M_DCCP_SYNC;
+  enabled_ACT_114 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_70_0 & AtoN_len < 1;
+  enabled_ACT_115 := DCCP_AtoN_s = ST_OPEN & NtoA_len > 0 & NtoA_0 = M_DCCP_SYNCACK;
+  enabled_ACT_116 := DCCP_AtoN_s = ST_CLOSEREQ & NtoA_len > 0 & NtoA_0 = M_DCCP_CLOSE;
+  enabled_ACT_117 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_72_0 & AtoN_len < 1;
+  enabled_ACT_118 := DCCP_AtoN_s = ST_CLOSEREQ & NtoA_len > 0 & NtoA_0 = M_DCCP_RESET;
+  enabled_ACT_119 := DCCP_AtoN_s = ST_CLOSEREQ & NtoA_len > 0 & NtoA_0 = M_DCCP_DATA;
+  enabled_ACT_120 := DCCP_AtoN_s = ST_CLOSEREQ & NtoA_len > 0 & NtoA_0 = M_DCCP_DATAACK;
+  enabled_ACT_121 := DCCP_AtoN_s = ST_CLOSEREQ & NtoA_len > 0 & NtoA_0 = M_DCCP_ACK;
+  enabled_ACT_122 := DCCP_AtoN_s = ST_CLOSEREQ & NtoA_len > 0 & NtoA_0 = M_DCCP_CLOSEREQ;
+  enabled_ACT_123 := DCCP_AtoN_s = ST_CLOSEREQ & NtoA_len > 0 & NtoA_0 = M_DCCP_REQUEST;
+  enabled_ACT_124 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_78_0 & AtoN_len < 1;
+  enabled_ACT_125 := DCCP_AtoN_s = ST_CLOSEREQ & NtoA_len > 0 & NtoA_0 = M_DCCP_RESPONSE;
+  enabled_ACT_126 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_79_0 & AtoN_len < 1;
+  enabled_ACT_127 := DCCP_AtoN_s = ST_CLOSEREQ & NtoA_len > 0 & NtoA_0 = M_DCCP_SYNC;
+  enabled_ACT_128 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_80_0 & AtoN_len < 1;
+  enabled_ACT_129 := DCCP_AtoN_s = ST_CLOSEREQ & NtoA_len > 0 & NtoA_0 = M_DCCP_SYNCACK;
+  enabled_ACT_130 := DCCP_AtoN_s = ST_CLOSEREQ & AtoN_len < 1;
+  enabled_ACT_132 := DCCP_AtoN_s = ST_CLOSING & NtoA_len > 0 & NtoA_0 = M_DCCP_RESET;
+  enabled_ACT_133 := DCCP_AtoN_s = ST_CLOSING & NtoA_len > 0 & NtoA_0 = M_DCCP_CLOSE;
+  enabled_ACT_134 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_85_0 & AtoN_len < 1;
+  enabled_ACT_135 := DCCP_AtoN_s = ST_CLOSING & NtoA_len > 0 & NtoA_0 = M_DCCP_DATA;
+  enabled_ACT_136 := DCCP_AtoN_s = ST_CLOSING & NtoA_len > 0 & NtoA_0 = M_DCCP_DATAACK;
+  enabled_ACT_137 := DCCP_AtoN_s = ST_CLOSING & NtoA_len > 0 & NtoA_0 = M_DCCP_ACK;
+  enabled_ACT_138 := DCCP_AtoN_s = ST_CLOSING & NtoA_len > 0 & NtoA_0 = M_DCCP_CLOSEREQ;
+  enabled_ACT_139 := DCCP_AtoN_s = ST_CLOSING & NtoA_len > 0 & NtoA_0 = M_DCCP_REQUEST;
+  enabled_ACT_140 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_90_0 & AtoN_len < 1;
+  enabled_ACT_141 := DCCP_AtoN_s = ST_CLOSING & NtoA_len > 0 & NtoA_0 = M_DCCP_RESPONSE;
+  enabled_ACT_142 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_91_0 & AtoN_len < 1;
+  enabled_ACT_143 := DCCP_AtoN_s = ST_CLOSING & NtoA_len > 0 & NtoA_0 = M_DCCP_SYNC;
+  enabled_ACT_144 := DCCP_AtoN_s = ST___micro_DCCP_AtoN_92_0 & AtoN_len < 1;
+  enabled_ACT_145 := DCCP_AtoN_s = ST_CLOSING & NtoA_len > 0 & NtoA_0 = M_DCCP_SYNCACK;
+  enabled_ACT_146 := DCCP_AtoN_s = ST_CLOSING & AtoN_len < 1;
+  enabled_ACT_148 := DCCP_AtoN_s = ST_TIMEWAIT;
+  enabled_ACT_149 := DCCP_BtoN_s = ST___entry_DCCP;
+  enabled_ACT_150 := DCCP_BtoN_s = ST_CLOSED;
+  enabled_ACT_151 := DCCP_BtoN_s = ST___choice_DCCP_BtoN_CLOSED_1;
+  enabled_ACT_152 := DCCP_BtoN_s = ST___choice_DCCP_BtoN_CLOSED_1 & BtoN_len < 1;
+  enabled_ACT_153 := DCCP_BtoN_s = ST_LISTEN & NtoB_len > 0 & NtoB_0 = M_DCCP_REQUEST;
+  enabled_ACT_154 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_4_0 & BtoN_len < 1;
+  enabled_ACT_155 := DCCP_BtoN_s = ST_LISTEN & NtoB_len > 0 & NtoB_0 = M_DCCP_RESET;
+  enabled_ACT_156 := DCCP_BtoN_s = ST_LISTEN & NtoB_len > 0 & NtoB_0 = M_DCCP_RESPONSE;
+  enabled_ACT_157 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_6_0 & BtoN_len < 1;
+  enabled_ACT_158 := DCCP_BtoN_s = ST_LISTEN & NtoB_len > 0 & NtoB_0 = M_DCCP_DATA;
+  enabled_ACT_159 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_7_0 & BtoN_len < 1;
+  enabled_ACT_160 := DCCP_BtoN_s = ST_LISTEN & NtoB_len > 0 & NtoB_0 = M_DCCP_ACK;
+  enabled_ACT_161 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_8_0 & BtoN_len < 1;
+  enabled_ACT_162 := DCCP_BtoN_s = ST_LISTEN & NtoB_len > 0 & NtoB_0 = M_DCCP_DATAACK;
+  enabled_ACT_163 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_9_0 & BtoN_len < 1;
+  enabled_ACT_164 := DCCP_BtoN_s = ST_LISTEN & NtoB_len > 0 & NtoB_0 = M_DCCP_CLOSEREQ;
+  enabled_ACT_165 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_10_0 & BtoN_len < 1;
+  enabled_ACT_166 := DCCP_BtoN_s = ST_LISTEN & NtoB_len > 0 & NtoB_0 = M_DCCP_CLOSE;
+  enabled_ACT_167 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_11_0 & BtoN_len < 1;
+  enabled_ACT_168 := DCCP_BtoN_s = ST_LISTEN & NtoB_len > 0 & NtoB_0 = M_DCCP_SYNC;
+  enabled_ACT_169 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_12_0 & BtoN_len < 1;
+  enabled_ACT_170 := DCCP_BtoN_s = ST_LISTEN & NtoB_len > 0 & NtoB_0 = M_DCCP_SYNCACK;
+  enabled_ACT_171 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_13_0 & BtoN_len < 1;
+  enabled_ACT_173 := DCCP_BtoN_s = ST_REQUEST;
+  enabled_ACT_174 := DCCP_BtoN_s = ST___choice_DCCP_BtoN_REQUEST_14 & NtoB_len > 0 & NtoB_0 = M_DCCP_RESPONSE;
+  enabled_ACT_175 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_16_0 & BtoN_len < 1;
+  enabled_ACT_176 := DCCP_BtoN_s = ST___choice_DCCP_BtoN_REQUEST_14 & NtoB_len > 0 & NtoB_0 = M_DCCP_RESET;
+  enabled_ACT_177 := DCCP_BtoN_s = ST___choice_DCCP_BtoN_REQUEST_14 & NtoB_len > 0 & NtoB_0 = M_DCCP_SYNC;
+  enabled_ACT_178 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_18_0 & BtoN_len < 1;
+  enabled_ACT_179 := DCCP_BtoN_s = ST___choice_DCCP_BtoN_REQUEST_14 & NtoB_len > 0 & NtoB_0 = M_DCCP_REQUEST;
+  enabled_ACT_180 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_19_0 & BtoN_len < 1;
+  enabled_ACT_181 := DCCP_BtoN_s = ST___choice_DCCP_BtoN_REQUEST_14 & NtoB_len > 0 & NtoB_0 = M_DCCP_DATA;
+  enabled_ACT_182 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_20_0 & BtoN_len < 1;
+  enabled_ACT_183 := DCCP_BtoN_s = ST___choice_DCCP_BtoN_REQUEST_14 & NtoB_len > 0 & NtoB_0 = M_DCCP_ACK;
+  enabled_ACT_184 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_21_0 & BtoN_len < 1;
+  enabled_ACT_185 := DCCP_BtoN_s = ST___choice_DCCP_BtoN_REQUEST_14 & NtoB_len > 0 & NtoB_0 = M_DCCP_DATAACK;
+  enabled_ACT_186 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_22_0 & BtoN_len < 1;
+  enabled_ACT_187 := DCCP_BtoN_s = ST___choice_DCCP_BtoN_REQUEST_14 & NtoB_len > 0 & NtoB_0 = M_DCCP_CLOSEREQ;
+  enabled_ACT_188 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_23_0 & BtoN_len < 1;
+  enabled_ACT_189 := DCCP_BtoN_s = ST___choice_DCCP_BtoN_REQUEST_14 & NtoB_len > 0 & NtoB_0 = M_DCCP_CLOSE;
+  enabled_ACT_190 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_24_0 & BtoN_len < 1;
+  enabled_ACT_191 := DCCP_BtoN_s = ST___choice_DCCP_BtoN_REQUEST_14 & NtoB_len > 0 & NtoB_0 = M_DCCP_SYNCACK;
+  enabled_ACT_192 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_25_0 & BtoN_len < 1;
+  enabled_ACT_193 := DCCP_BtoN_s = ST___choice_DCCP_BtoN_REQUEST_14 & BtoN_len < 1;
+  enabled_ACT_195 := DCCP_BtoN_s = ST_RESPOND;
+  enabled_ACT_196 := DCCP_BtoN_s = ST___choice_DCCP_BtoN_RESPOND_26 & NtoB_len > 0 & NtoB_0 = M_DCCP_ACK;
+  enabled_ACT_197 := DCCP_BtoN_s = ST___choice_DCCP_BtoN_RESPOND_26 & NtoB_len > 0 & NtoB_0 = M_DCCP_DATAACK;
+  enabled_ACT_198 := DCCP_BtoN_s = ST___choice_DCCP_BtoN_RESPOND_26 & NtoB_len > 0 & NtoB_0 = M_DCCP_REQUEST;
+  enabled_ACT_199 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_31_0 & BtoN_len < 1;
+  enabled_ACT_200 := DCCP_BtoN_s = ST___choice_DCCP_BtoN_RESPOND_26 & NtoB_len > 0 & NtoB_0 = M_DCCP_DATA;
+  enabled_ACT_201 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_32_0 & BtoN_len < 1;
+  enabled_ACT_202 := DCCP_BtoN_s = ST___choice_DCCP_BtoN_RESPOND_26 & NtoB_len > 0 & NtoB_0 = M_DCCP_RESPONSE;
+  enabled_ACT_203 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_33_0 & BtoN_len < 1;
+  enabled_ACT_204 := DCCP_BtoN_s = ST___choice_DCCP_BtoN_RESPOND_26 & NtoB_len > 0 & NtoB_0 = M_DCCP_CLOSEREQ;
+  enabled_ACT_205 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_34_0 & BtoN_len < 1;
+  enabled_ACT_206 := DCCP_BtoN_s = ST___choice_DCCP_BtoN_RESPOND_26 & NtoB_len > 0 & NtoB_0 = M_DCCP_CLOSE;
+  enabled_ACT_207 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_35_0 & BtoN_len < 1;
+  enabled_ACT_208 := DCCP_BtoN_s = ST___choice_DCCP_BtoN_RESPOND_26 & NtoB_len > 0 & NtoB_0 = M_DCCP_RESET;
+  enabled_ACT_209 := DCCP_BtoN_s = ST___choice_DCCP_BtoN_RESPOND_26 & NtoB_len > 0 & NtoB_0 = M_DCCP_SYNC;
+  enabled_ACT_210 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_37_0 & BtoN_len < 1;
+  enabled_ACT_211 := DCCP_BtoN_s = ST___choice_DCCP_BtoN_RESPOND_26 & NtoB_len > 0 & NtoB_0 = M_DCCP_SYNCACK;
+  enabled_ACT_213 := DCCP_BtoN_s = ST___nested_if_DCCP_3 & BtoN_len < 1;
+  enabled_ACT_214 := DCCP_BtoN_s = ST___nested_if_DCCP_3;
+  enabled_ACT_215 := DCCP_BtoN_s = ST___nested_join_DCCP_4;
+  enabled_ACT_216 := DCCP_BtoN_s = ST___choice_DCCP_BtoN_RESPOND_26 & BtoN_len < 1;
+  enabled_ACT_217 := DCCP_BtoN_s = ST___choice_DCCP_BtoN_RESPOND_26 & BtoN_len < 1;
+  enabled_ACT_218 := DCCP_BtoN_s = ST_PARTOPEN & NtoB_len > 0 & NtoB_0 = M_DCCP_DATA;
+  enabled_ACT_219 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_45_0 & BtoN_len < 1;
+  enabled_ACT_220 := DCCP_BtoN_s = ST_PARTOPEN & NtoB_len > 0 & NtoB_0 = M_DCCP_DATAACK;
+  enabled_ACT_221 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_46_0 & BtoN_len < 1;
+  enabled_ACT_222 := DCCP_BtoN_s = ST_PARTOPEN & BtoN_len < 1;
+  enabled_ACT_224 := DCCP_BtoN_s = ST_PARTOPEN & NtoB_len > 0 & NtoB_0 = M_DCCP_CLOSEREQ;
+  enabled_ACT_225 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_49_0 & BtoN_len < 1;
+  enabled_ACT_226 := DCCP_BtoN_s = ST_PARTOPEN & NtoB_len > 0 & NtoB_0 = M_DCCP_CLOSE;
+  enabled_ACT_227 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_50_0 & BtoN_len < 1;
+  enabled_ACT_228 := DCCP_BtoN_s = ST_PARTOPEN & NtoB_len > 0 & NtoB_0 = M_DCCP_ACK;
+  enabled_ACT_229 := DCCP_BtoN_s = ST_PARTOPEN & NtoB_len > 0 & NtoB_0 = M_DCCP_RESPONSE;
+  enabled_ACT_230 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_52_0 & BtoN_len < 1;
+  enabled_ACT_231 := DCCP_BtoN_s = ST_PARTOPEN & NtoB_len > 0 & NtoB_0 = M_DCCP_REQUEST;
+  enabled_ACT_232 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_53_0 & BtoN_len < 1;
+  enabled_ACT_233 := DCCP_BtoN_s = ST_PARTOPEN & NtoB_len > 0 & NtoB_0 = M_DCCP_RESET;
+  enabled_ACT_234 := DCCP_BtoN_s = ST_PARTOPEN & NtoB_len > 0 & NtoB_0 = M_DCCP_SYNC;
+  enabled_ACT_235 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_55_0 & BtoN_len < 1;
+  enabled_ACT_236 := DCCP_BtoN_s = ST_PARTOPEN & NtoB_len > 0 & NtoB_0 = M_DCCP_SYNCACK;
+  enabled_ACT_237 := DCCP_BtoN_s = ST_OPEN & BtoN_len < 1;
+  enabled_ACT_238 := DCCP_BtoN_s = ST_OPEN & BtoN_len < 1;
+  enabled_ACT_239 := DCCP_BtoN_s = ST_OPEN & NtoB_len > 0 & NtoB_0 = M_DCCP_ACK;
+  enabled_ACT_240 := DCCP_BtoN_s = ST_OPEN & NtoB_len > 0 & NtoB_0 = M_DCCP_DATA;
+  enabled_ACT_241 := DCCP_BtoN_s = ST_OPEN & NtoB_len > 0 & NtoB_0 = M_DCCP_DATAACK;
+  enabled_ACT_242 := DCCP_BtoN_s = ST_OPEN & ((DCCP_BtoN_I_am_active = TRUE));
+  enabled_ACT_243 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_62_0 & BtoN_len < 1;
+  enabled_ACT_244 := DCCP_BtoN_s = ST_OPEN & NtoB_len > 0 & NtoB_0 = M_DCCP_CLOSE;
+  enabled_ACT_245 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_63_0 & BtoN_len < 1;
+  enabled_ACT_246 := DCCP_BtoN_s = ST_OPEN & ((DCCP_BtoN_I_am_active = TRUE));
+  enabled_ACT_247 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_64_0 & BtoN_len < 1;
+  enabled_ACT_248 := DCCP_BtoN_s = ST_OPEN & NtoB_len > 0 & NtoB_0 = M_DCCP_CLOSEREQ;
+  enabled_ACT_249 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_65_0 & BtoN_len < 1;
+  enabled_ACT_250 := DCCP_BtoN_s = ST_OPEN;
+  enabled_ACT_251 := DCCP_BtoN_s = ST_OPEN & NtoB_len > 0 & NtoB_0 = M_DCCP_REQUEST;
+  enabled_ACT_252 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_67_0 & BtoN_len < 1;
+  enabled_ACT_253 := DCCP_BtoN_s = ST_OPEN & NtoB_len > 0 & NtoB_0 = M_DCCP_RESPONSE;
+  enabled_ACT_254 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_68_0 & BtoN_len < 1;
+  enabled_ACT_255 := DCCP_BtoN_s = ST_OPEN & NtoB_len > 0 & NtoB_0 = M_DCCP_RESET;
+  enabled_ACT_256 := DCCP_BtoN_s = ST_OPEN & NtoB_len > 0 & NtoB_0 = M_DCCP_SYNC;
+  enabled_ACT_257 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_70_0 & BtoN_len < 1;
+  enabled_ACT_258 := DCCP_BtoN_s = ST_OPEN & NtoB_len > 0 & NtoB_0 = M_DCCP_SYNCACK;
+  enabled_ACT_259 := DCCP_BtoN_s = ST_CLOSEREQ & NtoB_len > 0 & NtoB_0 = M_DCCP_CLOSE;
+  enabled_ACT_260 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_72_0 & BtoN_len < 1;
+  enabled_ACT_261 := DCCP_BtoN_s = ST_CLOSEREQ & NtoB_len > 0 & NtoB_0 = M_DCCP_RESET;
+  enabled_ACT_262 := DCCP_BtoN_s = ST_CLOSEREQ & NtoB_len > 0 & NtoB_0 = M_DCCP_DATA;
+  enabled_ACT_263 := DCCP_BtoN_s = ST_CLOSEREQ & NtoB_len > 0 & NtoB_0 = M_DCCP_DATAACK;
+  enabled_ACT_264 := DCCP_BtoN_s = ST_CLOSEREQ & NtoB_len > 0 & NtoB_0 = M_DCCP_ACK;
+  enabled_ACT_265 := DCCP_BtoN_s = ST_CLOSEREQ & NtoB_len > 0 & NtoB_0 = M_DCCP_CLOSEREQ;
+  enabled_ACT_266 := DCCP_BtoN_s = ST_CLOSEREQ & NtoB_len > 0 & NtoB_0 = M_DCCP_REQUEST;
+  enabled_ACT_267 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_78_0 & BtoN_len < 1;
+  enabled_ACT_268 := DCCP_BtoN_s = ST_CLOSEREQ & NtoB_len > 0 & NtoB_0 = M_DCCP_RESPONSE;
+  enabled_ACT_269 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_79_0 & BtoN_len < 1;
+  enabled_ACT_270 := DCCP_BtoN_s = ST_CLOSEREQ & NtoB_len > 0 & NtoB_0 = M_DCCP_SYNC;
+  enabled_ACT_271 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_80_0 & BtoN_len < 1;
+  enabled_ACT_272 := DCCP_BtoN_s = ST_CLOSEREQ & NtoB_len > 0 & NtoB_0 = M_DCCP_SYNCACK;
+  enabled_ACT_273 := DCCP_BtoN_s = ST_CLOSEREQ & BtoN_len < 1;
+  enabled_ACT_275 := DCCP_BtoN_s = ST_CLOSING & NtoB_len > 0 & NtoB_0 = M_DCCP_RESET;
+  enabled_ACT_276 := DCCP_BtoN_s = ST_CLOSING & NtoB_len > 0 & NtoB_0 = M_DCCP_CLOSE;
+  enabled_ACT_277 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_85_0 & BtoN_len < 1;
+  enabled_ACT_278 := DCCP_BtoN_s = ST_CLOSING & NtoB_len > 0 & NtoB_0 = M_DCCP_DATA;
+  enabled_ACT_279 := DCCP_BtoN_s = ST_CLOSING & NtoB_len > 0 & NtoB_0 = M_DCCP_DATAACK;
+  enabled_ACT_280 := DCCP_BtoN_s = ST_CLOSING & NtoB_len > 0 & NtoB_0 = M_DCCP_ACK;
+  enabled_ACT_281 := DCCP_BtoN_s = ST_CLOSING & NtoB_len > 0 & NtoB_0 = M_DCCP_CLOSEREQ;
+  enabled_ACT_282 := DCCP_BtoN_s = ST_CLOSING & NtoB_len > 0 & NtoB_0 = M_DCCP_REQUEST;
+  enabled_ACT_283 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_90_0 & BtoN_len < 1;
+  enabled_ACT_284 := DCCP_BtoN_s = ST_CLOSING & NtoB_len > 0 & NtoB_0 = M_DCCP_RESPONSE;
+  enabled_ACT_285 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_91_0 & BtoN_len < 1;
+  enabled_ACT_286 := DCCP_BtoN_s = ST_CLOSING & NtoB_len > 0 & NtoB_0 = M_DCCP_SYNC;
+  enabled_ACT_287 := DCCP_BtoN_s = ST___micro_DCCP_BtoN_92_0 & BtoN_len < 1;
+  enabled_ACT_288 := DCCP_BtoN_s = ST_CLOSING & NtoB_len > 0 & NtoB_0 = M_DCCP_SYNCACK;
+  enabled_ACT_289 := DCCP_BtoN_s = ST_CLOSING & BtoN_len < 1;
+  enabled_ACT_291 := DCCP_BtoN_s = ST_TIMEWAIT;
+  normal_enabled := enabled_ACT_0 | enabled_ACT_1 | enabled_ACT_2 | enabled_ACT_3 | enabled_ACT_4 | enabled_ACT_5 | enabled_ACT_6 | enabled_ACT_7 | enabled_ACT_8 | enabled_ACT_9 | enabled_ACT_10 | enabled_ACT_11 | enabled_ACT_12 | enabled_ACT_13 | enabled_ACT_14 | enabled_ACT_15 | enabled_ACT_16 | enabled_ACT_17 | enabled_ACT_18 | enabled_ACT_19 | enabled_ACT_20 | enabled_ACT_21 | enabled_ACT_22 | enabled_ACT_23 | enabled_ACT_24 | enabled_ACT_25 | enabled_ACT_26 | enabled_ACT_27 | enabled_ACT_28 | enabled_ACT_30 | enabled_ACT_31 | enabled_ACT_32 | enabled_ACT_33 | enabled_ACT_34 | enabled_ACT_35 | enabled_ACT_36 | enabled_ACT_37 | enabled_ACT_38 | enabled_ACT_39 | enabled_ACT_40 | enabled_ACT_41 | enabled_ACT_42 | enabled_ACT_43 | enabled_ACT_44 | enabled_ACT_45 | enabled_ACT_46 | enabled_ACT_47 | enabled_ACT_48 | enabled_ACT_49 | enabled_ACT_50 | enabled_ACT_52 | enabled_ACT_53 | enabled_ACT_54 | enabled_ACT_55 | enabled_ACT_56 | enabled_ACT_57 | enabled_ACT_58 | enabled_ACT_59 | enabled_ACT_60 | enabled_ACT_61 | enabled_ACT_62 | enabled_ACT_63 | enabled_ACT_64 | enabled_ACT_65 | enabled_ACT_66 | enabled_ACT_67 | enabled_ACT_68 | enabled_ACT_70 | enabled_ACT_71 | enabled_ACT_72 | enabled_ACT_73 | enabled_ACT_74 | enabled_ACT_75 | enabled_ACT_76 | enabled_ACT_77 | enabled_ACT_78 | enabled_ACT_79 | enabled_ACT_81 | enabled_ACT_82 | enabled_ACT_83 | enabled_ACT_84 | enabled_ACT_85 | enabled_ACT_86 | enabled_ACT_87 | enabled_ACT_88 | enabled_ACT_89 | enabled_ACT_90 | enabled_ACT_91 | enabled_ACT_92 | enabled_ACT_93 | enabled_ACT_94 | enabled_ACT_95 | enabled_ACT_96 | enabled_ACT_97 | enabled_ACT_98 | enabled_ACT_99 | enabled_ACT_100 | enabled_ACT_101 | enabled_ACT_102 | enabled_ACT_103 | enabled_ACT_104 | enabled_ACT_105 | enabled_ACT_106 | enabled_ACT_107 | enabled_ACT_108 | enabled_ACT_109 | enabled_ACT_110 | enabled_ACT_111 | enabled_ACT_112 | enabled_ACT_113 | enabled_ACT_114 | enabled_ACT_115 | enabled_ACT_116 | enabled_ACT_117 | enabled_ACT_118 | enabled_ACT_119 | enabled_ACT_120 | enabled_ACT_121 | enabled_ACT_122 | enabled_ACT_123 | enabled_ACT_124 | enabled_ACT_125 | enabled_ACT_126 | enabled_ACT_127 | enabled_ACT_128 | enabled_ACT_129 | enabled_ACT_130 | enabled_ACT_132 | enabled_ACT_133 | enabled_ACT_134 | enabled_ACT_135 | enabled_ACT_136 | enabled_ACT_137 | enabled_ACT_138 | enabled_ACT_139 | enabled_ACT_140 | enabled_ACT_141 | enabled_ACT_142 | enabled_ACT_143 | enabled_ACT_144 | enabled_ACT_145 | enabled_ACT_146 | enabled_ACT_148 | enabled_ACT_149 | enabled_ACT_150 | enabled_ACT_151 | enabled_ACT_152 | enabled_ACT_153 | enabled_ACT_154 | enabled_ACT_155 | enabled_ACT_156 | enabled_ACT_157 | enabled_ACT_158 | enabled_ACT_159 | enabled_ACT_160 | enabled_ACT_161 | enabled_ACT_162 | enabled_ACT_163 | enabled_ACT_164 | enabled_ACT_165 | enabled_ACT_166 | enabled_ACT_167 | enabled_ACT_168 | enabled_ACT_169 | enabled_ACT_170 | enabled_ACT_171 | enabled_ACT_173 | enabled_ACT_174 | enabled_ACT_175 | enabled_ACT_176 | enabled_ACT_177 | enabled_ACT_178 | enabled_ACT_179 | enabled_ACT_180 | enabled_ACT_181 | enabled_ACT_182 | enabled_ACT_183 | enabled_ACT_184 | enabled_ACT_185 | enabled_ACT_186 | enabled_ACT_187 | enabled_ACT_188 | enabled_ACT_189 | enabled_ACT_190 | enabled_ACT_191 | enabled_ACT_192 | enabled_ACT_193 | enabled_ACT_195 | enabled_ACT_196 | enabled_ACT_197 | enabled_ACT_198 | enabled_ACT_199 | enabled_ACT_200 | enabled_ACT_201 | enabled_ACT_202 | enabled_ACT_203 | enabled_ACT_204 | enabled_ACT_205 | enabled_ACT_206 | enabled_ACT_207 | enabled_ACT_208 | enabled_ACT_209 | enabled_ACT_210 | enabled_ACT_211 | enabled_ACT_213 | enabled_ACT_214 | enabled_ACT_215 | enabled_ACT_216 | enabled_ACT_217 | enabled_ACT_218 | enabled_ACT_219 | enabled_ACT_220 | enabled_ACT_221 | enabled_ACT_222 | enabled_ACT_224 | enabled_ACT_225 | enabled_ACT_226 | enabled_ACT_227 | enabled_ACT_228 | enabled_ACT_229 | enabled_ACT_230 | enabled_ACT_231 | enabled_ACT_232 | enabled_ACT_233 | enabled_ACT_234 | enabled_ACT_235 | enabled_ACT_236 | enabled_ACT_237 | enabled_ACT_238 | enabled_ACT_239 | enabled_ACT_240 | enabled_ACT_241 | enabled_ACT_242 | enabled_ACT_243 | enabled_ACT_244 | enabled_ACT_245 | enabled_ACT_246 | enabled_ACT_247 | enabled_ACT_248 | enabled_ACT_249 | enabled_ACT_250 | enabled_ACT_251 | enabled_ACT_252 | enabled_ACT_253 | enabled_ACT_254 | enabled_ACT_255 | enabled_ACT_256 | enabled_ACT_257 | enabled_ACT_258 | enabled_ACT_259 | enabled_ACT_260 | enabled_ACT_261 | enabled_ACT_262 | enabled_ACT_263 | enabled_ACT_264 | enabled_ACT_265 | enabled_ACT_266 | enabled_ACT_267 | enabled_ACT_268 | enabled_ACT_269 | enabled_ACT_270 | enabled_ACT_271 | enabled_ACT_272 | enabled_ACT_273 | enabled_ACT_275 | enabled_ACT_276 | enabled_ACT_277 | enabled_ACT_278 | enabled_ACT_279 | enabled_ACT_280 | enabled_ACT_281 | enabled_ACT_282 | enabled_ACT_283 | enabled_ACT_284 | enabled_ACT_285 | enabled_ACT_286 | enabled_ACT_287 | enabled_ACT_288 | enabled_ACT_289 | enabled_ACT_291;
+  enabled_ACT_29 := (DCCP_AtoN_s = ST_LISTEN) & !normal_enabled;
+  enabled_ACT_51 := (DCCP_AtoN_s = ST___choice_DCCP_AtoN_REQUEST_14) & !normal_enabled;
+  enabled_ACT_69 := (DCCP_AtoN_s = ST___choice_DCCP_AtoN_RESPOND_26) & !normal_enabled;
+  enabled_ACT_80 := (DCCP_AtoN_s = ST_PARTOPEN) & !normal_enabled;
+  enabled_ACT_131 := (DCCP_AtoN_s = ST_CLOSEREQ) & !normal_enabled;
+  enabled_ACT_147 := (DCCP_AtoN_s = ST_CLOSING) & !normal_enabled;
+  enabled_ACT_172 := (DCCP_BtoN_s = ST_LISTEN) & !normal_enabled;
+  enabled_ACT_194 := (DCCP_BtoN_s = ST___choice_DCCP_BtoN_REQUEST_14) & !normal_enabled;
+  enabled_ACT_212 := (DCCP_BtoN_s = ST___choice_DCCP_BtoN_RESPOND_26) & !normal_enabled;
+  enabled_ACT_223 := (DCCP_BtoN_s = ST_PARTOPEN) & !normal_enabled;
+  enabled_ACT_274 := (DCCP_BtoN_s = ST_CLOSEREQ) & !normal_enabled;
+  enabled_ACT_290 := (DCCP_BtoN_s = ST_CLOSING) & !normal_enabled;
+  any_enabled := enabled_ACT_0 | enabled_ACT_1 | enabled_ACT_2 | enabled_ACT_3 | enabled_ACT_4 | enabled_ACT_5 | enabled_ACT_6 | enabled_ACT_7 | enabled_ACT_8 | enabled_ACT_9 | enabled_ACT_10 | enabled_ACT_11 | enabled_ACT_12 | enabled_ACT_13 | enabled_ACT_14 | enabled_ACT_15 | enabled_ACT_16 | enabled_ACT_17 | enabled_ACT_18 | enabled_ACT_19 | enabled_ACT_20 | enabled_ACT_21 | enabled_ACT_22 | enabled_ACT_23 | enabled_ACT_24 | enabled_ACT_25 | enabled_ACT_26 | enabled_ACT_27 | enabled_ACT_28 | enabled_ACT_29 | enabled_ACT_30 | enabled_ACT_31 | enabled_ACT_32 | enabled_ACT_33 | enabled_ACT_34 | enabled_ACT_35 | enabled_ACT_36 | enabled_ACT_37 | enabled_ACT_38 | enabled_ACT_39 | enabled_ACT_40 | enabled_ACT_41 | enabled_ACT_42 | enabled_ACT_43 | enabled_ACT_44 | enabled_ACT_45 | enabled_ACT_46 | enabled_ACT_47 | enabled_ACT_48 | enabled_ACT_49 | enabled_ACT_50 | enabled_ACT_51 | enabled_ACT_52 | enabled_ACT_53 | enabled_ACT_54 | enabled_ACT_55 | enabled_ACT_56 | enabled_ACT_57 | enabled_ACT_58 | enabled_ACT_59 | enabled_ACT_60 | enabled_ACT_61 | enabled_ACT_62 | enabled_ACT_63 | enabled_ACT_64 | enabled_ACT_65 | enabled_ACT_66 | enabled_ACT_67 | enabled_ACT_68 | enabled_ACT_69 | enabled_ACT_70 | enabled_ACT_71 | enabled_ACT_72 | enabled_ACT_73 | enabled_ACT_74 | enabled_ACT_75 | enabled_ACT_76 | enabled_ACT_77 | enabled_ACT_78 | enabled_ACT_79 | enabled_ACT_80 | enabled_ACT_81 | enabled_ACT_82 | enabled_ACT_83 | enabled_ACT_84 | enabled_ACT_85 | enabled_ACT_86 | enabled_ACT_87 | enabled_ACT_88 | enabled_ACT_89 | enabled_ACT_90 | enabled_ACT_91 | enabled_ACT_92 | enabled_ACT_93 | enabled_ACT_94 | enabled_ACT_95 | enabled_ACT_96 | enabled_ACT_97 | enabled_ACT_98 | enabled_ACT_99 | enabled_ACT_100 | enabled_ACT_101 | enabled_ACT_102 | enabled_ACT_103 | enabled_ACT_104 | enabled_ACT_105 | enabled_ACT_106 | enabled_ACT_107 | enabled_ACT_108 | enabled_ACT_109 | enabled_ACT_110 | enabled_ACT_111 | enabled_ACT_112 | enabled_ACT_113 | enabled_ACT_114 | enabled_ACT_115 | enabled_ACT_116 | enabled_ACT_117 | enabled_ACT_118 | enabled_ACT_119 | enabled_ACT_120 | enabled_ACT_121 | enabled_ACT_122 | enabled_ACT_123 | enabled_ACT_124 | enabled_ACT_125 | enabled_ACT_126 | enabled_ACT_127 | enabled_ACT_128 | enabled_ACT_129 | enabled_ACT_130 | enabled_ACT_131 | enabled_ACT_132 | enabled_ACT_133 | enabled_ACT_134 | enabled_ACT_135 | enabled_ACT_136 | enabled_ACT_137 | enabled_ACT_138 | enabled_ACT_139 | enabled_ACT_140 | enabled_ACT_141 | enabled_ACT_142 | enabled_ACT_143 | enabled_ACT_144 | enabled_ACT_145 | enabled_ACT_146 | enabled_ACT_147 | enabled_ACT_148 | enabled_ACT_149 | enabled_ACT_150 | enabled_ACT_151 | enabled_ACT_152 | enabled_ACT_153 | enabled_ACT_154 | enabled_ACT_155 | enabled_ACT_156 | enabled_ACT_157 | enabled_ACT_158 | enabled_ACT_159 | enabled_ACT_160 | enabled_ACT_161 | enabled_ACT_162 | enabled_ACT_163 | enabled_ACT_164 | enabled_ACT_165 | enabled_ACT_166 | enabled_ACT_167 | enabled_ACT_168 | enabled_ACT_169 | enabled_ACT_170 | enabled_ACT_171 | enabled_ACT_172 | enabled_ACT_173 | enabled_ACT_174 | enabled_ACT_175 | enabled_ACT_176 | enabled_ACT_177 | enabled_ACT_178 | enabled_ACT_179 | enabled_ACT_180 | enabled_ACT_181 | enabled_ACT_182 | enabled_ACT_183 | enabled_ACT_184 | enabled_ACT_185 | enabled_ACT_186 | enabled_ACT_187 | enabled_ACT_188 | enabled_ACT_189 | enabled_ACT_190 | enabled_ACT_191 | enabled_ACT_192 | enabled_ACT_193 | enabled_ACT_194 | enabled_ACT_195 | enabled_ACT_196 | enabled_ACT_197 | enabled_ACT_198 | enabled_ACT_199 | enabled_ACT_200 | enabled_ACT_201 | enabled_ACT_202 | enabled_ACT_203 | enabled_ACT_204 | enabled_ACT_205 | enabled_ACT_206 | enabled_ACT_207 | enabled_ACT_208 | enabled_ACT_209 | enabled_ACT_210 | enabled_ACT_211 | enabled_ACT_212 | enabled_ACT_213 | enabled_ACT_214 | enabled_ACT_215 | enabled_ACT_216 | enabled_ACT_217 | enabled_ACT_218 | enabled_ACT_219 | enabled_ACT_220 | enabled_ACT_221 | enabled_ACT_222 | enabled_ACT_223 | enabled_ACT_224 | enabled_ACT_225 | enabled_ACT_226 | enabled_ACT_227 | enabled_ACT_228 | enabled_ACT_229 | enabled_ACT_230 | enabled_ACT_231 | enabled_ACT_232 | enabled_ACT_233 | enabled_ACT_234 | enabled_ACT_235 | enabled_ACT_236 | enabled_ACT_237 | enabled_ACT_238 | enabled_ACT_239 | enabled_ACT_240 | enabled_ACT_241 | enabled_ACT_242 | enabled_ACT_243 | enabled_ACT_244 | enabled_ACT_245 | enabled_ACT_246 | enabled_ACT_247 | enabled_ACT_248 | enabled_ACT_249 | enabled_ACT_250 | enabled_ACT_251 | enabled_ACT_252 | enabled_ACT_253 | enabled_ACT_254 | enabled_ACT_255 | enabled_ACT_256 | enabled_ACT_257 | enabled_ACT_258 | enabled_ACT_259 | enabled_ACT_260 | enabled_ACT_261 | enabled_ACT_262 | enabled_ACT_263 | enabled_ACT_264 | enabled_ACT_265 | enabled_ACT_266 | enabled_ACT_267 | enabled_ACT_268 | enabled_ACT_269 | enabled_ACT_270 | enabled_ACT_271 | enabled_ACT_272 | enabled_ACT_273 | enabled_ACT_274 | enabled_ACT_275 | enabled_ACT_276 | enabled_ACT_277 | enabled_ACT_278 | enabled_ACT_279 | enabled_ACT_280 | enabled_ACT_281 | enabled_ACT_282 | enabled_ACT_283 | enabled_ACT_284 | enabled_ACT_285 | enabled_ACT_286 | enabled_ACT_287 | enabled_ACT_288 | enabled_ACT_289 | enabled_ACT_290 | enabled_ACT_291;
+  enabled_Network := enabled_ACT_0 | enabled_ACT_1 | enabled_ACT_2 | enabled_ACT_3 | enabled_ACT_4 | enabled_ACT_5;
+  enabled_DCCP_AtoN := enabled_ACT_6 | enabled_ACT_7 | enabled_ACT_8 | enabled_ACT_9 | enabled_ACT_10 | enabled_ACT_11 | enabled_ACT_12 | enabled_ACT_13 | enabled_ACT_14 | enabled_ACT_15 | enabled_ACT_16 | enabled_ACT_17 | enabled_ACT_18 | enabled_ACT_19 | enabled_ACT_20 | enabled_ACT_21 | enabled_ACT_22 | enabled_ACT_23 | enabled_ACT_24 | enabled_ACT_25 | enabled_ACT_26 | enabled_ACT_27 | enabled_ACT_28 | enabled_ACT_29 | enabled_ACT_30 | enabled_ACT_31 | enabled_ACT_32 | enabled_ACT_33 | enabled_ACT_34 | enabled_ACT_35 | enabled_ACT_36 | enabled_ACT_37 | enabled_ACT_38 | enabled_ACT_39 | enabled_ACT_40 | enabled_ACT_41 | enabled_ACT_42 | enabled_ACT_43 | enabled_ACT_44 | enabled_ACT_45 | enabled_ACT_46 | enabled_ACT_47 | enabled_ACT_48 | enabled_ACT_49 | enabled_ACT_50 | enabled_ACT_51 | enabled_ACT_52 | enabled_ACT_53 | enabled_ACT_54 | enabled_ACT_55 | enabled_ACT_56 | enabled_ACT_57 | enabled_ACT_58 | enabled_ACT_59 | enabled_ACT_60 | enabled_ACT_61 | enabled_ACT_62 | enabled_ACT_63 | enabled_ACT_64 | enabled_ACT_65 | enabled_ACT_66 | enabled_ACT_67 | enabled_ACT_68 | enabled_ACT_69 | enabled_ACT_70 | enabled_ACT_71 | enabled_ACT_72 | enabled_ACT_73 | enabled_ACT_74 | enabled_ACT_75 | enabled_ACT_76 | enabled_ACT_77 | enabled_ACT_78 | enabled_ACT_79 | enabled_ACT_80 | enabled_ACT_81 | enabled_ACT_82 | enabled_ACT_83 | enabled_ACT_84 | enabled_ACT_85 | enabled_ACT_86 | enabled_ACT_87 | enabled_ACT_88 | enabled_ACT_89 | enabled_ACT_90 | enabled_ACT_91 | enabled_ACT_92 | enabled_ACT_93 | enabled_ACT_94 | enabled_ACT_95 | enabled_ACT_96 | enabled_ACT_97 | enabled_ACT_98 | enabled_ACT_99 | enabled_ACT_100 | enabled_ACT_101 | enabled_ACT_102 | enabled_ACT_103 | enabled_ACT_104 | enabled_ACT_105 | enabled_ACT_106 | enabled_ACT_107 | enabled_ACT_108 | enabled_ACT_109 | enabled_ACT_110 | enabled_ACT_111 | enabled_ACT_112 | enabled_ACT_113 | enabled_ACT_114 | enabled_ACT_115 | enabled_ACT_116 | enabled_ACT_117 | enabled_ACT_118 | enabled_ACT_119 | enabled_ACT_120 | enabled_ACT_121 | enabled_ACT_122 | enabled_ACT_123 | enabled_ACT_124 | enabled_ACT_125 | enabled_ACT_126 | enabled_ACT_127 | enabled_ACT_128 | enabled_ACT_129 | enabled_ACT_130 | enabled_ACT_131 | enabled_ACT_132 | enabled_ACT_133 | enabled_ACT_134 | enabled_ACT_135 | enabled_ACT_136 | enabled_ACT_137 | enabled_ACT_138 | enabled_ACT_139 | enabled_ACT_140 | enabled_ACT_141 | enabled_ACT_142 | enabled_ACT_143 | enabled_ACT_144 | enabled_ACT_145 | enabled_ACT_146 | enabled_ACT_147 | enabled_ACT_148;
+  enabled_DCCP_BtoN := enabled_ACT_149 | enabled_ACT_150 | enabled_ACT_151 | enabled_ACT_152 | enabled_ACT_153 | enabled_ACT_154 | enabled_ACT_155 | enabled_ACT_156 | enabled_ACT_157 | enabled_ACT_158 | enabled_ACT_159 | enabled_ACT_160 | enabled_ACT_161 | enabled_ACT_162 | enabled_ACT_163 | enabled_ACT_164 | enabled_ACT_165 | enabled_ACT_166 | enabled_ACT_167 | enabled_ACT_168 | enabled_ACT_169 | enabled_ACT_170 | enabled_ACT_171 | enabled_ACT_172 | enabled_ACT_173 | enabled_ACT_174 | enabled_ACT_175 | enabled_ACT_176 | enabled_ACT_177 | enabled_ACT_178 | enabled_ACT_179 | enabled_ACT_180 | enabled_ACT_181 | enabled_ACT_182 | enabled_ACT_183 | enabled_ACT_184 | enabled_ACT_185 | enabled_ACT_186 | enabled_ACT_187 | enabled_ACT_188 | enabled_ACT_189 | enabled_ACT_190 | enabled_ACT_191 | enabled_ACT_192 | enabled_ACT_193 | enabled_ACT_194 | enabled_ACT_195 | enabled_ACT_196 | enabled_ACT_197 | enabled_ACT_198 | enabled_ACT_199 | enabled_ACT_200 | enabled_ACT_201 | enabled_ACT_202 | enabled_ACT_203 | enabled_ACT_204 | enabled_ACT_205 | enabled_ACT_206 | enabled_ACT_207 | enabled_ACT_208 | enabled_ACT_209 | enabled_ACT_210 | enabled_ACT_211 | enabled_ACT_212 | enabled_ACT_213 | enabled_ACT_214 | enabled_ACT_215 | enabled_ACT_216 | enabled_ACT_217 | enabled_ACT_218 | enabled_ACT_219 | enabled_ACT_220 | enabled_ACT_221 | enabled_ACT_222 | enabled_ACT_223 | enabled_ACT_224 | enabled_ACT_225 | enabled_ACT_226 | enabled_ACT_227 | enabled_ACT_228 | enabled_ACT_229 | enabled_ACT_230 | enabled_ACT_231 | enabled_ACT_232 | enabled_ACT_233 | enabled_ACT_234 | enabled_ACT_235 | enabled_ACT_236 | enabled_ACT_237 | enabled_ACT_238 | enabled_ACT_239 | enabled_ACT_240 | enabled_ACT_241 | enabled_ACT_242 | enabled_ACT_243 | enabled_ACT_244 | enabled_ACT_245 | enabled_ACT_246 | enabled_ACT_247 | enabled_ACT_248 | enabled_ACT_249 | enabled_ACT_250 | enabled_ACT_251 | enabled_ACT_252 | enabled_ACT_253 | enabled_ACT_254 | enabled_ACT_255 | enabled_ACT_256 | enabled_ACT_257 | enabled_ACT_258 | enabled_ACT_259 | enabled_ACT_260 | enabled_ACT_261 | enabled_ACT_262 | enabled_ACT_263 | enabled_ACT_264 | enabled_ACT_265 | enabled_ACT_266 | enabled_ACT_267 | enabled_ACT_268 | enabled_ACT_269 | enabled_ACT_270 | enabled_ACT_271 | enabled_ACT_272 | enabled_ACT_273 | enabled_ACT_274 | enabled_ACT_275 | enabled_ACT_276 | enabled_ACT_277 | enabled_ACT_278 | enabled_ACT_279 | enabled_ACT_280 | enabled_ACT_281 | enabled_ACT_282 | enabled_ACT_283 | enabled_ACT_284 | enabled_ACT_285 | enabled_ACT_286 | enabled_ACT_287 | enabled_ACT_288 | enabled_ACT_289 | enabled_ACT_290 | enabled_ACT_291;
+  all_valid_end := FALSE & FALSE & FALSE;
+  deadlock := !any_enabled & !all_valid_end;
+TRANS step = ACT_0 -> enabled_ACT_0
+TRANS step = ACT_1 -> enabled_ACT_1
+TRANS step = ACT_2 -> enabled_ACT_2
+TRANS step = ACT_3 -> enabled_ACT_3
+TRANS step = ACT_4 -> enabled_ACT_4
+TRANS step = ACT_5 -> enabled_ACT_5
+TRANS step = ACT_6 -> enabled_ACT_6
+TRANS step = ACT_7 -> enabled_ACT_7
+TRANS step = ACT_8 -> enabled_ACT_8
+TRANS step = ACT_9 -> enabled_ACT_9
+TRANS step = ACT_10 -> enabled_ACT_10
+TRANS step = ACT_11 -> enabled_ACT_11
+TRANS step = ACT_12 -> enabled_ACT_12
+TRANS step = ACT_13 -> enabled_ACT_13
+TRANS step = ACT_14 -> enabled_ACT_14
+TRANS step = ACT_15 -> enabled_ACT_15
+TRANS step = ACT_16 -> enabled_ACT_16
+TRANS step = ACT_17 -> enabled_ACT_17
+TRANS step = ACT_18 -> enabled_ACT_18
+TRANS step = ACT_19 -> enabled_ACT_19
+TRANS step = ACT_20 -> enabled_ACT_20
+TRANS step = ACT_21 -> enabled_ACT_21
+TRANS step = ACT_22 -> enabled_ACT_22
+TRANS step = ACT_23 -> enabled_ACT_23
+TRANS step = ACT_24 -> enabled_ACT_24
+TRANS step = ACT_25 -> enabled_ACT_25
+TRANS step = ACT_26 -> enabled_ACT_26
+TRANS step = ACT_27 -> enabled_ACT_27
+TRANS step = ACT_28 -> enabled_ACT_28
+TRANS step = ACT_29 -> enabled_ACT_29
+TRANS step = ACT_30 -> enabled_ACT_30
+TRANS step = ACT_31 -> enabled_ACT_31
+TRANS step = ACT_32 -> enabled_ACT_32
+TRANS step = ACT_33 -> enabled_ACT_33
+TRANS step = ACT_34 -> enabled_ACT_34
+TRANS step = ACT_35 -> enabled_ACT_35
+TRANS step = ACT_36 -> enabled_ACT_36
+TRANS step = ACT_37 -> enabled_ACT_37
+TRANS step = ACT_38 -> enabled_ACT_38
+TRANS step = ACT_39 -> enabled_ACT_39
+TRANS step = ACT_40 -> enabled_ACT_40
+TRANS step = ACT_41 -> enabled_ACT_41
+TRANS step = ACT_42 -> enabled_ACT_42
+TRANS step = ACT_43 -> enabled_ACT_43
+TRANS step = ACT_44 -> enabled_ACT_44
+TRANS step = ACT_45 -> enabled_ACT_45
+TRANS step = ACT_46 -> enabled_ACT_46
+TRANS step = ACT_47 -> enabled_ACT_47
+TRANS step = ACT_48 -> enabled_ACT_48
+TRANS step = ACT_49 -> enabled_ACT_49
+TRANS step = ACT_50 -> enabled_ACT_50
+TRANS step = ACT_51 -> enabled_ACT_51
+TRANS step = ACT_52 -> enabled_ACT_52
+TRANS step = ACT_53 -> enabled_ACT_53
+TRANS step = ACT_54 -> enabled_ACT_54
+TRANS step = ACT_55 -> enabled_ACT_55
+TRANS step = ACT_56 -> enabled_ACT_56
+TRANS step = ACT_57 -> enabled_ACT_57
+TRANS step = ACT_58 -> enabled_ACT_58
+TRANS step = ACT_59 -> enabled_ACT_59
+TRANS step = ACT_60 -> enabled_ACT_60
+TRANS step = ACT_61 -> enabled_ACT_61
+TRANS step = ACT_62 -> enabled_ACT_62
+TRANS step = ACT_63 -> enabled_ACT_63
+TRANS step = ACT_64 -> enabled_ACT_64
+TRANS step = ACT_65 -> enabled_ACT_65
+TRANS step = ACT_66 -> enabled_ACT_66
+TRANS step = ACT_67 -> enabled_ACT_67
+TRANS step = ACT_68 -> enabled_ACT_68
+TRANS step = ACT_69 -> enabled_ACT_69
+TRANS step = ACT_70 -> enabled_ACT_70
+TRANS step = ACT_71 -> enabled_ACT_71
+TRANS step = ACT_72 -> enabled_ACT_72
+TRANS step = ACT_73 -> enabled_ACT_73
+TRANS step = ACT_74 -> enabled_ACT_74
+TRANS step = ACT_75 -> enabled_ACT_75
+TRANS step = ACT_76 -> enabled_ACT_76
+TRANS step = ACT_77 -> enabled_ACT_77
+TRANS step = ACT_78 -> enabled_ACT_78
+TRANS step = ACT_79 -> enabled_ACT_79
+TRANS step = ACT_80 -> enabled_ACT_80
+TRANS step = ACT_81 -> enabled_ACT_81
+TRANS step = ACT_82 -> enabled_ACT_82
+TRANS step = ACT_83 -> enabled_ACT_83
+TRANS step = ACT_84 -> enabled_ACT_84
+TRANS step = ACT_85 -> enabled_ACT_85
+TRANS step = ACT_86 -> enabled_ACT_86
+TRANS step = ACT_87 -> enabled_ACT_87
+TRANS step = ACT_88 -> enabled_ACT_88
+TRANS step = ACT_89 -> enabled_ACT_89
+TRANS step = ACT_90 -> enabled_ACT_90
+TRANS step = ACT_91 -> enabled_ACT_91
+TRANS step = ACT_92 -> enabled_ACT_92
+TRANS step = ACT_93 -> enabled_ACT_93
+TRANS step = ACT_94 -> enabled_ACT_94
+TRANS step = ACT_95 -> enabled_ACT_95
+TRANS step = ACT_96 -> enabled_ACT_96
+TRANS step = ACT_97 -> enabled_ACT_97
+TRANS step = ACT_98 -> enabled_ACT_98
+TRANS step = ACT_99 -> enabled_ACT_99
+TRANS step = ACT_100 -> enabled_ACT_100
+TRANS step = ACT_101 -> enabled_ACT_101
+TRANS step = ACT_102 -> enabled_ACT_102
+TRANS step = ACT_103 -> enabled_ACT_103
+TRANS step = ACT_104 -> enabled_ACT_104
+TRANS step = ACT_105 -> enabled_ACT_105
+TRANS step = ACT_106 -> enabled_ACT_106
+TRANS step = ACT_107 -> enabled_ACT_107
+TRANS step = ACT_108 -> enabled_ACT_108
+TRANS step = ACT_109 -> enabled_ACT_109
+TRANS step = ACT_110 -> enabled_ACT_110
+TRANS step = ACT_111 -> enabled_ACT_111
+TRANS step = ACT_112 -> enabled_ACT_112
+TRANS step = ACT_113 -> enabled_ACT_113
+TRANS step = ACT_114 -> enabled_ACT_114
+TRANS step = ACT_115 -> enabled_ACT_115
+TRANS step = ACT_116 -> enabled_ACT_116
+TRANS step = ACT_117 -> enabled_ACT_117
+TRANS step = ACT_118 -> enabled_ACT_118
+TRANS step = ACT_119 -> enabled_ACT_119
+TRANS step = ACT_120 -> enabled_ACT_120
+TRANS step = ACT_121 -> enabled_ACT_121
+TRANS step = ACT_122 -> enabled_ACT_122
+TRANS step = ACT_123 -> enabled_ACT_123
+TRANS step = ACT_124 -> enabled_ACT_124
+TRANS step = ACT_125 -> enabled_ACT_125
+TRANS step = ACT_126 -> enabled_ACT_126
+TRANS step = ACT_127 -> enabled_ACT_127
+TRANS step = ACT_128 -> enabled_ACT_128
+TRANS step = ACT_129 -> enabled_ACT_129
+TRANS step = ACT_130 -> enabled_ACT_130
+TRANS step = ACT_131 -> enabled_ACT_131
+TRANS step = ACT_132 -> enabled_ACT_132
+TRANS step = ACT_133 -> enabled_ACT_133
+TRANS step = ACT_134 -> enabled_ACT_134
+TRANS step = ACT_135 -> enabled_ACT_135
+TRANS step = ACT_136 -> enabled_ACT_136
+TRANS step = ACT_137 -> enabled_ACT_137
+TRANS step = ACT_138 -> enabled_ACT_138
+TRANS step = ACT_139 -> enabled_ACT_139
+TRANS step = ACT_140 -> enabled_ACT_140
+TRANS step = ACT_141 -> enabled_ACT_141
+TRANS step = ACT_142 -> enabled_ACT_142
+TRANS step = ACT_143 -> enabled_ACT_143
+TRANS step = ACT_144 -> enabled_ACT_144
+TRANS step = ACT_145 -> enabled_ACT_145
+TRANS step = ACT_146 -> enabled_ACT_146
+TRANS step = ACT_147 -> enabled_ACT_147
+TRANS step = ACT_148 -> enabled_ACT_148
+TRANS step = ACT_149 -> enabled_ACT_149
+TRANS step = ACT_150 -> enabled_ACT_150
+TRANS step = ACT_151 -> enabled_ACT_151
+TRANS step = ACT_152 -> enabled_ACT_152
+TRANS step = ACT_153 -> enabled_ACT_153
+TRANS step = ACT_154 -> enabled_ACT_154
+TRANS step = ACT_155 -> enabled_ACT_155
+TRANS step = ACT_156 -> enabled_ACT_156
+TRANS step = ACT_157 -> enabled_ACT_157
+TRANS step = ACT_158 -> enabled_ACT_158
+TRANS step = ACT_159 -> enabled_ACT_159
+TRANS step = ACT_160 -> enabled_ACT_160
+TRANS step = ACT_161 -> enabled_ACT_161
+TRANS step = ACT_162 -> enabled_ACT_162
+TRANS step = ACT_163 -> enabled_ACT_163
+TRANS step = ACT_164 -> enabled_ACT_164
+TRANS step = ACT_165 -> enabled_ACT_165
+TRANS step = ACT_166 -> enabled_ACT_166
+TRANS step = ACT_167 -> enabled_ACT_167
+TRANS step = ACT_168 -> enabled_ACT_168
+TRANS step = ACT_169 -> enabled_ACT_169
+TRANS step = ACT_170 -> enabled_ACT_170
+TRANS step = ACT_171 -> enabled_ACT_171
+TRANS step = ACT_172 -> enabled_ACT_172
+TRANS step = ACT_173 -> enabled_ACT_173
+TRANS step = ACT_174 -> enabled_ACT_174
+TRANS step = ACT_175 -> enabled_ACT_175
+TRANS step = ACT_176 -> enabled_ACT_176
+TRANS step = ACT_177 -> enabled_ACT_177
+TRANS step = ACT_178 -> enabled_ACT_178
+TRANS step = ACT_179 -> enabled_ACT_179
+TRANS step = ACT_180 -> enabled_ACT_180
+TRANS step = ACT_181 -> enabled_ACT_181
+TRANS step = ACT_182 -> enabled_ACT_182
+TRANS step = ACT_183 -> enabled_ACT_183
+TRANS step = ACT_184 -> enabled_ACT_184
+TRANS step = ACT_185 -> enabled_ACT_185
+TRANS step = ACT_186 -> enabled_ACT_186
+TRANS step = ACT_187 -> enabled_ACT_187
+TRANS step = ACT_188 -> enabled_ACT_188
+TRANS step = ACT_189 -> enabled_ACT_189
+TRANS step = ACT_190 -> enabled_ACT_190
+TRANS step = ACT_191 -> enabled_ACT_191
+TRANS step = ACT_192 -> enabled_ACT_192
+TRANS step = ACT_193 -> enabled_ACT_193
+TRANS step = ACT_194 -> enabled_ACT_194
+TRANS step = ACT_195 -> enabled_ACT_195
+TRANS step = ACT_196 -> enabled_ACT_196
+TRANS step = ACT_197 -> enabled_ACT_197
+TRANS step = ACT_198 -> enabled_ACT_198
+TRANS step = ACT_199 -> enabled_ACT_199
+TRANS step = ACT_200 -> enabled_ACT_200
+TRANS step = ACT_201 -> enabled_ACT_201
+TRANS step = ACT_202 -> enabled_ACT_202
+TRANS step = ACT_203 -> enabled_ACT_203
+TRANS step = ACT_204 -> enabled_ACT_204
+TRANS step = ACT_205 -> enabled_ACT_205
+TRANS step = ACT_206 -> enabled_ACT_206
+TRANS step = ACT_207 -> enabled_ACT_207
+TRANS step = ACT_208 -> enabled_ACT_208
+TRANS step = ACT_209 -> enabled_ACT_209
+TRANS step = ACT_210 -> enabled_ACT_210
+TRANS step = ACT_211 -> enabled_ACT_211
+TRANS step = ACT_212 -> enabled_ACT_212
+TRANS step = ACT_213 -> enabled_ACT_213
+TRANS step = ACT_214 -> enabled_ACT_214
+TRANS step = ACT_215 -> enabled_ACT_215
+TRANS step = ACT_216 -> enabled_ACT_216
+TRANS step = ACT_217 -> enabled_ACT_217
+TRANS step = ACT_218 -> enabled_ACT_218
+TRANS step = ACT_219 -> enabled_ACT_219
+TRANS step = ACT_220 -> enabled_ACT_220
+TRANS step = ACT_221 -> enabled_ACT_221
+TRANS step = ACT_222 -> enabled_ACT_222
+TRANS step = ACT_223 -> enabled_ACT_223
+TRANS step = ACT_224 -> enabled_ACT_224
+TRANS step = ACT_225 -> enabled_ACT_225
+TRANS step = ACT_226 -> enabled_ACT_226
+TRANS step = ACT_227 -> enabled_ACT_227
+TRANS step = ACT_228 -> enabled_ACT_228
+TRANS step = ACT_229 -> enabled_ACT_229
+TRANS step = ACT_230 -> enabled_ACT_230
+TRANS step = ACT_231 -> enabled_ACT_231
+TRANS step = ACT_232 -> enabled_ACT_232
+TRANS step = ACT_233 -> enabled_ACT_233
+TRANS step = ACT_234 -> enabled_ACT_234
+TRANS step = ACT_235 -> enabled_ACT_235
+TRANS step = ACT_236 -> enabled_ACT_236
+TRANS step = ACT_237 -> enabled_ACT_237
+TRANS step = ACT_238 -> enabled_ACT_238
+TRANS step = ACT_239 -> enabled_ACT_239
+TRANS step = ACT_240 -> enabled_ACT_240
+TRANS step = ACT_241 -> enabled_ACT_241
+TRANS step = ACT_242 -> enabled_ACT_242
+TRANS step = ACT_243 -> enabled_ACT_243
+TRANS step = ACT_244 -> enabled_ACT_244
+TRANS step = ACT_245 -> enabled_ACT_245
+TRANS step = ACT_246 -> enabled_ACT_246
+TRANS step = ACT_247 -> enabled_ACT_247
+TRANS step = ACT_248 -> enabled_ACT_248
+TRANS step = ACT_249 -> enabled_ACT_249
+TRANS step = ACT_250 -> enabled_ACT_250
+TRANS step = ACT_251 -> enabled_ACT_251
+TRANS step = ACT_252 -> enabled_ACT_252
+TRANS step = ACT_253 -> enabled_ACT_253
+TRANS step = ACT_254 -> enabled_ACT_254
+TRANS step = ACT_255 -> enabled_ACT_255
+TRANS step = ACT_256 -> enabled_ACT_256
+TRANS step = ACT_257 -> enabled_ACT_257
+TRANS step = ACT_258 -> enabled_ACT_258
+TRANS step = ACT_259 -> enabled_ACT_259
+TRANS step = ACT_260 -> enabled_ACT_260
+TRANS step = ACT_261 -> enabled_ACT_261
+TRANS step = ACT_262 -> enabled_ACT_262
+TRANS step = ACT_263 -> enabled_ACT_263
+TRANS step = ACT_264 -> enabled_ACT_264
+TRANS step = ACT_265 -> enabled_ACT_265
+TRANS step = ACT_266 -> enabled_ACT_266
+TRANS step = ACT_267 -> enabled_ACT_267
+TRANS step = ACT_268 -> enabled_ACT_268
+TRANS step = ACT_269 -> enabled_ACT_269
+TRANS step = ACT_270 -> enabled_ACT_270
+TRANS step = ACT_271 -> enabled_ACT_271
+TRANS step = ACT_272 -> enabled_ACT_272
+TRANS step = ACT_273 -> enabled_ACT_273
+TRANS step = ACT_274 -> enabled_ACT_274
+TRANS step = ACT_275 -> enabled_ACT_275
+TRANS step = ACT_276 -> enabled_ACT_276
+TRANS step = ACT_277 -> enabled_ACT_277
+TRANS step = ACT_278 -> enabled_ACT_278
+TRANS step = ACT_279 -> enabled_ACT_279
+TRANS step = ACT_280 -> enabled_ACT_280
+TRANS step = ACT_281 -> enabled_ACT_281
+TRANS step = ACT_282 -> enabled_ACT_282
+TRANS step = ACT_283 -> enabled_ACT_283
+TRANS step = ACT_284 -> enabled_ACT_284
+TRANS step = ACT_285 -> enabled_ACT_285
+TRANS step = ACT_286 -> enabled_ACT_286
+TRANS step = ACT_287 -> enabled_ACT_287
+TRANS step = ACT_288 -> enabled_ACT_288
+TRANS step = ACT_289 -> enabled_ACT_289
+TRANS step = ACT_290 -> enabled_ACT_290
+TRANS step = ACT_291 -> enabled_ACT_291
+TRANS step = IDLE -> !any_enabled
+ASSIGN init(last_proc) := NONE;
+ASSIGN next(last_proc) := case
+  step in {ACT_0, ACT_1, ACT_2, ACT_3, ACT_4, ACT_5} : P_Network;
+  step in {ACT_6, ACT_7, ACT_8, ACT_9, ACT_10, ACT_11, ACT_12, ACT_13, ACT_14, ACT_15, ACT_16, ACT_17, ACT_18, ACT_19, ACT_20, ACT_21, ACT_22, ACT_23, ACT_24, ACT_25, ACT_26, ACT_27, ACT_28, ACT_29, ACT_30, ACT_31, ACT_32, ACT_33, ACT_34, ACT_35, ACT_36, ACT_37, ACT_38, ACT_39, ACT_40, ACT_41, ACT_42, ACT_43, ACT_44, ACT_45, ACT_46, ACT_47, ACT_48, ACT_49, ACT_50, ACT_51, ACT_52, ACT_53, ACT_54, ACT_55, ACT_56, ACT_57, ACT_58, ACT_59, ACT_60, ACT_61, ACT_62, ACT_63, ACT_64, ACT_65, ACT_66, ACT_67, ACT_68, ACT_69, ACT_70, ACT_71, ACT_72, ACT_73, ACT_74, ACT_75, ACT_76, ACT_77, ACT_78, ACT_79, ACT_80, ACT_81, ACT_82, ACT_83, ACT_84, ACT_85, ACT_86, ACT_87, ACT_88, ACT_89, ACT_90, ACT_91, ACT_92, ACT_93, ACT_94, ACT_95, ACT_96, ACT_97, ACT_98, ACT_99, ACT_100, ACT_101, ACT_102, ACT_103, ACT_104, ACT_105, ACT_106, ACT_107, ACT_108, ACT_109, ACT_110, ACT_111, ACT_112, ACT_113, ACT_114, ACT_115, ACT_116, ACT_117, ACT_118, ACT_119, ACT_120, ACT_121, ACT_122, ACT_123, ACT_124, ACT_125, ACT_126, ACT_127, ACT_128, ACT_129, ACT_130, ACT_131, ACT_132, ACT_133, ACT_134, ACT_135, ACT_136, ACT_137, ACT_138, ACT_139, ACT_140, ACT_141, ACT_142, ACT_143, ACT_144, ACT_145, ACT_146, ACT_147, ACT_148} : P_DCCP_AtoN;
+  step in {ACT_149, ACT_150, ACT_151, ACT_152, ACT_153, ACT_154, ACT_155, ACT_156, ACT_157, ACT_158, ACT_159, ACT_160, ACT_161, ACT_162, ACT_163, ACT_164, ACT_165, ACT_166, ACT_167, ACT_168, ACT_169, ACT_170, ACT_171, ACT_172, ACT_173, ACT_174, ACT_175, ACT_176, ACT_177, ACT_178, ACT_179, ACT_180, ACT_181, ACT_182, ACT_183, ACT_184, ACT_185, ACT_186, ACT_187, ACT_188, ACT_189, ACT_190, ACT_191, ACT_192, ACT_193, ACT_194, ACT_195, ACT_196, ACT_197, ACT_198, ACT_199, ACT_200, ACT_201, ACT_202, ACT_203, ACT_204, ACT_205, ACT_206, ACT_207, ACT_208, ACT_209, ACT_210, ACT_211, ACT_212, ACT_213, ACT_214, ACT_215, ACT_216, ACT_217, ACT_218, ACT_219, ACT_220, ACT_221, ACT_222, ACT_223, ACT_224, ACT_225, ACT_226, ACT_227, ACT_228, ACT_229, ACT_230, ACT_231, ACT_232, ACT_233, ACT_234, ACT_235, ACT_236, ACT_237, ACT_238, ACT_239, ACT_240, ACT_241, ACT_242, ACT_243, ACT_244, ACT_245, ACT_246, ACT_247, ACT_248, ACT_249, ACT_250, ACT_251, ACT_252, ACT_253, ACT_254, ACT_255, ACT_256, ACT_257, ACT_258, ACT_259, ACT_260, ACT_261, ACT_262, ACT_263, ACT_264, ACT_265, ACT_266, ACT_267, ACT_268, ACT_269, ACT_270, ACT_271, ACT_272, ACT_273, ACT_274, ACT_275, ACT_276, ACT_277, ACT_278, ACT_279, ACT_280, ACT_281, ACT_282, ACT_283, ACT_284, ACT_285, ACT_286, ACT_287, ACT_288, ACT_289, ACT_290, ACT_291} : P_DCCP_BtoN;
+  TRUE : NONE;
+esac;
+ASSIGN init(Network_s) := ST___entry_Network;
+ASSIGN next(Network_s) := case
+  step = ACT_0 : ST___nested_if_Network_1;
+  step = ACT_1 : ST___entry_Network;
+  step = ACT_2 : ST___entry_Network;
+  step = ACT_3 : ST___nested_if_Network_2;
+  step = ACT_4 : ST___entry_Network;
+  step = ACT_5 : ST___entry_Network;
+  TRUE : Network_s;
+esac;
+ASSIGN init(DCCP_AtoN_s) := ST___entry_DCCP;
+ASSIGN next(DCCP_AtoN_s) := case
+  step = ACT_6 : ST_CLOSED;
+  step = ACT_7 : ST___choice_DCCP_AtoN_CLOSED_1;
+  step = ACT_8 : ST_LISTEN;
+  step = ACT_9 : ST_REQUEST;
+  step = ACT_10 : ST___micro_DCCP_AtoN_4_0;
+  step = ACT_11 : ST_RESPOND;
+  step = ACT_12 : ST_LISTEN;
+  step = ACT_13 : ST___micro_DCCP_AtoN_6_0;
+  step = ACT_14 : ST_LISTEN;
+  step = ACT_15 : ST___micro_DCCP_AtoN_7_0;
+  step = ACT_16 : ST_LISTEN;
+  step = ACT_17 : ST___micro_DCCP_AtoN_8_0;
+  step = ACT_18 : ST_LISTEN;
+  step = ACT_19 : ST___micro_DCCP_AtoN_9_0;
+  step = ACT_20 : ST_LISTEN;
+  step = ACT_21 : ST___micro_DCCP_AtoN_10_0;
+  step = ACT_22 : ST_LISTEN;
+  step = ACT_23 : ST___micro_DCCP_AtoN_11_0;
+  step = ACT_24 : ST_LISTEN;
+  step = ACT_25 : ST___micro_DCCP_AtoN_12_0;
+  step = ACT_26 : ST_LISTEN;
+  step = ACT_27 : ST___micro_DCCP_AtoN_13_0;
+  step = ACT_28 : ST_LISTEN;
+  step = ACT_29 : ST_CLOSED;
+  step = ACT_30 : ST___choice_DCCP_AtoN_REQUEST_14;
+  step = ACT_31 : ST___micro_DCCP_AtoN_16_0;
+  step = ACT_32 : ST_PARTOPEN;
+  step = ACT_33 : ST_CLOSED;
+  step = ACT_34 : ST___micro_DCCP_AtoN_18_0;
+  step = ACT_35 : ST_CLOSED;
+  step = ACT_36 : ST___micro_DCCP_AtoN_19_0;
+  step = ACT_37 : ST_REQUEST;
+  step = ACT_38 : ST___micro_DCCP_AtoN_20_0;
+  step = ACT_39 : ST_REQUEST;
+  step = ACT_40 : ST___micro_DCCP_AtoN_21_0;
+  step = ACT_41 : ST_REQUEST;
+  step = ACT_42 : ST___micro_DCCP_AtoN_22_0;
+  step = ACT_43 : ST_REQUEST;
+  step = ACT_44 : ST___micro_DCCP_AtoN_23_0;
+  step = ACT_45 : ST_REQUEST;
+  step = ACT_46 : ST___micro_DCCP_AtoN_24_0;
+  step = ACT_47 : ST_REQUEST;
+  step = ACT_48 : ST___micro_DCCP_AtoN_25_0;
+  step = ACT_49 : ST_REQUEST;
+  step = ACT_50 : ST_REQUEST;
+  step = ACT_51 : ST_CLOSED;
+  step = ACT_52 : ST___choice_DCCP_AtoN_RESPOND_26;
+  step = ACT_53 : ST_OPEN;
+  step = ACT_54 : ST_OPEN;
+  step = ACT_55 : ST___micro_DCCP_AtoN_31_0;
+  step = ACT_56 : ST___choice_DCCP_AtoN_RESPOND_26;
+  step = ACT_57 : ST___micro_DCCP_AtoN_32_0;
+  step = ACT_58 : ST___choice_DCCP_AtoN_RESPOND_26;
+  step = ACT_59 : ST___micro_DCCP_AtoN_33_0;
+  step = ACT_60 : ST___choice_DCCP_AtoN_RESPOND_26;
+  step = ACT_61 : ST___micro_DCCP_AtoN_34_0;
+  step = ACT_62 : ST_CLOSING;
+  step = ACT_63 : ST___micro_DCCP_AtoN_35_0;
+  step = ACT_64 : ST_CLOSED;
+  step = ACT_65 : ST_CLOSED;
+  step = ACT_66 : ST___micro_DCCP_AtoN_37_0;
+  step = ACT_67 : ST___choice_DCCP_AtoN_RESPOND_26;
+  step = ACT_68 : ST___choice_DCCP_AtoN_RESPOND_26;
+  step = ACT_69 : ST___nested_if_DCCP_3;
+  step = ACT_70 : ST___nested_join_DCCP_4;
+  step = ACT_71 : ST___nested_join_DCCP_4;
+  step = ACT_72 : ST_CLOSED;
+  step = ACT_73 : ST___choice_DCCP_AtoN_RESPOND_26;
+  step = ACT_74 : ST_CLOSED;
+  step = ACT_75 : ST___micro_DCCP_AtoN_45_0;
+  step = ACT_76 : ST_OPEN;
+  step = ACT_77 : ST___micro_DCCP_AtoN_46_0;
+  step = ACT_78 : ST_OPEN;
+  step = ACT_79 : ST_PARTOPEN;
+  step = ACT_80 : ST_CLOSED;
+  step = ACT_81 : ST___micro_DCCP_AtoN_49_0;
+  step = ACT_82 : ST_CLOSING;
+  step = ACT_83 : ST___micro_DCCP_AtoN_50_0;
+  step = ACT_84 : ST_CLOSED;
+  step = ACT_85 : ST_OPEN;
+  step = ACT_86 : ST___micro_DCCP_AtoN_52_0;
+  step = ACT_87 : ST_PARTOPEN;
+  step = ACT_88 : ST___micro_DCCP_AtoN_53_0;
+  step = ACT_89 : ST_PARTOPEN;
+  step = ACT_90 : ST_CLOSED;
+  step = ACT_91 : ST___micro_DCCP_AtoN_55_0;
+  step = ACT_92 : ST_OPEN;
+  step = ACT_93 : ST_OPEN;
+  step = ACT_94 : ST_OPEN;
+  step = ACT_95 : ST_OPEN;
+  step = ACT_96 : ST_OPEN;
+  step = ACT_97 : ST_OPEN;
+  step = ACT_98 : ST_OPEN;
+  step = ACT_99 : ST___micro_DCCP_AtoN_62_0;
+  step = ACT_100 : ST_CLOSEREQ;
+  step = ACT_101 : ST___micro_DCCP_AtoN_63_0;
+  step = ACT_102 : ST_CLOSED;
+  step = ACT_103 : ST___micro_DCCP_AtoN_64_0;
+  step = ACT_104 : ST_CLOSING;
+  step = ACT_105 : ST___micro_DCCP_AtoN_65_0;
+  step = ACT_106 : ST_CLOSING;
+  step = ACT_107 : ST_CLOSED;
+  step = ACT_108 : ST___micro_DCCP_AtoN_67_0;
+  step = ACT_109 : ST_OPEN;
+  step = ACT_110 : ST___micro_DCCP_AtoN_68_0;
+  step = ACT_111 : ST_OPEN;
+  step = ACT_112 : ST_CLOSED;
+  step = ACT_113 : ST___micro_DCCP_AtoN_70_0;
+  step = ACT_114 : ST_OPEN;
+  step = ACT_115 : ST_OPEN;
+  step = ACT_116 : ST___micro_DCCP_AtoN_72_0;
+  step = ACT_117 : ST_CLOSED;
+  step = ACT_118 : ST_TIMEWAIT;
+  step = ACT_119 : ST_CLOSEREQ;
+  step = ACT_120 : ST_CLOSEREQ;
+  step = ACT_121 : ST_CLOSEREQ;
+  step = ACT_122 : ST_CLOSEREQ;
+  step = ACT_123 : ST___micro_DCCP_AtoN_78_0;
+  step = ACT_124 : ST_CLOSEREQ;
+  step = ACT_125 : ST___micro_DCCP_AtoN_79_0;
+  step = ACT_126 : ST_CLOSEREQ;
+  step = ACT_127 : ST___micro_DCCP_AtoN_80_0;
+  step = ACT_128 : ST_CLOSEREQ;
+  step = ACT_129 : ST_CLOSEREQ;
+  step = ACT_130 : ST_CLOSEREQ;
+  step = ACT_131 : ST_CLOSED;
+  step = ACT_132 : ST_TIMEWAIT;
+  step = ACT_133 : ST___micro_DCCP_AtoN_85_0;
+  step = ACT_134 : ST_CLOSED;
+  step = ACT_135 : ST_CLOSING;
+  step = ACT_136 : ST_CLOSING;
+  step = ACT_137 : ST_CLOSING;
+  step = ACT_138 : ST_CLOSING;
+  step = ACT_139 : ST___micro_DCCP_AtoN_90_0;
+  step = ACT_140 : ST_CLOSING;
+  step = ACT_141 : ST___micro_DCCP_AtoN_91_0;
+  step = ACT_142 : ST_CLOSING;
+  step = ACT_143 : ST___micro_DCCP_AtoN_92_0;
+  step = ACT_144 : ST_CLOSING;
+  step = ACT_145 : ST_CLOSING;
+  step = ACT_146 : ST_CLOSING;
+  step = ACT_147 : ST_CLOSED;
+  step = ACT_148 : ST_CLOSED;
+  TRUE : DCCP_AtoN_s;
+esac;
+ASSIGN init(DCCP_BtoN_s) := ST___entry_DCCP;
+ASSIGN next(DCCP_BtoN_s) := case
+  step = ACT_149 : ST_CLOSED;
+  step = ACT_150 : ST___choice_DCCP_BtoN_CLOSED_1;
+  step = ACT_151 : ST_LISTEN;
+  step = ACT_152 : ST_REQUEST;
+  step = ACT_153 : ST___micro_DCCP_BtoN_4_0;
+  step = ACT_154 : ST_RESPOND;
+  step = ACT_155 : ST_LISTEN;
+  step = ACT_156 : ST___micro_DCCP_BtoN_6_0;
+  step = ACT_157 : ST_LISTEN;
+  step = ACT_158 : ST___micro_DCCP_BtoN_7_0;
+  step = ACT_159 : ST_LISTEN;
+  step = ACT_160 : ST___micro_DCCP_BtoN_8_0;
+  step = ACT_161 : ST_LISTEN;
+  step = ACT_162 : ST___micro_DCCP_BtoN_9_0;
+  step = ACT_163 : ST_LISTEN;
+  step = ACT_164 : ST___micro_DCCP_BtoN_10_0;
+  step = ACT_165 : ST_LISTEN;
+  step = ACT_166 : ST___micro_DCCP_BtoN_11_0;
+  step = ACT_167 : ST_LISTEN;
+  step = ACT_168 : ST___micro_DCCP_BtoN_12_0;
+  step = ACT_169 : ST_LISTEN;
+  step = ACT_170 : ST___micro_DCCP_BtoN_13_0;
+  step = ACT_171 : ST_LISTEN;
+  step = ACT_172 : ST_CLOSED;
+  step = ACT_173 : ST___choice_DCCP_BtoN_REQUEST_14;
+  step = ACT_174 : ST___micro_DCCP_BtoN_16_0;
+  step = ACT_175 : ST_PARTOPEN;
+  step = ACT_176 : ST_CLOSED;
+  step = ACT_177 : ST___micro_DCCP_BtoN_18_0;
+  step = ACT_178 : ST_CLOSED;
+  step = ACT_179 : ST___micro_DCCP_BtoN_19_0;
+  step = ACT_180 : ST_REQUEST;
+  step = ACT_181 : ST___micro_DCCP_BtoN_20_0;
+  step = ACT_182 : ST_REQUEST;
+  step = ACT_183 : ST___micro_DCCP_BtoN_21_0;
+  step = ACT_184 : ST_REQUEST;
+  step = ACT_185 : ST___micro_DCCP_BtoN_22_0;
+  step = ACT_186 : ST_REQUEST;
+  step = ACT_187 : ST___micro_DCCP_BtoN_23_0;
+  step = ACT_188 : ST_REQUEST;
+  step = ACT_189 : ST___micro_DCCP_BtoN_24_0;
+  step = ACT_190 : ST_REQUEST;
+  step = ACT_191 : ST___micro_DCCP_BtoN_25_0;
+  step = ACT_192 : ST_REQUEST;
+  step = ACT_193 : ST_REQUEST;
+  step = ACT_194 : ST_CLOSED;
+  step = ACT_195 : ST___choice_DCCP_BtoN_RESPOND_26;
+  step = ACT_196 : ST_OPEN;
+  step = ACT_197 : ST_OPEN;
+  step = ACT_198 : ST___micro_DCCP_BtoN_31_0;
+  step = ACT_199 : ST___choice_DCCP_BtoN_RESPOND_26;
+  step = ACT_200 : ST___micro_DCCP_BtoN_32_0;
+  step = ACT_201 : ST___choice_DCCP_BtoN_RESPOND_26;
+  step = ACT_202 : ST___micro_DCCP_BtoN_33_0;
+  step = ACT_203 : ST___choice_DCCP_BtoN_RESPOND_26;
+  step = ACT_204 : ST___micro_DCCP_BtoN_34_0;
+  step = ACT_205 : ST_CLOSING;
+  step = ACT_206 : ST___micro_DCCP_BtoN_35_0;
+  step = ACT_207 : ST_CLOSED;
+  step = ACT_208 : ST_CLOSED;
+  step = ACT_209 : ST___micro_DCCP_BtoN_37_0;
+  step = ACT_210 : ST___choice_DCCP_BtoN_RESPOND_26;
+  step = ACT_211 : ST___choice_DCCP_BtoN_RESPOND_26;
+  step = ACT_212 : ST___nested_if_DCCP_3;
+  step = ACT_213 : ST___nested_join_DCCP_4;
+  step = ACT_214 : ST___nested_join_DCCP_4;
+  step = ACT_215 : ST_CLOSED;
+  step = ACT_216 : ST___choice_DCCP_BtoN_RESPOND_26;
+  step = ACT_217 : ST_CLOSED;
+  step = ACT_218 : ST___micro_DCCP_BtoN_45_0;
+  step = ACT_219 : ST_OPEN;
+  step = ACT_220 : ST___micro_DCCP_BtoN_46_0;
+  step = ACT_221 : ST_OPEN;
+  step = ACT_222 : ST_PARTOPEN;
+  step = ACT_223 : ST_CLOSED;
+  step = ACT_224 : ST___micro_DCCP_BtoN_49_0;
+  step = ACT_225 : ST_CLOSING;
+  step = ACT_226 : ST___micro_DCCP_BtoN_50_0;
+  step = ACT_227 : ST_CLOSED;
+  step = ACT_228 : ST_OPEN;
+  step = ACT_229 : ST___micro_DCCP_BtoN_52_0;
+  step = ACT_230 : ST_PARTOPEN;
+  step = ACT_231 : ST___micro_DCCP_BtoN_53_0;
+  step = ACT_232 : ST_PARTOPEN;
+  step = ACT_233 : ST_CLOSED;
+  step = ACT_234 : ST___micro_DCCP_BtoN_55_0;
+  step = ACT_235 : ST_OPEN;
+  step = ACT_236 : ST_OPEN;
+  step = ACT_237 : ST_OPEN;
+  step = ACT_238 : ST_OPEN;
+  step = ACT_239 : ST_OPEN;
+  step = ACT_240 : ST_OPEN;
+  step = ACT_241 : ST_OPEN;
+  step = ACT_242 : ST___micro_DCCP_BtoN_62_0;
+  step = ACT_243 : ST_CLOSEREQ;
+  step = ACT_244 : ST___micro_DCCP_BtoN_63_0;
+  step = ACT_245 : ST_CLOSED;
+  step = ACT_246 : ST___micro_DCCP_BtoN_64_0;
+  step = ACT_247 : ST_CLOSING;
+  step = ACT_248 : ST___micro_DCCP_BtoN_65_0;
+  step = ACT_249 : ST_CLOSING;
+  step = ACT_250 : ST_CLOSED;
+  step = ACT_251 : ST___micro_DCCP_BtoN_67_0;
+  step = ACT_252 : ST_OPEN;
+  step = ACT_253 : ST___micro_DCCP_BtoN_68_0;
+  step = ACT_254 : ST_OPEN;
+  step = ACT_255 : ST_CLOSED;
+  step = ACT_256 : ST___micro_DCCP_BtoN_70_0;
+  step = ACT_257 : ST_OPEN;
+  step = ACT_258 : ST_OPEN;
+  step = ACT_259 : ST___micro_DCCP_BtoN_72_0;
+  step = ACT_260 : ST_CLOSED;
+  step = ACT_261 : ST_TIMEWAIT;
+  step = ACT_262 : ST_CLOSEREQ;
+  step = ACT_263 : ST_CLOSEREQ;
+  step = ACT_264 : ST_CLOSEREQ;
+  step = ACT_265 : ST_CLOSEREQ;
+  step = ACT_266 : ST___micro_DCCP_BtoN_78_0;
+  step = ACT_267 : ST_CLOSEREQ;
+  step = ACT_268 : ST___micro_DCCP_BtoN_79_0;
+  step = ACT_269 : ST_CLOSEREQ;
+  step = ACT_270 : ST___micro_DCCP_BtoN_80_0;
+  step = ACT_271 : ST_CLOSEREQ;
+  step = ACT_272 : ST_CLOSEREQ;
+  step = ACT_273 : ST_CLOSEREQ;
+  step = ACT_274 : ST_CLOSED;
+  step = ACT_275 : ST_TIMEWAIT;
+  step = ACT_276 : ST___micro_DCCP_BtoN_85_0;
+  step = ACT_277 : ST_CLOSED;
+  step = ACT_278 : ST_CLOSING;
+  step = ACT_279 : ST_CLOSING;
+  step = ACT_280 : ST_CLOSING;
+  step = ACT_281 : ST_CLOSING;
+  step = ACT_282 : ST___micro_DCCP_BtoN_90_0;
+  step = ACT_283 : ST_CLOSING;
+  step = ACT_284 : ST___micro_DCCP_BtoN_91_0;
+  step = ACT_285 : ST_CLOSING;
+  step = ACT_286 : ST___micro_DCCP_BtoN_92_0;
+  step = ACT_287 : ST_CLOSING;
+  step = ACT_288 : ST_CLOSING;
+  step = ACT_289 : ST_CLOSING;
+  step = ACT_290 : ST_CLOSED;
+  step = ACT_291 : ST_CLOSED;
+  TRUE : DCCP_BtoN_s;
+esac;
+ASSIGN init(Network_msg) := EMPTY;
+ASSIGN next(Network_msg) := case
+  step = ACT_0 : AtoN_0;
+  step = ACT_3 : BtoN_0;
+  TRUE : Network_msg;
+esac;
+ASSIGN init(DCCP_AtoN_I_am_active) := FALSE;
+ASSIGN next(DCCP_AtoN_I_am_active) := case
+  step = ACT_7 : FALSE;
+  step = ACT_30 : TRUE;
+  step = ACT_52 : FALSE;
+  TRUE : DCCP_AtoN_I_am_active;
+esac;
+ASSIGN init(DCCP_AtoN_i) := 0;
+ASSIGN next(DCCP_AtoN_i) := case
+  TRUE : DCCP_AtoN_i;
+esac;
+ASSIGN init(DCCP_BtoN_I_am_active) := FALSE;
+ASSIGN next(DCCP_BtoN_I_am_active) := case
+  step = ACT_150 : FALSE;
+  step = ACT_173 : TRUE;
+  step = ACT_195 : FALSE;
+  TRUE : DCCP_BtoN_I_am_active;
+esac;
+ASSIGN init(DCCP_BtoN_i) := 1;
+ASSIGN next(DCCP_BtoN_i) := case
+  TRUE : DCCP_BtoN_i;
+esac;
+ASSIGN init(AtoN_len) := 0;
+ASSIGN next(AtoN_len) := case
+  step = ACT_0 & AtoN_len = 1 : 0;
+  step = ACT_9 & AtoN_len = 0 : 1;
+  step = ACT_11 & AtoN_len = 0 : 1;
+  step = ACT_14 & AtoN_len = 0 : 1;
+  step = ACT_16 & AtoN_len = 0 : 1;
+  step = ACT_18 & AtoN_len = 0 : 1;
+  step = ACT_20 & AtoN_len = 0 : 1;
+  step = ACT_22 & AtoN_len = 0 : 1;
+  step = ACT_24 & AtoN_len = 0 : 1;
+  step = ACT_26 & AtoN_len = 0 : 1;
+  step = ACT_28 & AtoN_len = 0 : 1;
+  step = ACT_32 & AtoN_len = 0 : 1;
+  step = ACT_35 & AtoN_len = 0 : 1;
+  step = ACT_37 & AtoN_len = 0 : 1;
+  step = ACT_39 & AtoN_len = 0 : 1;
+  step = ACT_41 & AtoN_len = 0 : 1;
+  step = ACT_43 & AtoN_len = 0 : 1;
+  step = ACT_45 & AtoN_len = 0 : 1;
+  step = ACT_47 & AtoN_len = 0 : 1;
+  step = ACT_49 & AtoN_len = 0 : 1;
+  step = ACT_50 & AtoN_len = 0 : 1;
+  step = ACT_56 & AtoN_len = 0 : 1;
+  step = ACT_58 & AtoN_len = 0 : 1;
+  step = ACT_60 & AtoN_len = 0 : 1;
+  step = ACT_62 & AtoN_len = 0 : 1;
+  step = ACT_64 & AtoN_len = 0 : 1;
+  step = ACT_67 & AtoN_len = 0 : 1;
+  step = ACT_70 & AtoN_len = 0 : 1;
+  step = ACT_73 & AtoN_len = 0 : 1;
+  step = ACT_74 & AtoN_len = 0 : 1;
+  step = ACT_76 & AtoN_len = 0 : 1;
+  step = ACT_78 & AtoN_len = 0 : 1;
+  step = ACT_79 & AtoN_len = 0 : 1;
+  step = ACT_82 & AtoN_len = 0 : 1;
+  step = ACT_84 & AtoN_len = 0 : 1;
+  step = ACT_87 & AtoN_len = 0 : 1;
+  step = ACT_89 & AtoN_len = 0 : 1;
+  step = ACT_92 & AtoN_len = 0 : 1;
+  step = ACT_94 & AtoN_len = 0 : 1;
+  step = ACT_95 & AtoN_len = 0 : 1;
+  step = ACT_100 & AtoN_len = 0 : 1;
+  step = ACT_102 & AtoN_len = 0 : 1;
+  step = ACT_104 & AtoN_len = 0 : 1;
+  step = ACT_106 & AtoN_len = 0 : 1;
+  step = ACT_109 & AtoN_len = 0 : 1;
+  step = ACT_111 & AtoN_len = 0 : 1;
+  step = ACT_114 & AtoN_len = 0 : 1;
+  step = ACT_117 & AtoN_len = 0 : 1;
+  step = ACT_124 & AtoN_len = 0 : 1;
+  step = ACT_126 & AtoN_len = 0 : 1;
+  step = ACT_128 & AtoN_len = 0 : 1;
+  step = ACT_130 & AtoN_len = 0 : 1;
+  step = ACT_134 & AtoN_len = 0 : 1;
+  step = ACT_140 & AtoN_len = 0 : 1;
+  step = ACT_142 & AtoN_len = 0 : 1;
+  step = ACT_144 & AtoN_len = 0 : 1;
+  step = ACT_146 & AtoN_len = 0 : 1;
+  TRUE : AtoN_len;
+esac;
+ASSIGN init(AtoN_0) := EMPTY;
+ASSIGN next(AtoN_0) := case
+  step = ACT_0 : EMPTY;
+  step = ACT_9 & AtoN_len = 0 : M_DCCP_REQUEST;
+  step = ACT_11 & AtoN_len = 0 : M_DCCP_RESPONSE;
+  step = ACT_14 & AtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_16 & AtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_18 & AtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_20 & AtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_22 & AtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_24 & AtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_26 & AtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_28 & AtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_32 & AtoN_len = 0 : M_DCCP_ACK;
+  step = ACT_35 & AtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_37 & AtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_39 & AtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_41 & AtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_43 & AtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_45 & AtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_47 & AtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_49 & AtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_50 & AtoN_len = 0 : M_DCCP_REQUEST;
+  step = ACT_56 & AtoN_len = 0 : M_DCCP_RESPONSE;
+  step = ACT_58 & AtoN_len = 0 : M_DCCP_SYNC;
+  step = ACT_60 & AtoN_len = 0 : M_DCCP_SYNC;
+  step = ACT_62 & AtoN_len = 0 : M_DCCP_CLOSE;
+  step = ACT_64 & AtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_67 & AtoN_len = 0 : M_DCCP_SYNCACK;
+  step = ACT_70 & AtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_73 & AtoN_len = 0 : M_DCCP_DATA;
+  step = ACT_74 & AtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_76 & AtoN_len = 0 : M_DCCP_ACK;
+  step = ACT_78 & AtoN_len = 0 : M_DCCP_ACK;
+  step = ACT_79 & AtoN_len = 0 : M_DCCP_DATAACK;
+  step = ACT_82 & AtoN_len = 0 : M_DCCP_CLOSE;
+  step = ACT_84 & AtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_87 & AtoN_len = 0 : M_DCCP_ACK;
+  step = ACT_89 & AtoN_len = 0 : M_DCCP_SYNC;
+  step = ACT_92 & AtoN_len = 0 : M_DCCP_SYNCACK;
+  step = ACT_94 & AtoN_len = 0 : M_DCCP_DATA;
+  step = ACT_95 & AtoN_len = 0 : M_DCCP_DATAACK;
+  step = ACT_100 & AtoN_len = 0 : M_DCCP_CLOSEREQ;
+  step = ACT_102 & AtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_104 & AtoN_len = 0 : M_DCCP_CLOSE;
+  step = ACT_106 & AtoN_len = 0 : M_DCCP_CLOSE;
+  step = ACT_109 & AtoN_len = 0 : M_DCCP_SYNC;
+  step = ACT_111 & AtoN_len = 0 : M_DCCP_SYNC;
+  step = ACT_114 & AtoN_len = 0 : M_DCCP_SYNCACK;
+  step = ACT_117 & AtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_124 & AtoN_len = 0 : M_DCCP_SYNC;
+  step = ACT_126 & AtoN_len = 0 : M_DCCP_SYNC;
+  step = ACT_128 & AtoN_len = 0 : M_DCCP_SYNCACK;
+  step = ACT_130 & AtoN_len = 0 : M_DCCP_CLOSEREQ;
+  step = ACT_134 & AtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_140 & AtoN_len = 0 : M_DCCP_SYNC;
+  step = ACT_142 & AtoN_len = 0 : M_DCCP_SYNC;
+  step = ACT_144 & AtoN_len = 0 : M_DCCP_SYNCACK;
+  step = ACT_146 & AtoN_len = 0 : M_DCCP_CLOSE;
+  TRUE : AtoN_0;
+esac;
+ASSIGN init(NtoA_len) := 0;
+ASSIGN next(NtoA_len) := case
+  step = ACT_10 & NtoA_len = 1 : 0;
+  step = ACT_12 & NtoA_len = 1 : 0;
+  step = ACT_13 & NtoA_len = 1 : 0;
+  step = ACT_15 & NtoA_len = 1 : 0;
+  step = ACT_17 & NtoA_len = 1 : 0;
+  step = ACT_19 & NtoA_len = 1 : 0;
+  step = ACT_21 & NtoA_len = 1 : 0;
+  step = ACT_23 & NtoA_len = 1 : 0;
+  step = ACT_25 & NtoA_len = 1 : 0;
+  step = ACT_27 & NtoA_len = 1 : 0;
+  step = ACT_31 & NtoA_len = 1 : 0;
+  step = ACT_33 & NtoA_len = 1 : 0;
+  step = ACT_34 & NtoA_len = 1 : 0;
+  step = ACT_36 & NtoA_len = 1 : 0;
+  step = ACT_38 & NtoA_len = 1 : 0;
+  step = ACT_40 & NtoA_len = 1 : 0;
+  step = ACT_42 & NtoA_len = 1 : 0;
+  step = ACT_44 & NtoA_len = 1 : 0;
+  step = ACT_46 & NtoA_len = 1 : 0;
+  step = ACT_48 & NtoA_len = 1 : 0;
+  step = ACT_53 & NtoA_len = 1 : 0;
+  step = ACT_54 & NtoA_len = 1 : 0;
+  step = ACT_55 & NtoA_len = 1 : 0;
+  step = ACT_57 & NtoA_len = 1 : 0;
+  step = ACT_59 & NtoA_len = 1 : 0;
+  step = ACT_61 & NtoA_len = 1 : 0;
+  step = ACT_63 & NtoA_len = 1 : 0;
+  step = ACT_65 & NtoA_len = 1 : 0;
+  step = ACT_66 & NtoA_len = 1 : 0;
+  step = ACT_68 & NtoA_len = 1 : 0;
+  step = ACT_75 & NtoA_len = 1 : 0;
+  step = ACT_77 & NtoA_len = 1 : 0;
+  step = ACT_81 & NtoA_len = 1 : 0;
+  step = ACT_83 & NtoA_len = 1 : 0;
+  step = ACT_85 & NtoA_len = 1 : 0;
+  step = ACT_86 & NtoA_len = 1 : 0;
+  step = ACT_88 & NtoA_len = 1 : 0;
+  step = ACT_90 & NtoA_len = 1 : 0;
+  step = ACT_91 & NtoA_len = 1 : 0;
+  step = ACT_93 & NtoA_len = 1 : 0;
+  step = ACT_96 & NtoA_len = 1 : 0;
+  step = ACT_97 & NtoA_len = 1 : 0;
+  step = ACT_98 & NtoA_len = 1 : 0;
+  step = ACT_101 & NtoA_len = 1 : 0;
+  step = ACT_105 & NtoA_len = 1 : 0;
+  step = ACT_108 & NtoA_len = 1 : 0;
+  step = ACT_110 & NtoA_len = 1 : 0;
+  step = ACT_112 & NtoA_len = 1 : 0;
+  step = ACT_113 & NtoA_len = 1 : 0;
+  step = ACT_115 & NtoA_len = 1 : 0;
+  step = ACT_116 & NtoA_len = 1 : 0;
+  step = ACT_118 & NtoA_len = 1 : 0;
+  step = ACT_119 & NtoA_len = 1 : 0;
+  step = ACT_120 & NtoA_len = 1 : 0;
+  step = ACT_121 & NtoA_len = 1 : 0;
+  step = ACT_122 & NtoA_len = 1 : 0;
+  step = ACT_123 & NtoA_len = 1 : 0;
+  step = ACT_125 & NtoA_len = 1 : 0;
+  step = ACT_127 & NtoA_len = 1 : 0;
+  step = ACT_129 & NtoA_len = 1 : 0;
+  step = ACT_132 & NtoA_len = 1 : 0;
+  step = ACT_133 & NtoA_len = 1 : 0;
+  step = ACT_135 & NtoA_len = 1 : 0;
+  step = ACT_136 & NtoA_len = 1 : 0;
+  step = ACT_137 & NtoA_len = 1 : 0;
+  step = ACT_138 & NtoA_len = 1 : 0;
+  step = ACT_139 & NtoA_len = 1 : 0;
+  step = ACT_141 & NtoA_len = 1 : 0;
+  step = ACT_143 & NtoA_len = 1 : 0;
+  step = ACT_145 & NtoA_len = 1 : 0;
+  step = ACT_4 & NtoA_len = 0 : 1;
+  TRUE : NtoA_len;
+esac;
+ASSIGN init(NtoA_0) := EMPTY;
+ASSIGN next(NtoA_0) := case
+  step = ACT_10 : EMPTY;
+  step = ACT_12 : EMPTY;
+  step = ACT_13 : EMPTY;
+  step = ACT_15 : EMPTY;
+  step = ACT_17 : EMPTY;
+  step = ACT_19 : EMPTY;
+  step = ACT_21 : EMPTY;
+  step = ACT_23 : EMPTY;
+  step = ACT_25 : EMPTY;
+  step = ACT_27 : EMPTY;
+  step = ACT_31 : EMPTY;
+  step = ACT_33 : EMPTY;
+  step = ACT_34 : EMPTY;
+  step = ACT_36 : EMPTY;
+  step = ACT_38 : EMPTY;
+  step = ACT_40 : EMPTY;
+  step = ACT_42 : EMPTY;
+  step = ACT_44 : EMPTY;
+  step = ACT_46 : EMPTY;
+  step = ACT_48 : EMPTY;
+  step = ACT_53 : EMPTY;
+  step = ACT_54 : EMPTY;
+  step = ACT_55 : EMPTY;
+  step = ACT_57 : EMPTY;
+  step = ACT_59 : EMPTY;
+  step = ACT_61 : EMPTY;
+  step = ACT_63 : EMPTY;
+  step = ACT_65 : EMPTY;
+  step = ACT_66 : EMPTY;
+  step = ACT_68 : EMPTY;
+  step = ACT_75 : EMPTY;
+  step = ACT_77 : EMPTY;
+  step = ACT_81 : EMPTY;
+  step = ACT_83 : EMPTY;
+  step = ACT_85 : EMPTY;
+  step = ACT_86 : EMPTY;
+  step = ACT_88 : EMPTY;
+  step = ACT_90 : EMPTY;
+  step = ACT_91 : EMPTY;
+  step = ACT_93 : EMPTY;
+  step = ACT_96 : EMPTY;
+  step = ACT_97 : EMPTY;
+  step = ACT_98 : EMPTY;
+  step = ACT_101 : EMPTY;
+  step = ACT_105 : EMPTY;
+  step = ACT_108 : EMPTY;
+  step = ACT_110 : EMPTY;
+  step = ACT_112 : EMPTY;
+  step = ACT_113 : EMPTY;
+  step = ACT_115 : EMPTY;
+  step = ACT_116 : EMPTY;
+  step = ACT_118 : EMPTY;
+  step = ACT_119 : EMPTY;
+  step = ACT_120 : EMPTY;
+  step = ACT_121 : EMPTY;
+  step = ACT_122 : EMPTY;
+  step = ACT_123 : EMPTY;
+  step = ACT_125 : EMPTY;
+  step = ACT_127 : EMPTY;
+  step = ACT_129 : EMPTY;
+  step = ACT_132 : EMPTY;
+  step = ACT_133 : EMPTY;
+  step = ACT_135 : EMPTY;
+  step = ACT_136 : EMPTY;
+  step = ACT_137 : EMPTY;
+  step = ACT_138 : EMPTY;
+  step = ACT_139 : EMPTY;
+  step = ACT_141 : EMPTY;
+  step = ACT_143 : EMPTY;
+  step = ACT_145 : EMPTY;
+  step = ACT_4 & NtoA_len = 0 : Network_msg;
+  TRUE : NtoA_0;
+esac;
+ASSIGN init(BtoN_len) := 0;
+ASSIGN next(BtoN_len) := case
+  step = ACT_3 & BtoN_len = 1 : 0;
+  step = ACT_152 & BtoN_len = 0 : 1;
+  step = ACT_154 & BtoN_len = 0 : 1;
+  step = ACT_157 & BtoN_len = 0 : 1;
+  step = ACT_159 & BtoN_len = 0 : 1;
+  step = ACT_161 & BtoN_len = 0 : 1;
+  step = ACT_163 & BtoN_len = 0 : 1;
+  step = ACT_165 & BtoN_len = 0 : 1;
+  step = ACT_167 & BtoN_len = 0 : 1;
+  step = ACT_169 & BtoN_len = 0 : 1;
+  step = ACT_171 & BtoN_len = 0 : 1;
+  step = ACT_175 & BtoN_len = 0 : 1;
+  step = ACT_178 & BtoN_len = 0 : 1;
+  step = ACT_180 & BtoN_len = 0 : 1;
+  step = ACT_182 & BtoN_len = 0 : 1;
+  step = ACT_184 & BtoN_len = 0 : 1;
+  step = ACT_186 & BtoN_len = 0 : 1;
+  step = ACT_188 & BtoN_len = 0 : 1;
+  step = ACT_190 & BtoN_len = 0 : 1;
+  step = ACT_192 & BtoN_len = 0 : 1;
+  step = ACT_193 & BtoN_len = 0 : 1;
+  step = ACT_199 & BtoN_len = 0 : 1;
+  step = ACT_201 & BtoN_len = 0 : 1;
+  step = ACT_203 & BtoN_len = 0 : 1;
+  step = ACT_205 & BtoN_len = 0 : 1;
+  step = ACT_207 & BtoN_len = 0 : 1;
+  step = ACT_210 & BtoN_len = 0 : 1;
+  step = ACT_213 & BtoN_len = 0 : 1;
+  step = ACT_216 & BtoN_len = 0 : 1;
+  step = ACT_217 & BtoN_len = 0 : 1;
+  step = ACT_219 & BtoN_len = 0 : 1;
+  step = ACT_221 & BtoN_len = 0 : 1;
+  step = ACT_222 & BtoN_len = 0 : 1;
+  step = ACT_225 & BtoN_len = 0 : 1;
+  step = ACT_227 & BtoN_len = 0 : 1;
+  step = ACT_230 & BtoN_len = 0 : 1;
+  step = ACT_232 & BtoN_len = 0 : 1;
+  step = ACT_235 & BtoN_len = 0 : 1;
+  step = ACT_237 & BtoN_len = 0 : 1;
+  step = ACT_238 & BtoN_len = 0 : 1;
+  step = ACT_243 & BtoN_len = 0 : 1;
+  step = ACT_245 & BtoN_len = 0 : 1;
+  step = ACT_247 & BtoN_len = 0 : 1;
+  step = ACT_249 & BtoN_len = 0 : 1;
+  step = ACT_252 & BtoN_len = 0 : 1;
+  step = ACT_254 & BtoN_len = 0 : 1;
+  step = ACT_257 & BtoN_len = 0 : 1;
+  step = ACT_260 & BtoN_len = 0 : 1;
+  step = ACT_267 & BtoN_len = 0 : 1;
+  step = ACT_269 & BtoN_len = 0 : 1;
+  step = ACT_271 & BtoN_len = 0 : 1;
+  step = ACT_273 & BtoN_len = 0 : 1;
+  step = ACT_277 & BtoN_len = 0 : 1;
+  step = ACT_283 & BtoN_len = 0 : 1;
+  step = ACT_285 & BtoN_len = 0 : 1;
+  step = ACT_287 & BtoN_len = 0 : 1;
+  step = ACT_289 & BtoN_len = 0 : 1;
+  TRUE : BtoN_len;
+esac;
+ASSIGN init(BtoN_0) := EMPTY;
+ASSIGN next(BtoN_0) := case
+  step = ACT_3 : EMPTY;
+  step = ACT_152 & BtoN_len = 0 : M_DCCP_REQUEST;
+  step = ACT_154 & BtoN_len = 0 : M_DCCP_RESPONSE;
+  step = ACT_157 & BtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_159 & BtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_161 & BtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_163 & BtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_165 & BtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_167 & BtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_169 & BtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_171 & BtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_175 & BtoN_len = 0 : M_DCCP_ACK;
+  step = ACT_178 & BtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_180 & BtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_182 & BtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_184 & BtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_186 & BtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_188 & BtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_190 & BtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_192 & BtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_193 & BtoN_len = 0 : M_DCCP_REQUEST;
+  step = ACT_199 & BtoN_len = 0 : M_DCCP_RESPONSE;
+  step = ACT_201 & BtoN_len = 0 : M_DCCP_SYNC;
+  step = ACT_203 & BtoN_len = 0 : M_DCCP_SYNC;
+  step = ACT_205 & BtoN_len = 0 : M_DCCP_CLOSE;
+  step = ACT_207 & BtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_210 & BtoN_len = 0 : M_DCCP_SYNCACK;
+  step = ACT_213 & BtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_216 & BtoN_len = 0 : M_DCCP_DATA;
+  step = ACT_217 & BtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_219 & BtoN_len = 0 : M_DCCP_ACK;
+  step = ACT_221 & BtoN_len = 0 : M_DCCP_ACK;
+  step = ACT_222 & BtoN_len = 0 : M_DCCP_DATAACK;
+  step = ACT_225 & BtoN_len = 0 : M_DCCP_CLOSE;
+  step = ACT_227 & BtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_230 & BtoN_len = 0 : M_DCCP_ACK;
+  step = ACT_232 & BtoN_len = 0 : M_DCCP_SYNC;
+  step = ACT_235 & BtoN_len = 0 : M_DCCP_SYNCACK;
+  step = ACT_237 & BtoN_len = 0 : M_DCCP_DATA;
+  step = ACT_238 & BtoN_len = 0 : M_DCCP_DATAACK;
+  step = ACT_243 & BtoN_len = 0 : M_DCCP_CLOSEREQ;
+  step = ACT_245 & BtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_247 & BtoN_len = 0 : M_DCCP_CLOSE;
+  step = ACT_249 & BtoN_len = 0 : M_DCCP_CLOSE;
+  step = ACT_252 & BtoN_len = 0 : M_DCCP_SYNC;
+  step = ACT_254 & BtoN_len = 0 : M_DCCP_SYNC;
+  step = ACT_257 & BtoN_len = 0 : M_DCCP_SYNCACK;
+  step = ACT_260 & BtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_267 & BtoN_len = 0 : M_DCCP_SYNC;
+  step = ACT_269 & BtoN_len = 0 : M_DCCP_SYNC;
+  step = ACT_271 & BtoN_len = 0 : M_DCCP_SYNCACK;
+  step = ACT_273 & BtoN_len = 0 : M_DCCP_CLOSEREQ;
+  step = ACT_277 & BtoN_len = 0 : M_DCCP_RESET;
+  step = ACT_283 & BtoN_len = 0 : M_DCCP_SYNC;
+  step = ACT_285 & BtoN_len = 0 : M_DCCP_SYNC;
+  step = ACT_287 & BtoN_len = 0 : M_DCCP_SYNCACK;
+  step = ACT_289 & BtoN_len = 0 : M_DCCP_CLOSE;
+  TRUE : BtoN_0;
+esac;
+ASSIGN init(NtoB_len) := 0;
+ASSIGN next(NtoB_len) := case
+  step = ACT_153 & NtoB_len = 1 : 0;
+  step = ACT_155 & NtoB_len = 1 : 0;
+  step = ACT_156 & NtoB_len = 1 : 0;
+  step = ACT_158 & NtoB_len = 1 : 0;
+  step = ACT_160 & NtoB_len = 1 : 0;
+  step = ACT_162 & NtoB_len = 1 : 0;
+  step = ACT_164 & NtoB_len = 1 : 0;
+  step = ACT_166 & NtoB_len = 1 : 0;
+  step = ACT_168 & NtoB_len = 1 : 0;
+  step = ACT_170 & NtoB_len = 1 : 0;
+  step = ACT_174 & NtoB_len = 1 : 0;
+  step = ACT_176 & NtoB_len = 1 : 0;
+  step = ACT_177 & NtoB_len = 1 : 0;
+  step = ACT_179 & NtoB_len = 1 : 0;
+  step = ACT_181 & NtoB_len = 1 : 0;
+  step = ACT_183 & NtoB_len = 1 : 0;
+  step = ACT_185 & NtoB_len = 1 : 0;
+  step = ACT_187 & NtoB_len = 1 : 0;
+  step = ACT_189 & NtoB_len = 1 : 0;
+  step = ACT_191 & NtoB_len = 1 : 0;
+  step = ACT_196 & NtoB_len = 1 : 0;
+  step = ACT_197 & NtoB_len = 1 : 0;
+  step = ACT_198 & NtoB_len = 1 : 0;
+  step = ACT_200 & NtoB_len = 1 : 0;
+  step = ACT_202 & NtoB_len = 1 : 0;
+  step = ACT_204 & NtoB_len = 1 : 0;
+  step = ACT_206 & NtoB_len = 1 : 0;
+  step = ACT_208 & NtoB_len = 1 : 0;
+  step = ACT_209 & NtoB_len = 1 : 0;
+  step = ACT_211 & NtoB_len = 1 : 0;
+  step = ACT_218 & NtoB_len = 1 : 0;
+  step = ACT_220 & NtoB_len = 1 : 0;
+  step = ACT_224 & NtoB_len = 1 : 0;
+  step = ACT_226 & NtoB_len = 1 : 0;
+  step = ACT_228 & NtoB_len = 1 : 0;
+  step = ACT_229 & NtoB_len = 1 : 0;
+  step = ACT_231 & NtoB_len = 1 : 0;
+  step = ACT_233 & NtoB_len = 1 : 0;
+  step = ACT_234 & NtoB_len = 1 : 0;
+  step = ACT_236 & NtoB_len = 1 : 0;
+  step = ACT_239 & NtoB_len = 1 : 0;
+  step = ACT_240 & NtoB_len = 1 : 0;
+  step = ACT_241 & NtoB_len = 1 : 0;
+  step = ACT_244 & NtoB_len = 1 : 0;
+  step = ACT_248 & NtoB_len = 1 : 0;
+  step = ACT_251 & NtoB_len = 1 : 0;
+  step = ACT_253 & NtoB_len = 1 : 0;
+  step = ACT_255 & NtoB_len = 1 : 0;
+  step = ACT_256 & NtoB_len = 1 : 0;
+  step = ACT_258 & NtoB_len = 1 : 0;
+  step = ACT_259 & NtoB_len = 1 : 0;
+  step = ACT_261 & NtoB_len = 1 : 0;
+  step = ACT_262 & NtoB_len = 1 : 0;
+  step = ACT_263 & NtoB_len = 1 : 0;
+  step = ACT_264 & NtoB_len = 1 : 0;
+  step = ACT_265 & NtoB_len = 1 : 0;
+  step = ACT_266 & NtoB_len = 1 : 0;
+  step = ACT_268 & NtoB_len = 1 : 0;
+  step = ACT_270 & NtoB_len = 1 : 0;
+  step = ACT_272 & NtoB_len = 1 : 0;
+  step = ACT_275 & NtoB_len = 1 : 0;
+  step = ACT_276 & NtoB_len = 1 : 0;
+  step = ACT_278 & NtoB_len = 1 : 0;
+  step = ACT_279 & NtoB_len = 1 : 0;
+  step = ACT_280 & NtoB_len = 1 : 0;
+  step = ACT_281 & NtoB_len = 1 : 0;
+  step = ACT_282 & NtoB_len = 1 : 0;
+  step = ACT_284 & NtoB_len = 1 : 0;
+  step = ACT_286 & NtoB_len = 1 : 0;
+  step = ACT_288 & NtoB_len = 1 : 0;
+  step = ACT_1 & NtoB_len = 0 : 1;
+  TRUE : NtoB_len;
+esac;
+ASSIGN init(NtoB_0) := EMPTY;
+ASSIGN next(NtoB_0) := case
+  step = ACT_153 : EMPTY;
+  step = ACT_155 : EMPTY;
+  step = ACT_156 : EMPTY;
+  step = ACT_158 : EMPTY;
+  step = ACT_160 : EMPTY;
+  step = ACT_162 : EMPTY;
+  step = ACT_164 : EMPTY;
+  step = ACT_166 : EMPTY;
+  step = ACT_168 : EMPTY;
+  step = ACT_170 : EMPTY;
+  step = ACT_174 : EMPTY;
+  step = ACT_176 : EMPTY;
+  step = ACT_177 : EMPTY;
+  step = ACT_179 : EMPTY;
+  step = ACT_181 : EMPTY;
+  step = ACT_183 : EMPTY;
+  step = ACT_185 : EMPTY;
+  step = ACT_187 : EMPTY;
+  step = ACT_189 : EMPTY;
+  step = ACT_191 : EMPTY;
+  step = ACT_196 : EMPTY;
+  step = ACT_197 : EMPTY;
+  step = ACT_198 : EMPTY;
+  step = ACT_200 : EMPTY;
+  step = ACT_202 : EMPTY;
+  step = ACT_204 : EMPTY;
+  step = ACT_206 : EMPTY;
+  step = ACT_208 : EMPTY;
+  step = ACT_209 : EMPTY;
+  step = ACT_211 : EMPTY;
+  step = ACT_218 : EMPTY;
+  step = ACT_220 : EMPTY;
+  step = ACT_224 : EMPTY;
+  step = ACT_226 : EMPTY;
+  step = ACT_228 : EMPTY;
+  step = ACT_229 : EMPTY;
+  step = ACT_231 : EMPTY;
+  step = ACT_233 : EMPTY;
+  step = ACT_234 : EMPTY;
+  step = ACT_236 : EMPTY;
+  step = ACT_239 : EMPTY;
+  step = ACT_240 : EMPTY;
+  step = ACT_241 : EMPTY;
+  step = ACT_244 : EMPTY;
+  step = ACT_248 : EMPTY;
+  step = ACT_251 : EMPTY;
+  step = ACT_253 : EMPTY;
+  step = ACT_255 : EMPTY;
+  step = ACT_256 : EMPTY;
+  step = ACT_258 : EMPTY;
+  step = ACT_259 : EMPTY;
+  step = ACT_261 : EMPTY;
+  step = ACT_262 : EMPTY;
+  step = ACT_263 : EMPTY;
+  step = ACT_264 : EMPTY;
+  step = ACT_265 : EMPTY;
+  step = ACT_266 : EMPTY;
+  step = ACT_268 : EMPTY;
+  step = ACT_270 : EMPTY;
+  step = ACT_272 : EMPTY;
+  step = ACT_275 : EMPTY;
+  step = ACT_276 : EMPTY;
+  step = ACT_278 : EMPTY;
+  step = ACT_279 : EMPTY;
+  step = ACT_280 : EMPTY;
+  step = ACT_281 : EMPTY;
+  step = ACT_282 : EMPTY;
+  step = ACT_284 : EMPTY;
+  step = ACT_286 : EMPTY;
+  step = ACT_288 : EMPTY;
+  step = ACT_1 & NtoB_len = 0 : Network_msg;
+  TRUE : NtoB_0;
+esac;
+FAIRNESS (!enabled_Network | last_proc = P_Network)
+FAIRNESS (!enabled_DCCP_AtoN | last_proc = P_DCCP_AtoN)
+FAIRNESS (!enabled_DCCP_BtoN | last_proc = P_DCCP_BtoN)

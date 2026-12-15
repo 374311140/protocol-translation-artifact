@@ -1,0 +1,1 @@
+theta2 INVARSPEC timeout 21600.16

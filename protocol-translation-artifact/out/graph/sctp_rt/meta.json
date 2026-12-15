@@ -1,0 +1,60 @@
+{
+ "labels": {
+  "3": [
+   "CLOSED",
+   "LISTEN",
+   "COOKIE_WAIT",
+   "COOKIE_ECHOED",
+   "ESTABLISHED",
+   "SHUTDOWN_PENDING",
+   "SHUTDOWN_SENT",
+   "SHUTDOWN_RECEIVED",
+   "SHUTDOWN_ACK_SENT"
+  ],
+  "4": [
+   "CLOSED",
+   "LISTEN",
+   "COOKIE_WAIT",
+   "COOKIE_ECHOED",
+   "ESTABLISHED",
+   "SHUTDOWN_PENDING",
+   "SHUTDOWN_SENT",
+   "SHUTDOWN_RECEIVED",
+   "SHUTDOWN_ACK_SENT"
+  ]
+ },
+ "label_states": {
+  "3": [
+   3,
+   5,
+   7,
+   9,
+   11,
+   13,
+   15,
+   17,
+   19
+  ],
+  "4": [
+   3,
+   5,
+   7,
+   9,
+   11,
+   13,
+   15,
+   17,
+   19
+  ]
+ },
+ "pan": [
+  [
+   "6035",
+   ""
+  ],
+  [
+   "",
+   "16256"
+  ]
+ ]
+}

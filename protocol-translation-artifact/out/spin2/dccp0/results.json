@@ -1,0 +1,20 @@
+{
+ "theta1": {
+  "verdict": "false",
+  "seconds": 2.0,
+  "states": 53573,
+  "memMB": 15.587
+ },
+ "theta2": {
+  "verdict": "true",
+  "seconds": 2.32,
+  "states": 86056,
+  "memMB": 17.442
+ },
+ "theta3": {
+  "verdict": "true",
+  "seconds": 2.32,
+  "states": 86052,
+  "memMB": 17.442
+ }
+}

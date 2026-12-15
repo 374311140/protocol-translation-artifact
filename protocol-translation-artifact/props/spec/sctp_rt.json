@@ -1,0 +1,52 @@
+{
+ "endpoints": [
+  {
+   "pid": 3,
+   "proctype": "IRP_1",
+   "labels": [
+    "CLOSED",
+    "LISTEN",
+    "COOKIE_WAIT",
+    "COOKIE_ECHOED",
+    "ESTABLISHED",
+    "SHUTDOWN_PENDING",
+    "SHUTDOWN_SENT",
+    "SHUTDOWN_RECEIVED",
+    "SHUTDOWN_ACK_SENT"
+   ],
+   "locals": [
+    "outstanding",
+    "data_sent"
+   ]
+  },
+  {
+   "pid": 4,
+   "proctype": "IRP_1",
+   "labels": [
+    "CLOSED",
+    "LISTEN",
+    "COOKIE_WAIT",
+    "COOKIE_ECHOED",
+    "ESTABLISHED",
+    "SHUTDOWN_PENDING",
+    "SHUTDOWN_SENT",
+    "SHUTDOWN_RECEIVED",
+    "SHUTDOWN_ACK_SENT"
+   ],
+   "locals": [
+    "outstanding",
+    "data_sent"
+   ]
+  }
+ ],
+ "globals": [
+  "st[0]",
+  "st[1]"
+ ],
+ "channels": [
+  "AtoN",
+  "NtoA",
+  "BtoN",
+  "NtoB"
+ ]
+}

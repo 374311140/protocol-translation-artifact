@@ -1,0 +1,6 @@
+theta1 INVARSPEC false 3.89
+theta2 INVARSPEC true 4.02
+theta3 INVARSPEC true 4.07
+theta4 CTLSPEC true 13.28
+theta5 CTLSPEC true 13.24
+theta6 CTLSPEC false 14.9

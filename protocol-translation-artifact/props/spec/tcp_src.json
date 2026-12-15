@@ -1,0 +1,52 @@
+{
+ "endpoints": [
+  {
+   "pid": 1,
+   "proctype": "TCP",
+   "labels": [
+    "CLOSED",
+    "LISTEN",
+    "SYN_SENT",
+    "SYN_RECEIVED",
+    "ESTABLISHED",
+    "FIN_WAIT_1",
+    "CLOSE_WAIT",
+    "FIN_WAIT_2",
+    "CLOSING",
+    "LAST_ACK",
+    "TIME_WAIT",
+    "end"
+   ],
+   "locals": []
+  },
+  {
+   "pid": 2,
+   "proctype": "TCP",
+   "labels": [
+    "CLOSED",
+    "LISTEN",
+    "SYN_SENT",
+    "SYN_RECEIVED",
+    "ESTABLISHED",
+    "FIN_WAIT_1",
+    "CLOSE_WAIT",
+    "FIN_WAIT_2",
+    "CLOSING",
+    "LAST_ACK",
+    "TIME_WAIT",
+    "end"
+   ],
+   "locals": []
+  }
+ ],
+ "globals": [
+  "state[0]",
+  "state[1]"
+ ],
+ "channels": [
+  "AtoN",
+  "NtoA",
+  "BtoN",
+  "NtoB"
+ ]
+}

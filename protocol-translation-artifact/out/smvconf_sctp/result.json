@@ -1,0 +1,20 @@
+{
+ "(cf_stable -> cf_inS)": "true",
+ "cf_inR": "true",
+ "((cf_started & !cf_same_data) -> cf_inV)": "true",
+ "((((cf_started & cf_prev_stable) & cf_stable) & !(cf_same_da": "true",
+ "time_sub": 71.47,
+ "EF (cf_stable & cf_hit)": "true",
+ "time_S": 216.44,
+ "EF (((cf_started & cf_prev_stable) & cf_stable) & cf_hit)": "true",
+ "time_D": 272.11,
+ "sizes": {
+  "S": 547,
+  "E": 0,
+  "I": 0,
+  "T": 0,
+  "D": 506,
+  "V": 4686,
+  "R": 1467
+ }
+}

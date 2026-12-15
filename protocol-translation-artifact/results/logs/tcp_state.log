@@ -1,0 +1,6 @@
+phi1 INVARSPEC true 0.55
+phi2 LTLSPEC true 4.5
+phi3 LTLSPEC true 1.8
+phi4 CTLSPEC true 0.76
+phi5 CTLSPEC true 0.77
+phi6 CTLSPEC true 0.81

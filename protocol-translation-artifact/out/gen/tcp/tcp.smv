@@ -1,0 +1,488 @@
+-- Generated from normalized IR using explicit bounded FIFO channels.
+-- Each IR edge commits atomically; split blocking sequences when interleaving matters.
+MODULE main
+IVAR
+  step : {ACT_0, ACT_1, ACT_2, ACT_3, ACT_4, ACT_5, ACT_6, ACT_7, ACT_8, ACT_9, ACT_10, ACT_11, ACT_12, ACT_13, ACT_14, ACT_15, ACT_16, ACT_17, ACT_18, ACT_19, ACT_20, ACT_21, ACT_22, ACT_23, ACT_24, ACT_25, ACT_26, ACT_27, ACT_28, ACT_29, ACT_30, ACT_31, ACT_32, ACT_33, ACT_34, ACT_35, ACT_36, ACT_37, ACT_38, ACT_39, ACT_40, ACT_41, ACT_42, ACT_43, ACT_44, ACT_45, ACT_46, ACT_47, ACT_48, ACT_49, ACT_50, ACT_51, ACT_52, ACT_53, ACT_54, ACT_55, ACT_56, ACT_57, ACT_58, ACT_59, ACT_60, ACT_61, ACT_62, ACT_63, ACT_64, ACT_65, ACT_66, ACT_67, ACT_68, ACT_69, ACT_70, ACT_71, ACT_72, ACT_73, ACT_74, ACT_75, ACT_76, ACT_77, ACT_78, ACT_79, ACT_80, ACT_81, IDLE};
+VAR
+  last_proc : {NONE, P_Network, P_TCP_AtoN, P_TCP_BtoN};
+  AtoN_len : 0..1;
+  AtoN_0 : {EMPTY, M_SYN, M_FIN, M_ACK, M_ABORT, M_CLOSE, M_RST, M_OPEN};
+  NtoA_len : 0..1;
+  NtoA_0 : {EMPTY, M_SYN, M_FIN, M_ACK, M_ABORT, M_CLOSE, M_RST, M_OPEN};
+  BtoN_len : 0..1;
+  BtoN_0 : {EMPTY, M_SYN, M_FIN, M_ACK, M_ABORT, M_CLOSE, M_RST, M_OPEN};
+  NtoB_len : 0..1;
+  NtoB_0 : {EMPTY, M_SYN, M_FIN, M_ACK, M_ABORT, M_CLOSE, M_RST, M_OPEN};
+  Network_s : {ST___entry_Network, ST___nested_if_Network_1, ST___nested_if_Network_2};
+  TCP_AtoN_s : {ST_CLOSED, ST_LISTEN, ST_SYN_SENT, ST_SYN_RECEIVED, ST_ESTABLISHED, ST_FIN_WAIT_1, ST_CLOSE_WAIT, ST_FIN_WAIT_2, ST_CLOSING, ST_LAST_ACK, ST_TIME_WAIT, ST_end, ST___entry_TCP, ST___nested_if_TCP_3, ST___end_TCP, ST___choice_TCP_AtoN_CLOSED_1, ST___choice_TCP_AtoN_LISTEN_3, ST___choice_TCP_AtoN_SYN_SENT_5, ST___choice_TCP_AtoN_ESTABLISHED_11, ST___choice_TCP_AtoN_FIN_WAIT_1_13, ST___micro_TCP_AtoN_5_0, ST___micro_TCP_AtoN_5_1, ST___micro_TCP_AtoN_9_0, ST___micro_TCP_AtoN_11_0, ST___micro_TCP_AtoN_11_1, ST___micro_TCP_AtoN_13_0, ST___micro_TCP_AtoN_16_0, ST___micro_TCP_AtoN_18_0, ST___micro_TCP_AtoN_20_0, ST___micro_TCP_AtoN_21_0, ST___micro_TCP_AtoN_21_1, ST___micro_TCP_AtoN_22_0, ST___micro_TCP_AtoN_23_0};
+  TCP_BtoN_s : {ST_CLOSED, ST_LISTEN, ST_SYN_SENT, ST_SYN_RECEIVED, ST_ESTABLISHED, ST_FIN_WAIT_1, ST_CLOSE_WAIT, ST_FIN_WAIT_2, ST_CLOSING, ST_LAST_ACK, ST_TIME_WAIT, ST_end, ST___entry_TCP, ST___nested_if_TCP_3, ST___end_TCP, ST___choice_TCP_BtoN_CLOSED_1, ST___choice_TCP_BtoN_LISTEN_3, ST___choice_TCP_BtoN_SYN_SENT_5, ST___choice_TCP_BtoN_ESTABLISHED_11, ST___choice_TCP_BtoN_FIN_WAIT_1_13, ST___micro_TCP_BtoN_5_0, ST___micro_TCP_BtoN_5_1, ST___micro_TCP_BtoN_9_0, ST___micro_TCP_BtoN_11_0, ST___micro_TCP_BtoN_11_1, ST___micro_TCP_BtoN_13_0, ST___micro_TCP_BtoN_16_0, ST___micro_TCP_BtoN_18_0, ST___micro_TCP_BtoN_20_0, ST___micro_TCP_BtoN_21_0, ST___micro_TCP_BtoN_21_1, ST___micro_TCP_BtoN_22_0, ST___micro_TCP_BtoN_23_0};
+  Network_msg : {EMPTY, M_SYN, M_FIN, M_ACK, M_ABORT, M_CLOSE, M_RST, M_OPEN};
+  TCP_AtoN_i : 0..2;
+  TCP_BtoN_i : 0..2;
+  state_0 : -1..11;
+  state_1 : -1..11;
+DEFINE
+  enabled_ACT_0 := Network_s = ST___entry_Network & AtoN_len > 0;
+  enabled_ACT_1 := Network_s = ST___nested_if_Network_1 & NtoB_len < 1;
+  enabled_ACT_2 := Network_s = ST___entry_Network & BtoN_len > 0;
+  enabled_ACT_3 := Network_s = ST___nested_if_Network_2 & NtoA_len < 1;
+  enabled_ACT_4 := TCP_AtoN_s = ST___entry_TCP;
+  enabled_ACT_5 := TCP_AtoN_s = ST_CLOSED;
+  enabled_ACT_6 := TCP_AtoN_s = ST___choice_TCP_AtoN_CLOSED_1;
+  enabled_ACT_7 := TCP_AtoN_s = ST___choice_TCP_AtoN_CLOSED_1 & AtoN_len < 1;
+  enabled_ACT_8 := TCP_AtoN_s = ST_LISTEN;
+  enabled_ACT_9 := TCP_AtoN_s = ST___choice_TCP_AtoN_LISTEN_3 & NtoA_len > 0 & NtoA_0 = M_SYN;
+  enabled_ACT_10 := TCP_AtoN_s = ST___micro_TCP_AtoN_5_0 & AtoN_len < 1;
+  enabled_ACT_11 := TCP_AtoN_s = ST___micro_TCP_AtoN_5_1 & AtoN_len < 1;
+  enabled_ACT_13 := TCP_AtoN_s = ST_SYN_SENT;
+  enabled_ACT_14 := TCP_AtoN_s = ST___choice_TCP_AtoN_SYN_SENT_5 & NtoA_len > 0 & NtoA_0 = M_SYN;
+  enabled_ACT_15 := TCP_AtoN_s = ST___nested_if_TCP_3 & NtoA_len > 0 & NtoA_0 = M_ACK;
+  enabled_ACT_16 := TCP_AtoN_s = ST___micro_TCP_AtoN_9_0 & AtoN_len < 1;
+  enabled_ACT_17 := TCP_AtoN_s = ST___nested_if_TCP_3 & AtoN_len < 1;
+  enabled_ACT_18 := TCP_AtoN_s = ST___choice_TCP_AtoN_SYN_SENT_5 & NtoA_len > 0 & NtoA_0 = M_ACK;
+  enabled_ACT_19 := TCP_AtoN_s = ST___micro_TCP_AtoN_11_0 & NtoA_len > 0 & NtoA_0 = M_SYN;
+  enabled_ACT_20 := TCP_AtoN_s = ST___micro_TCP_AtoN_11_1 & AtoN_len < 1;
+  enabled_ACT_22 := TCP_AtoN_s = ST_SYN_RECEIVED;
+  enabled_ACT_23 := TCP_AtoN_s = ST___micro_TCP_AtoN_13_0 & NtoA_len > 0 & NtoA_0 = M_ACK;
+  enabled_ACT_24 := TCP_AtoN_s = ST_ESTABLISHED;
+  enabled_ACT_25 := TCP_AtoN_s = ST___choice_TCP_AtoN_ESTABLISHED_11 & AtoN_len < 1;
+  enabled_ACT_26 := TCP_AtoN_s = ST___choice_TCP_AtoN_ESTABLISHED_11 & NtoA_len > 0 & NtoA_0 = M_FIN;
+  enabled_ACT_27 := TCP_AtoN_s = ST___micro_TCP_AtoN_16_0 & AtoN_len < 1;
+  enabled_ACT_28 := TCP_AtoN_s = ST_FIN_WAIT_1;
+  enabled_ACT_29 := TCP_AtoN_s = ST___choice_TCP_AtoN_FIN_WAIT_1_13 & NtoA_len > 0 & NtoA_0 = M_FIN;
+  enabled_ACT_30 := TCP_AtoN_s = ST___micro_TCP_AtoN_18_0 & AtoN_len < 1;
+  enabled_ACT_31 := TCP_AtoN_s = ST___choice_TCP_AtoN_FIN_WAIT_1_13 & NtoA_len > 0 & NtoA_0 = M_ACK;
+  enabled_ACT_32 := TCP_AtoN_s = ST_CLOSE_WAIT;
+  enabled_ACT_33 := TCP_AtoN_s = ST___micro_TCP_AtoN_20_0 & AtoN_len < 1;
+  enabled_ACT_34 := TCP_AtoN_s = ST_FIN_WAIT_2;
+  enabled_ACT_35 := TCP_AtoN_s = ST___micro_TCP_AtoN_21_0 & NtoA_len > 0 & NtoA_0 = M_FIN;
+  enabled_ACT_36 := TCP_AtoN_s = ST___micro_TCP_AtoN_21_1 & AtoN_len < 1;
+  enabled_ACT_37 := TCP_AtoN_s = ST_CLOSING;
+  enabled_ACT_38 := TCP_AtoN_s = ST___micro_TCP_AtoN_22_0 & NtoA_len > 0 & NtoA_0 = M_ACK;
+  enabled_ACT_39 := TCP_AtoN_s = ST_LAST_ACK;
+  enabled_ACT_40 := TCP_AtoN_s = ST___micro_TCP_AtoN_23_0 & NtoA_len > 0 & NtoA_0 = M_ACK;
+  enabled_ACT_41 := TCP_AtoN_s = ST_TIME_WAIT;
+  enabled_ACT_42 := TCP_AtoN_s = ST_end;
+  enabled_ACT_43 := TCP_BtoN_s = ST___entry_TCP;
+  enabled_ACT_44 := TCP_BtoN_s = ST_CLOSED;
+  enabled_ACT_45 := TCP_BtoN_s = ST___choice_TCP_BtoN_CLOSED_1;
+  enabled_ACT_46 := TCP_BtoN_s = ST___choice_TCP_BtoN_CLOSED_1 & BtoN_len < 1;
+  enabled_ACT_47 := TCP_BtoN_s = ST_LISTEN;
+  enabled_ACT_48 := TCP_BtoN_s = ST___choice_TCP_BtoN_LISTEN_3 & NtoB_len > 0 & NtoB_0 = M_SYN;
+  enabled_ACT_49 := TCP_BtoN_s = ST___micro_TCP_BtoN_5_0 & BtoN_len < 1;
+  enabled_ACT_50 := TCP_BtoN_s = ST___micro_TCP_BtoN_5_1 & BtoN_len < 1;
+  enabled_ACT_52 := TCP_BtoN_s = ST_SYN_SENT;
+  enabled_ACT_53 := TCP_BtoN_s = ST___choice_TCP_BtoN_SYN_SENT_5 & NtoB_len > 0 & NtoB_0 = M_SYN;
+  enabled_ACT_54 := TCP_BtoN_s = ST___nested_if_TCP_3 & NtoB_len > 0 & NtoB_0 = M_ACK;
+  enabled_ACT_55 := TCP_BtoN_s = ST___micro_TCP_BtoN_9_0 & BtoN_len < 1;
+  enabled_ACT_56 := TCP_BtoN_s = ST___nested_if_TCP_3 & BtoN_len < 1;
+  enabled_ACT_57 := TCP_BtoN_s = ST___choice_TCP_BtoN_SYN_SENT_5 & NtoB_len > 0 & NtoB_0 = M_ACK;
+  enabled_ACT_58 := TCP_BtoN_s = ST___micro_TCP_BtoN_11_0 & NtoB_len > 0 & NtoB_0 = M_SYN;
+  enabled_ACT_59 := TCP_BtoN_s = ST___micro_TCP_BtoN_11_1 & BtoN_len < 1;
+  enabled_ACT_61 := TCP_BtoN_s = ST_SYN_RECEIVED;
+  enabled_ACT_62 := TCP_BtoN_s = ST___micro_TCP_BtoN_13_0 & NtoB_len > 0 & NtoB_0 = M_ACK;
+  enabled_ACT_63 := TCP_BtoN_s = ST_ESTABLISHED;
+  enabled_ACT_64 := TCP_BtoN_s = ST___choice_TCP_BtoN_ESTABLISHED_11 & BtoN_len < 1;
+  enabled_ACT_65 := TCP_BtoN_s = ST___choice_TCP_BtoN_ESTABLISHED_11 & NtoB_len > 0 & NtoB_0 = M_FIN;
+  enabled_ACT_66 := TCP_BtoN_s = ST___micro_TCP_BtoN_16_0 & BtoN_len < 1;
+  enabled_ACT_67 := TCP_BtoN_s = ST_FIN_WAIT_1;
+  enabled_ACT_68 := TCP_BtoN_s = ST___choice_TCP_BtoN_FIN_WAIT_1_13 & NtoB_len > 0 & NtoB_0 = M_FIN;
+  enabled_ACT_69 := TCP_BtoN_s = ST___micro_TCP_BtoN_18_0 & BtoN_len < 1;
+  enabled_ACT_70 := TCP_BtoN_s = ST___choice_TCP_BtoN_FIN_WAIT_1_13 & NtoB_len > 0 & NtoB_0 = M_ACK;
+  enabled_ACT_71 := TCP_BtoN_s = ST_CLOSE_WAIT;
+  enabled_ACT_72 := TCP_BtoN_s = ST___micro_TCP_BtoN_20_0 & BtoN_len < 1;
+  enabled_ACT_73 := TCP_BtoN_s = ST_FIN_WAIT_2;
+  enabled_ACT_74 := TCP_BtoN_s = ST___micro_TCP_BtoN_21_0 & NtoB_len > 0 & NtoB_0 = M_FIN;
+  enabled_ACT_75 := TCP_BtoN_s = ST___micro_TCP_BtoN_21_1 & BtoN_len < 1;
+  enabled_ACT_76 := TCP_BtoN_s = ST_CLOSING;
+  enabled_ACT_77 := TCP_BtoN_s = ST___micro_TCP_BtoN_22_0 & NtoB_len > 0 & NtoB_0 = M_ACK;
+  enabled_ACT_78 := TCP_BtoN_s = ST_LAST_ACK;
+  enabled_ACT_79 := TCP_BtoN_s = ST___micro_TCP_BtoN_23_0 & NtoB_len > 0 & NtoB_0 = M_ACK;
+  enabled_ACT_80 := TCP_BtoN_s = ST_TIME_WAIT;
+  enabled_ACT_81 := TCP_BtoN_s = ST_end;
+  normal_enabled := enabled_ACT_0 | enabled_ACT_1 | enabled_ACT_2 | enabled_ACT_3 | enabled_ACT_4 | enabled_ACT_5 | enabled_ACT_6 | enabled_ACT_7 | enabled_ACT_8 | enabled_ACT_9 | enabled_ACT_10 | enabled_ACT_11 | enabled_ACT_13 | enabled_ACT_14 | enabled_ACT_15 | enabled_ACT_16 | enabled_ACT_17 | enabled_ACT_18 | enabled_ACT_19 | enabled_ACT_20 | enabled_ACT_22 | enabled_ACT_23 | enabled_ACT_24 | enabled_ACT_25 | enabled_ACT_26 | enabled_ACT_27 | enabled_ACT_28 | enabled_ACT_29 | enabled_ACT_30 | enabled_ACT_31 | enabled_ACT_32 | enabled_ACT_33 | enabled_ACT_34 | enabled_ACT_35 | enabled_ACT_36 | enabled_ACT_37 | enabled_ACT_38 | enabled_ACT_39 | enabled_ACT_40 | enabled_ACT_41 | enabled_ACT_42 | enabled_ACT_43 | enabled_ACT_44 | enabled_ACT_45 | enabled_ACT_46 | enabled_ACT_47 | enabled_ACT_48 | enabled_ACT_49 | enabled_ACT_50 | enabled_ACT_52 | enabled_ACT_53 | enabled_ACT_54 | enabled_ACT_55 | enabled_ACT_56 | enabled_ACT_57 | enabled_ACT_58 | enabled_ACT_59 | enabled_ACT_61 | enabled_ACT_62 | enabled_ACT_63 | enabled_ACT_64 | enabled_ACT_65 | enabled_ACT_66 | enabled_ACT_67 | enabled_ACT_68 | enabled_ACT_69 | enabled_ACT_70 | enabled_ACT_71 | enabled_ACT_72 | enabled_ACT_73 | enabled_ACT_74 | enabled_ACT_75 | enabled_ACT_76 | enabled_ACT_77 | enabled_ACT_78 | enabled_ACT_79 | enabled_ACT_80 | enabled_ACT_81;
+  enabled_ACT_12 := (TCP_AtoN_s = ST___choice_TCP_AtoN_LISTEN_3) & !normal_enabled;
+  enabled_ACT_21 := (TCP_AtoN_s = ST___choice_TCP_AtoN_SYN_SENT_5) & !normal_enabled;
+  enabled_ACT_51 := (TCP_BtoN_s = ST___choice_TCP_BtoN_LISTEN_3) & !normal_enabled;
+  enabled_ACT_60 := (TCP_BtoN_s = ST___choice_TCP_BtoN_SYN_SENT_5) & !normal_enabled;
+  any_enabled := enabled_ACT_0 | enabled_ACT_1 | enabled_ACT_2 | enabled_ACT_3 | enabled_ACT_4 | enabled_ACT_5 | enabled_ACT_6 | enabled_ACT_7 | enabled_ACT_8 | enabled_ACT_9 | enabled_ACT_10 | enabled_ACT_11 | enabled_ACT_12 | enabled_ACT_13 | enabled_ACT_14 | enabled_ACT_15 | enabled_ACT_16 | enabled_ACT_17 | enabled_ACT_18 | enabled_ACT_19 | enabled_ACT_20 | enabled_ACT_21 | enabled_ACT_22 | enabled_ACT_23 | enabled_ACT_24 | enabled_ACT_25 | enabled_ACT_26 | enabled_ACT_27 | enabled_ACT_28 | enabled_ACT_29 | enabled_ACT_30 | enabled_ACT_31 | enabled_ACT_32 | enabled_ACT_33 | enabled_ACT_34 | enabled_ACT_35 | enabled_ACT_36 | enabled_ACT_37 | enabled_ACT_38 | enabled_ACT_39 | enabled_ACT_40 | enabled_ACT_41 | enabled_ACT_42 | enabled_ACT_43 | enabled_ACT_44 | enabled_ACT_45 | enabled_ACT_46 | enabled_ACT_47 | enabled_ACT_48 | enabled_ACT_49 | enabled_ACT_50 | enabled_ACT_51 | enabled_ACT_52 | enabled_ACT_53 | enabled_ACT_54 | enabled_ACT_55 | enabled_ACT_56 | enabled_ACT_57 | enabled_ACT_58 | enabled_ACT_59 | enabled_ACT_60 | enabled_ACT_61 | enabled_ACT_62 | enabled_ACT_63 | enabled_ACT_64 | enabled_ACT_65 | enabled_ACT_66 | enabled_ACT_67 | enabled_ACT_68 | enabled_ACT_69 | enabled_ACT_70 | enabled_ACT_71 | enabled_ACT_72 | enabled_ACT_73 | enabled_ACT_74 | enabled_ACT_75 | enabled_ACT_76 | enabled_ACT_77 | enabled_ACT_78 | enabled_ACT_79 | enabled_ACT_80 | enabled_ACT_81;
+  enabled_Network := enabled_ACT_0 | enabled_ACT_1 | enabled_ACT_2 | enabled_ACT_3;
+  enabled_TCP_AtoN := enabled_ACT_4 | enabled_ACT_5 | enabled_ACT_6 | enabled_ACT_7 | enabled_ACT_8 | enabled_ACT_9 | enabled_ACT_10 | enabled_ACT_11 | enabled_ACT_12 | enabled_ACT_13 | enabled_ACT_14 | enabled_ACT_15 | enabled_ACT_16 | enabled_ACT_17 | enabled_ACT_18 | enabled_ACT_19 | enabled_ACT_20 | enabled_ACT_21 | enabled_ACT_22 | enabled_ACT_23 | enabled_ACT_24 | enabled_ACT_25 | enabled_ACT_26 | enabled_ACT_27 | enabled_ACT_28 | enabled_ACT_29 | enabled_ACT_30 | enabled_ACT_31 | enabled_ACT_32 | enabled_ACT_33 | enabled_ACT_34 | enabled_ACT_35 | enabled_ACT_36 | enabled_ACT_37 | enabled_ACT_38 | enabled_ACT_39 | enabled_ACT_40 | enabled_ACT_41 | enabled_ACT_42;
+  enabled_TCP_BtoN := enabled_ACT_43 | enabled_ACT_44 | enabled_ACT_45 | enabled_ACT_46 | enabled_ACT_47 | enabled_ACT_48 | enabled_ACT_49 | enabled_ACT_50 | enabled_ACT_51 | enabled_ACT_52 | enabled_ACT_53 | enabled_ACT_54 | enabled_ACT_55 | enabled_ACT_56 | enabled_ACT_57 | enabled_ACT_58 | enabled_ACT_59 | enabled_ACT_60 | enabled_ACT_61 | enabled_ACT_62 | enabled_ACT_63 | enabled_ACT_64 | enabled_ACT_65 | enabled_ACT_66 | enabled_ACT_67 | enabled_ACT_68 | enabled_ACT_69 | enabled_ACT_70 | enabled_ACT_71 | enabled_ACT_72 | enabled_ACT_73 | enabled_ACT_74 | enabled_ACT_75 | enabled_ACT_76 | enabled_ACT_77 | enabled_ACT_78 | enabled_ACT_79 | enabled_ACT_80 | enabled_ACT_81;
+  all_valid_end := FALSE & TCP_AtoN_s in {ST_end, ST___end_TCP} & TCP_BtoN_s in {ST_end, ST___end_TCP};
+  deadlock := !any_enabled & !all_valid_end;
+TRANS step = ACT_0 -> enabled_ACT_0
+TRANS step = ACT_1 -> enabled_ACT_1
+TRANS step = ACT_2 -> enabled_ACT_2
+TRANS step = ACT_3 -> enabled_ACT_3
+TRANS step = ACT_4 -> enabled_ACT_4
+TRANS step = ACT_5 -> enabled_ACT_5
+TRANS step = ACT_6 -> enabled_ACT_6
+TRANS step = ACT_7 -> enabled_ACT_7
+TRANS step = ACT_8 -> enabled_ACT_8
+TRANS step = ACT_9 -> enabled_ACT_9
+TRANS step = ACT_10 -> enabled_ACT_10
+TRANS step = ACT_11 -> enabled_ACT_11
+TRANS step = ACT_12 -> enabled_ACT_12
+TRANS step = ACT_13 -> enabled_ACT_13
+TRANS step = ACT_14 -> enabled_ACT_14
+TRANS step = ACT_15 -> enabled_ACT_15
+TRANS step = ACT_16 -> enabled_ACT_16
+TRANS step = ACT_17 -> enabled_ACT_17
+TRANS step = ACT_18 -> enabled_ACT_18
+TRANS step = ACT_19 -> enabled_ACT_19
+TRANS step = ACT_20 -> enabled_ACT_20
+TRANS step = ACT_21 -> enabled_ACT_21
+TRANS step = ACT_22 -> enabled_ACT_22
+TRANS step = ACT_23 -> enabled_ACT_23
+TRANS step = ACT_24 -> enabled_ACT_24
+TRANS step = ACT_25 -> enabled_ACT_25
+TRANS step = ACT_26 -> enabled_ACT_26
+TRANS step = ACT_27 -> enabled_ACT_27
+TRANS step = ACT_28 -> enabled_ACT_28
+TRANS step = ACT_29 -> enabled_ACT_29
+TRANS step = ACT_30 -> enabled_ACT_30
+TRANS step = ACT_31 -> enabled_ACT_31
+TRANS step = ACT_32 -> enabled_ACT_32
+TRANS step = ACT_33 -> enabled_ACT_33
+TRANS step = ACT_34 -> enabled_ACT_34
+TRANS step = ACT_35 -> enabled_ACT_35
+TRANS step = ACT_36 -> enabled_ACT_36
+TRANS step = ACT_37 -> enabled_ACT_37
+TRANS step = ACT_38 -> enabled_ACT_38
+TRANS step = ACT_39 -> enabled_ACT_39
+TRANS step = ACT_40 -> enabled_ACT_40
+TRANS step = ACT_41 -> enabled_ACT_41
+TRANS step = ACT_42 -> enabled_ACT_42
+TRANS step = ACT_43 -> enabled_ACT_43
+TRANS step = ACT_44 -> enabled_ACT_44
+TRANS step = ACT_45 -> enabled_ACT_45
+TRANS step = ACT_46 -> enabled_ACT_46
+TRANS step = ACT_47 -> enabled_ACT_47
+TRANS step = ACT_48 -> enabled_ACT_48
+TRANS step = ACT_49 -> enabled_ACT_49
+TRANS step = ACT_50 -> enabled_ACT_50
+TRANS step = ACT_51 -> enabled_ACT_51
+TRANS step = ACT_52 -> enabled_ACT_52
+TRANS step = ACT_53 -> enabled_ACT_53
+TRANS step = ACT_54 -> enabled_ACT_54
+TRANS step = ACT_55 -> enabled_ACT_55
+TRANS step = ACT_56 -> enabled_ACT_56
+TRANS step = ACT_57 -> enabled_ACT_57
+TRANS step = ACT_58 -> enabled_ACT_58
+TRANS step = ACT_59 -> enabled_ACT_59
+TRANS step = ACT_60 -> enabled_ACT_60
+TRANS step = ACT_61 -> enabled_ACT_61
+TRANS step = ACT_62 -> enabled_ACT_62
+TRANS step = ACT_63 -> enabled_ACT_63
+TRANS step = ACT_64 -> enabled_ACT_64
+TRANS step = ACT_65 -> enabled_ACT_65
+TRANS step = ACT_66 -> enabled_ACT_66
+TRANS step = ACT_67 -> enabled_ACT_67
+TRANS step = ACT_68 -> enabled_ACT_68
+TRANS step = ACT_69 -> enabled_ACT_69
+TRANS step = ACT_70 -> enabled_ACT_70
+TRANS step = ACT_71 -> enabled_ACT_71
+TRANS step = ACT_72 -> enabled_ACT_72
+TRANS step = ACT_73 -> enabled_ACT_73
+TRANS step = ACT_74 -> enabled_ACT_74
+TRANS step = ACT_75 -> enabled_ACT_75
+TRANS step = ACT_76 -> enabled_ACT_76
+TRANS step = ACT_77 -> enabled_ACT_77
+TRANS step = ACT_78 -> enabled_ACT_78
+TRANS step = ACT_79 -> enabled_ACT_79
+TRANS step = ACT_80 -> enabled_ACT_80
+TRANS step = ACT_81 -> enabled_ACT_81
+TRANS step = IDLE -> !any_enabled
+ASSIGN init(last_proc) := NONE;
+ASSIGN next(last_proc) := case
+  step in {ACT_0, ACT_1, ACT_2, ACT_3} : P_Network;
+  step in {ACT_4, ACT_5, ACT_6, ACT_7, ACT_8, ACT_9, ACT_10, ACT_11, ACT_12, ACT_13, ACT_14, ACT_15, ACT_16, ACT_17, ACT_18, ACT_19, ACT_20, ACT_21, ACT_22, ACT_23, ACT_24, ACT_25, ACT_26, ACT_27, ACT_28, ACT_29, ACT_30, ACT_31, ACT_32, ACT_33, ACT_34, ACT_35, ACT_36, ACT_37, ACT_38, ACT_39, ACT_40, ACT_41, ACT_42} : P_TCP_AtoN;
+  step in {ACT_43, ACT_44, ACT_45, ACT_46, ACT_47, ACT_48, ACT_49, ACT_50, ACT_51, ACT_52, ACT_53, ACT_54, ACT_55, ACT_56, ACT_57, ACT_58, ACT_59, ACT_60, ACT_61, ACT_62, ACT_63, ACT_64, ACT_65, ACT_66, ACT_67, ACT_68, ACT_69, ACT_70, ACT_71, ACT_72, ACT_73, ACT_74, ACT_75, ACT_76, ACT_77, ACT_78, ACT_79, ACT_80, ACT_81} : P_TCP_BtoN;
+  TRUE : NONE;
+esac;
+ASSIGN init(Network_s) := ST___entry_Network;
+ASSIGN next(Network_s) := case
+  step = ACT_0 : ST___nested_if_Network_1;
+  step = ACT_1 : ST___entry_Network;
+  step = ACT_2 : ST___nested_if_Network_2;
+  step = ACT_3 : ST___entry_Network;
+  TRUE : Network_s;
+esac;
+ASSIGN init(TCP_AtoN_s) := ST___entry_TCP;
+ASSIGN next(TCP_AtoN_s) := case
+  step = ACT_4 : ST_CLOSED;
+  step = ACT_5 : ST___choice_TCP_AtoN_CLOSED_1;
+  step = ACT_6 : ST_LISTEN;
+  step = ACT_7 : ST_SYN_SENT;
+  step = ACT_8 : ST___choice_TCP_AtoN_LISTEN_3;
+  step = ACT_9 : ST___micro_TCP_AtoN_5_0;
+  step = ACT_10 : ST___micro_TCP_AtoN_5_1;
+  step = ACT_11 : ST_SYN_RECEIVED;
+  step = ACT_12 : ST_CLOSED;
+  step = ACT_13 : ST___choice_TCP_AtoN_SYN_SENT_5;
+  step = ACT_14 : ST___nested_if_TCP_3;
+  step = ACT_15 : ST___micro_TCP_AtoN_9_0;
+  step = ACT_16 : ST_ESTABLISHED;
+  step = ACT_17 : ST_SYN_RECEIVED;
+  step = ACT_18 : ST___micro_TCP_AtoN_11_0;
+  step = ACT_19 : ST___micro_TCP_AtoN_11_1;
+  step = ACT_20 : ST_ESTABLISHED;
+  step = ACT_21 : ST_CLOSED;
+  step = ACT_22 : ST___micro_TCP_AtoN_13_0;
+  step = ACT_23 : ST_ESTABLISHED;
+  step = ACT_24 : ST___choice_TCP_AtoN_ESTABLISHED_11;
+  step = ACT_25 : ST_FIN_WAIT_1;
+  step = ACT_26 : ST___micro_TCP_AtoN_16_0;
+  step = ACT_27 : ST_CLOSE_WAIT;
+  step = ACT_28 : ST___choice_TCP_AtoN_FIN_WAIT_1_13;
+  step = ACT_29 : ST___micro_TCP_AtoN_18_0;
+  step = ACT_30 : ST_CLOSING;
+  step = ACT_31 : ST_FIN_WAIT_2;
+  step = ACT_32 : ST___micro_TCP_AtoN_20_0;
+  step = ACT_33 : ST_LAST_ACK;
+  step = ACT_34 : ST___micro_TCP_AtoN_21_0;
+  step = ACT_35 : ST___micro_TCP_AtoN_21_1;
+  step = ACT_36 : ST_TIME_WAIT;
+  step = ACT_37 : ST___micro_TCP_AtoN_22_0;
+  step = ACT_38 : ST_TIME_WAIT;
+  step = ACT_39 : ST___micro_TCP_AtoN_23_0;
+  step = ACT_40 : ST_CLOSED;
+  step = ACT_41 : ST_CLOSED;
+  step = ACT_42 : ST___end_TCP;
+  TRUE : TCP_AtoN_s;
+esac;
+ASSIGN init(TCP_BtoN_s) := ST___entry_TCP;
+ASSIGN next(TCP_BtoN_s) := case
+  step = ACT_43 : ST_CLOSED;
+  step = ACT_44 : ST___choice_TCP_BtoN_CLOSED_1;
+  step = ACT_45 : ST_LISTEN;
+  step = ACT_46 : ST_SYN_SENT;
+  step = ACT_47 : ST___choice_TCP_BtoN_LISTEN_3;
+  step = ACT_48 : ST___micro_TCP_BtoN_5_0;
+  step = ACT_49 : ST___micro_TCP_BtoN_5_1;
+  step = ACT_50 : ST_SYN_RECEIVED;
+  step = ACT_51 : ST_CLOSED;
+  step = ACT_52 : ST___choice_TCP_BtoN_SYN_SENT_5;
+  step = ACT_53 : ST___nested_if_TCP_3;
+  step = ACT_54 : ST___micro_TCP_BtoN_9_0;
+  step = ACT_55 : ST_ESTABLISHED;
+  step = ACT_56 : ST_SYN_RECEIVED;
+  step = ACT_57 : ST___micro_TCP_BtoN_11_0;
+  step = ACT_58 : ST___micro_TCP_BtoN_11_1;
+  step = ACT_59 : ST_ESTABLISHED;
+  step = ACT_60 : ST_CLOSED;
+  step = ACT_61 : ST___micro_TCP_BtoN_13_0;
+  step = ACT_62 : ST_ESTABLISHED;
+  step = ACT_63 : ST___choice_TCP_BtoN_ESTABLISHED_11;
+  step = ACT_64 : ST_FIN_WAIT_1;
+  step = ACT_65 : ST___micro_TCP_BtoN_16_0;
+  step = ACT_66 : ST_CLOSE_WAIT;
+  step = ACT_67 : ST___choice_TCP_BtoN_FIN_WAIT_1_13;
+  step = ACT_68 : ST___micro_TCP_BtoN_18_0;
+  step = ACT_69 : ST_CLOSING;
+  step = ACT_70 : ST_FIN_WAIT_2;
+  step = ACT_71 : ST___micro_TCP_BtoN_20_0;
+  step = ACT_72 : ST_LAST_ACK;
+  step = ACT_73 : ST___micro_TCP_BtoN_21_0;
+  step = ACT_74 : ST___micro_TCP_BtoN_21_1;
+  step = ACT_75 : ST_TIME_WAIT;
+  step = ACT_76 : ST___micro_TCP_BtoN_22_0;
+  step = ACT_77 : ST_TIME_WAIT;
+  step = ACT_78 : ST___micro_TCP_BtoN_23_0;
+  step = ACT_79 : ST_CLOSED;
+  step = ACT_80 : ST_CLOSED;
+  step = ACT_81 : ST___end_TCP;
+  TRUE : TCP_BtoN_s;
+esac;
+ASSIGN init(Network_msg) := EMPTY;
+ASSIGN next(Network_msg) := case
+  step = ACT_0 : AtoN_0;
+  step = ACT_2 : BtoN_0;
+  TRUE : Network_msg;
+esac;
+ASSIGN init(TCP_AtoN_i) := 0;
+ASSIGN next(TCP_AtoN_i) := case
+  TRUE : TCP_AtoN_i;
+esac;
+ASSIGN init(TCP_BtoN_i) := 1;
+ASSIGN next(TCP_BtoN_i) := case
+  TRUE : TCP_BtoN_i;
+esac;
+ASSIGN init(state_0) := (0);
+ASSIGN next(state_0) := case
+  step = ACT_5 : (0);
+  step = ACT_8 : (1);
+  step = ACT_13 : (2);
+  step = ACT_22 : (3);
+  step = ACT_24 : (4);
+  step = ACT_28 : (5);
+  step = ACT_32 : (6);
+  step = ACT_34 : (7);
+  step = ACT_37 : (8);
+  step = ACT_39 : (9);
+  step = ACT_41 : (10);
+  step = ACT_42 : (-1);
+  TRUE : state_0;
+esac;
+ASSIGN init(state_1) := (0);
+ASSIGN next(state_1) := case
+  step = ACT_44 : (0);
+  step = ACT_47 : (1);
+  step = ACT_52 : (2);
+  step = ACT_61 : (3);
+  step = ACT_63 : (4);
+  step = ACT_67 : (5);
+  step = ACT_71 : (6);
+  step = ACT_73 : (7);
+  step = ACT_76 : (8);
+  step = ACT_78 : (9);
+  step = ACT_80 : (10);
+  step = ACT_81 : (-1);
+  TRUE : state_1;
+esac;
+ASSIGN init(AtoN_len) := 0;
+ASSIGN next(AtoN_len) := case
+  step = ACT_0 & AtoN_len = 1 : 0;
+  step = ACT_7 & AtoN_len = 0 : 1;
+  step = ACT_10 & AtoN_len = 0 : 1;
+  step = ACT_11 & AtoN_len = 0 : 1;
+  step = ACT_16 & AtoN_len = 0 : 1;
+  step = ACT_17 & AtoN_len = 0 : 1;
+  step = ACT_20 & AtoN_len = 0 : 1;
+  step = ACT_25 & AtoN_len = 0 : 1;
+  step = ACT_27 & AtoN_len = 0 : 1;
+  step = ACT_30 & AtoN_len = 0 : 1;
+  step = ACT_33 & AtoN_len = 0 : 1;
+  step = ACT_36 & AtoN_len = 0 : 1;
+  TRUE : AtoN_len;
+esac;
+ASSIGN init(AtoN_0) := EMPTY;
+ASSIGN next(AtoN_0) := case
+  step = ACT_0 : EMPTY;
+  step = ACT_7 & AtoN_len = 0 : M_SYN;
+  step = ACT_10 & AtoN_len = 0 : M_SYN;
+  step = ACT_11 & AtoN_len = 0 : M_ACK;
+  step = ACT_16 & AtoN_len = 0 : M_ACK;
+  step = ACT_17 & AtoN_len = 0 : M_ACK;
+  step = ACT_20 & AtoN_len = 0 : M_ACK;
+  step = ACT_25 & AtoN_len = 0 : M_FIN;
+  step = ACT_27 & AtoN_len = 0 : M_ACK;
+  step = ACT_30 & AtoN_len = 0 : M_ACK;
+  step = ACT_33 & AtoN_len = 0 : M_FIN;
+  step = ACT_36 & AtoN_len = 0 : M_ACK;
+  TRUE : AtoN_0;
+esac;
+ASSIGN init(NtoA_len) := 0;
+ASSIGN next(NtoA_len) := case
+  step = ACT_9 & NtoA_len = 1 : 0;
+  step = ACT_14 & NtoA_len = 1 : 0;
+  step = ACT_15 & NtoA_len = 1 : 0;
+  step = ACT_18 & NtoA_len = 1 : 0;
+  step = ACT_19 & NtoA_len = 1 : 0;
+  step = ACT_23 & NtoA_len = 1 : 0;
+  step = ACT_26 & NtoA_len = 1 : 0;
+  step = ACT_29 & NtoA_len = 1 : 0;
+  step = ACT_31 & NtoA_len = 1 : 0;
+  step = ACT_35 & NtoA_len = 1 : 0;
+  step = ACT_38 & NtoA_len = 1 : 0;
+  step = ACT_40 & NtoA_len = 1 : 0;
+  step = ACT_3 & NtoA_len = 0 : 1;
+  TRUE : NtoA_len;
+esac;
+ASSIGN init(NtoA_0) := EMPTY;
+ASSIGN next(NtoA_0) := case
+  step = ACT_9 : EMPTY;
+  step = ACT_14 : EMPTY;
+  step = ACT_15 : EMPTY;
+  step = ACT_18 : EMPTY;
+  step = ACT_19 : EMPTY;
+  step = ACT_23 : EMPTY;
+  step = ACT_26 : EMPTY;
+  step = ACT_29 : EMPTY;
+  step = ACT_31 : EMPTY;
+  step = ACT_35 : EMPTY;
+  step = ACT_38 : EMPTY;
+  step = ACT_40 : EMPTY;
+  step = ACT_3 & NtoA_len = 0 : Network_msg;
+  TRUE : NtoA_0;
+esac;
+ASSIGN init(BtoN_len) := 0;
+ASSIGN next(BtoN_len) := case
+  step = ACT_2 & BtoN_len = 1 : 0;
+  step = ACT_46 & BtoN_len = 0 : 1;
+  step = ACT_49 & BtoN_len = 0 : 1;
+  step = ACT_50 & BtoN_len = 0 : 1;
+  step = ACT_55 & BtoN_len = 0 : 1;
+  step = ACT_56 & BtoN_len = 0 : 1;
+  step = ACT_59 & BtoN_len = 0 : 1;
+  step = ACT_64 & BtoN_len = 0 : 1;
+  step = ACT_66 & BtoN_len = 0 : 1;
+  step = ACT_69 & BtoN_len = 0 : 1;
+  step = ACT_72 & BtoN_len = 0 : 1;
+  step = ACT_75 & BtoN_len = 0 : 1;
+  TRUE : BtoN_len;
+esac;
+ASSIGN init(BtoN_0) := EMPTY;
+ASSIGN next(BtoN_0) := case
+  step = ACT_2 : EMPTY;
+  step = ACT_46 & BtoN_len = 0 : M_SYN;
+  step = ACT_49 & BtoN_len = 0 : M_SYN;
+  step = ACT_50 & BtoN_len = 0 : M_ACK;
+  step = ACT_55 & BtoN_len = 0 : M_ACK;
+  step = ACT_56 & BtoN_len = 0 : M_ACK;
+  step = ACT_59 & BtoN_len = 0 : M_ACK;
+  step = ACT_64 & BtoN_len = 0 : M_FIN;
+  step = ACT_66 & BtoN_len = 0 : M_ACK;
+  step = ACT_69 & BtoN_len = 0 : M_ACK;
+  step = ACT_72 & BtoN_len = 0 : M_FIN;
+  step = ACT_75 & BtoN_len = 0 : M_ACK;
+  TRUE : BtoN_0;
+esac;
+ASSIGN init(NtoB_len) := 0;
+ASSIGN next(NtoB_len) := case
+  step = ACT_48 & NtoB_len = 1 : 0;
+  step = ACT_53 & NtoB_len = 1 : 0;
+  step = ACT_54 & NtoB_len = 1 : 0;
+  step = ACT_57 & NtoB_len = 1 : 0;
+  step = ACT_58 & NtoB_len = 1 : 0;
+  step = ACT_62 & NtoB_len = 1 : 0;
+  step = ACT_65 & NtoB_len = 1 : 0;
+  step = ACT_68 & NtoB_len = 1 : 0;
+  step = ACT_70 & NtoB_len = 1 : 0;
+  step = ACT_74 & NtoB_len = 1 : 0;
+  step = ACT_77 & NtoB_len = 1 : 0;
+  step = ACT_79 & NtoB_len = 1 : 0;
+  step = ACT_1 & NtoB_len = 0 : 1;
+  TRUE : NtoB_len;
+esac;
+ASSIGN init(NtoB_0) := EMPTY;
+ASSIGN next(NtoB_0) := case
+  step = ACT_48 : EMPTY;
+  step = ACT_53 : EMPTY;
+  step = ACT_54 : EMPTY;
+  step = ACT_57 : EMPTY;
+  step = ACT_58 : EMPTY;
+  step = ACT_62 : EMPTY;
+  step = ACT_65 : EMPTY;
+  step = ACT_68 : EMPTY;
+  step = ACT_70 : EMPTY;
+  step = ACT_74 : EMPTY;
+  step = ACT_77 : EMPTY;
+  step = ACT_79 : EMPTY;
+  step = ACT_1 & NtoB_len = 0 : Network_msg;
+  TRUE : NtoB_0;
+esac;
+FAIRNESS (!enabled_Network | last_proc = P_Network)
+FAIRNESS (!enabled_TCP_AtoN | last_proc = P_TCP_AtoN)
+FAIRNESS (!enabled_TCP_BtoN | last_proc = P_TCP_BtoN)
+-- LTL property (invariant): phi1
+INVARSPEC NAME phi1 := ( ((state_0 = (0))) -> !((state_1 = (4))) )
+-- LTL property: phi2
+LTLSPEC NAME phi2 := ( (G ( F ( state_0 = 1 & state_1 = 2 ) ) ) -> ( F ( state_0 = 4 ) ) )
+-- LTL property: phi3
+LTLSPEC NAME phi3 := !(F (((G (state_0 = (2))) | (G (state_0 = (3))) | (G (state_0 = (4))) | (G (state_0 = (5))) | (G (state_0 = (6))) | (G (state_0 = (7))) | (G (state_0 = (8))) | (G (state_0 = (9))) | (G (state_0 = (10)))) & ((G (state_1 = (2))) | (G (state_1 = (3))) | (G (state_1 = (4))) | (G (state_1 = (5))) | (G (state_1 = (6))) | (G (state_1 = (7))) | (G (state_1 = (8))) | (G (state_1 = (9))) | (G (state_1 = (10))))))
+-- LTL property: phi4
+LTLSPEC NAME phi4 := G ( (state_0 = (3)) -> ( F ( (state_0 = (4) | state_0 = (5) | state_0 = (0)) ) ) )
+-- LTL property: phi3_fixed
+LTLSPEC NAME phi3_fixed := (G (F (state_0 = (0) | state_0 = (1)))) & (G (F (state_1 = (0) | state_1 = (1))))

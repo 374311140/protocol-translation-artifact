@@ -1,0 +1,60 @@
+{
+ "labels": {
+  "2": [
+   "CLOSED",
+   "LISTEN",
+   "REQUEST",
+   "RESPOND",
+   "PARTOPEN",
+   "OPEN",
+   "CLOSEREQ",
+   "CLOSING",
+   "TIMEWAIT"
+  ],
+  "3": [
+   "CLOSED",
+   "LISTEN",
+   "REQUEST",
+   "RESPOND",
+   "PARTOPEN",
+   "OPEN",
+   "CLOSEREQ",
+   "CLOSING",
+   "TIMEWAIT"
+  ]
+ },
+ "label_states": {
+  "2": [
+   1,
+   12,
+   14,
+   27,
+   59,
+   80,
+   90,
+   96,
+   98
+  ],
+  "3": [
+   1,
+   12,
+   14,
+   27,
+   59,
+   80,
+   90,
+   96,
+   98
+  ]
+ },
+ "pan": [
+  [
+   "92653",
+   ""
+  ],
+  [
+   "",
+   "212714"
+  ]
+ ]
+}

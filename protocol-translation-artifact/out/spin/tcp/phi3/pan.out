@@ -1,0 +1,45 @@
+
+(Spin Version 6.5.2 -- 6 December 2019)
+	+ Partial Order Reduction
+	+ Compression
+
+Full statespace search for:
+	never claim         	+ (phi3)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	+ (fairness enabled)
+	invalid end states	- (disabled by never claim)
+
+State-vector 108 byte, depth reached 614, errors: 0
+      962 states, stored (1418 visited)
+     1836 states, matched
+     3254 transitions (= visited+matched)
+        3 atomic steps
+hash conflicts:         0 (resolved)
+
+Stats on memory usage (in Megabytes):
+    0.132	equivalent memory usage for states (stored*(State-vector + overhead))
+    0.283	actual memory usage for states
+    8.000	memory used for hash table (-w20)
+  534.058	memory used for DFS stack (-m10000000)
+  542.253	total actual memory usage
+
+
+nr of templates: [ 0:globals 1:chans 2:procs ]
+collapse counts: [ 0:517 2:10 3:56 4:2 5:2 ]
+unreached in proctype Network
+	m.pml:42, state 12, "-end-"
+	(1 of 12 states)
+unreached in proctype TCP
+	m.pml:75, state 26, "rcv?SYN"
+	m.pml:75, state 27, "snd!ACK"
+	m.pml:115, state 67, "state[i] = -(1)"
+	m.pml:116, state 68, "-end-"
+	(4 of 68 states)
+unreached in init
+	(0 of 7 states)
+unreached in claim phi3
+	_spin_nvr.tmp:10, state 13, "-end-"
+	(1 of 13 states)
+
+pan: elapsed time 0.01 seconds
+warning: only one claim defined, -N ignored

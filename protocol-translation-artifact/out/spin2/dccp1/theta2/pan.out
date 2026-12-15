@@ -1,0 +1,63 @@
+error: max search depth too small
+Depth=   99999 States=    1e+06 Transitions= 2.91e+06 Memory=  1075.532	t=     1.56 R=   6e+05
+Depth=   99999 States=    2e+06 Transitions= 5.83e+06 Memory=  1121.333	t=     3.22 R=   6e+05
+Depth=   99999 States=    3e+06 Transitions= 9.02e+06 Memory=  1167.231	t=     4.91 R=   6e+05
+Depth=   99999 States=    4e+06 Transitions= 1.21e+07 Memory=  1213.032	t=     6.58 R=   6e+05
+Depth=   99999 States=    5e+06 Transitions= 1.51e+07 Memory=  1258.833	t=     8.26 R=   6e+05
+Depth=   99999 States=    6e+06 Transitions= 1.82e+07 Memory=  1304.731	t=     9.98 R=   6e+05
+Depth=   99999 States=    7e+06 Transitions= 2.11e+07 Memory=  1350.532	t=     11.8 R=   6e+05
+Depth=   99999 States=    8e+06 Transitions=  2.4e+07 Memory=  1396.333	t=     13.6 R=   6e+05
+Depth=   99999 States=    9e+06 Transitions= 2.69e+07 Memory=  1442.036	t=     15.5 R=   6e+05
+Depth=   99999 States=    1e+07 Transitions= 2.99e+07 Memory=  1487.837	t=     17.3 R=   6e+05
+Depth=   99999 States=  1.1e+07 Transitions= 3.28e+07 Memory=  1533.638	t=     19.2 R=   6e+05
+Depth=   99999 States=  1.2e+07 Transitions= 3.57e+07 Memory=  1579.438	t=       21 R=   6e+05
+Depth=   99999 States=  1.3e+07 Transitions= 3.87e+07 Memory=  1625.239	t=     22.9 R=   6e+05
+Depth=   99999 States=  1.4e+07 Transitions= 4.17e+07 Memory=  1671.040	t=     24.9 R=   6e+05
+Depth=   99999 States=  1.5e+07 Transitions= 4.47e+07 Memory=  1716.841	t=     26.8 R=   6e+05
+Depth=   99999 States=  1.6e+07 Transitions= 4.77e+07 Memory=  1762.642	t=     28.7 R=   6e+05
+Depth=   99999 States=  1.7e+07 Transitions= 5.06e+07 Memory=  1808.442	t=     30.6 R=   6e+05
+Depth=   99999 States=  1.8e+07 Transitions= 5.35e+07 Memory=  1854.243	t=     32.5 R=   6e+05
+Depth=   99999 States=  1.9e+07 Transitions= 5.64e+07 Memory=  1900.044	t=     34.5 R=   6e+05
+
+(Spin Version 6.5.2 -- 6 December 2019)
+	+ Compression
+
+Full statespace search for:
+	never claim         	+ (theta2)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	+ (fairness enabled)
+	invalid end states	- (disabled by never claim)
+
+State-vector 100 byte, depth reached 99999, errors: 0
+ 19871253 states, stored
+ 39093914 states, matched
+ 58965167 transitions (= stored+matched)
+        2 atomic steps
+hash conflicts:  10834763 (resolved)
+
+Stats on memory usage (in Megabytes):
+ 2577.296	equivalent memory usage for states (stored*(State-vector + overhead))
+  910.750	actual memory usage for states (compression: 35.34%)
+         	state-vector as stored = 12 byte + 36 byte overhead
+ 1024.000	memory used for hash table (-w27)
+    5.341	memory used for DFS stack (-m100000)
+ 1939.888	total actual memory usage
+
+
+nr of templates: [ 0:globals 1:chans 2:procs ]
+collapse counts: [ 0:11829 2:51 3:144 4:2 5:1 ]
+unreached in proctype Network
+	m.pml:52, state 16, "-end-"
+	(1 of 16 states)
+unreached in proctype DCCP
+	m.pml:180, state 218, "-end-"
+	(1 of 218 states)
+unreached in init
+	(0 of 5 states)
+unreached in claim theta2
+	_spin_nvr.tmp:8, state 10, "-end-"
+	(1 of 10 states)
+
+pan: elapsed time 36.2 seconds
+pan: rate 549536.86 states/second
+warning: only one claim defined, -N ignored

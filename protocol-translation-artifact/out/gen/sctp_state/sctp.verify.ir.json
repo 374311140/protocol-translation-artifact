@@ -1,0 +1,2094 @@
+{
+  "protocol": "SCTP",
+  "Processes": [
+    "NetworkAB",
+    "NetworkBA",
+    "SCTP_AtoN",
+    "SCTP_BtoN"
+  ],
+  "mtype": [
+    "INIT",
+    "INIT_ACK",
+    "COOKIE_ECHO",
+    "COOKIE_ACK",
+    "DATA",
+    "SACK",
+    "SHUTDOWN",
+    "SHUTDOWN_ACK",
+    "SHUTDOWN_COMPLETE"
+  ],
+  "channels": [
+    {
+      "name": "AtoN",
+      "buffer": 1,
+      "types": [
+        "mtype"
+      ]
+    },
+    {
+      "name": "NtoA",
+      "buffer": 1,
+      "types": [
+        "mtype"
+      ]
+    },
+    {
+      "name": "BtoN",
+      "buffer": 1,
+      "types": [
+        "mtype"
+      ]
+    },
+    {
+      "name": "NtoB",
+      "buffer": 1,
+      "types": [
+        "mtype"
+      ]
+    }
+  ],
+  "global_variables": [
+    {
+      "name": "st",
+      "type": "int",
+      "is_array": true,
+      "size": 2
+    }
+  ],
+  "fsm": [
+    {
+      "role": "NetworkAB",
+      "initialstate": "__entry_NetworkAB",
+      "states": [
+        "__entry_NetworkAB",
+        "__micro_NetworkAB_0_0"
+      ],
+      "local_variables": [
+        {
+          "name": "msg",
+          "type": "mtype"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "__entry_NetworkAB",
+          "to": "__micro_NetworkAB_0_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "AtoN",
+              "messages": [
+                "msg"
+              ],
+              "is_variable": true
+            }
+          ],
+          "choice_group": "NetworkAB_choice_1"
+        },
+        {
+          "from": "__micro_NetworkAB_0_0",
+          "to": "__entry_NetworkAB",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "NtoB",
+              "messages": [
+                "msg"
+              ],
+              "is_variable": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "NetworkBA",
+      "initialstate": "__entry_NetworkBA",
+      "states": [
+        "__entry_NetworkBA",
+        "__micro_NetworkBA_0_0"
+      ],
+      "local_variables": [
+        {
+          "name": "msg",
+          "type": "mtype"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "__entry_NetworkBA",
+          "to": "__micro_NetworkBA_0_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "BtoN",
+              "messages": [
+                "msg"
+              ],
+              "is_variable": true
+            }
+          ],
+          "choice_group": "NetworkBA_choice_2"
+        },
+        {
+          "from": "__micro_NetworkBA_0_0",
+          "to": "__entry_NetworkBA",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "NtoA",
+              "messages": [
+                "msg"
+              ],
+              "is_variable": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "SCTP_AtoN",
+      "initialstate": "__entry_SCTP",
+      "states": [
+        "CLOSED",
+        "LISTEN",
+        "COOKIE_WAIT",
+        "COOKIE_ECHOED",
+        "ESTABLISHED",
+        "SHUTDOWN_PENDING",
+        "SHUTDOWN_SENT",
+        "SHUTDOWN_RECEIVED",
+        "SHUTDOWN_ACK_SENT",
+        "__entry_SCTP",
+        "__choice_SCTP_AtoN_CLOSED_1",
+        "__choice_SCTP_AtoN_LISTEN_6",
+        "__choice_SCTP_AtoN_COOKIE_WAIT_10",
+        "__choice_SCTP_AtoN_COOKIE_ECHOED_14",
+        "__choice_SCTP_AtoN_ESTABLISHED_19",
+        "__choice_SCTP_AtoN_SHUTDOWN_PENDING_25",
+        "__choice_SCTP_AtoN_SHUTDOWN_SENT_28",
+        "__choice_SCTP_AtoN_SHUTDOWN_RECEIVED_32",
+        "__choice_SCTP_AtoN_SHUTDOWN_ACK_SENT_35",
+        "__micro_SCTP_AtoN_1_0",
+        "__micro_SCTP_AtoN_1_1",
+        "__micro_SCTP_AtoN_3_0",
+        "__micro_SCTP_AtoN_6_0",
+        "__micro_SCTP_AtoN_8_0",
+        "__micro_SCTP_AtoN_9_0",
+        "__micro_SCTP_AtoN_11_0",
+        "__micro_SCTP_AtoN_13_0",
+        "__micro_SCTP_AtoN_14_0",
+        "__micro_SCTP_AtoN_19_0",
+        "__micro_SCTP_AtoN_24_0",
+        "__micro_SCTP_AtoN_24_1",
+        "__micro_SCTP_AtoN_24_2",
+        "__micro_SCTP_AtoN_25_0",
+        "__micro_SCTP_AtoN_26_0",
+        "__micro_SCTP_AtoN_31_0",
+        "__micro_SCTP_AtoN_32_0",
+        "__micro_SCTP_AtoN_33_0",
+        "__micro_SCTP_AtoN_35_0",
+        "__micro_SCTP_AtoN_36_0",
+        "__micro_SCTP_AtoN_37_0",
+        "__micro_SCTP_AtoN_40_0",
+        "__micro_SCTP_AtoN_41_0",
+        "__micro_SCTP_AtoN_42_0",
+        "__micro_SCTP_AtoN_45_0",
+        "__micro_SCTP_AtoN_46_0"
+      ],
+      "local_variables": [
+        {
+          "name": "outstanding",
+          "type": "bool"
+        },
+        {
+          "name": "data_sent",
+          "type": "bool"
+        },
+        {
+          "name": "i",
+          "type": "int",
+          "initial_value": "0",
+          "is_parameter": true
+        },
+        {
+          "name": "is_active",
+          "type": "bool",
+          "initial_value": "true",
+          "is_parameter": true
+        }
+      ],
+      "transitions": [
+        {
+          "from": "__entry_SCTP",
+          "to": "CLOSED"
+        },
+        {
+          "from": "CLOSED",
+          "to": "__micro_SCTP_AtoN_1_0",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "st[i]",
+              "value": "0"
+            }
+          ]
+        },
+        {
+          "from": "__micro_SCTP_AtoN_1_0",
+          "to": "__micro_SCTP_AtoN_1_1",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "outstanding",
+              "value": "False"
+            }
+          ]
+        },
+        {
+          "from": "__micro_SCTP_AtoN_1_1",
+          "to": "__choice_SCTP_AtoN_CLOSED_1",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "data_sent",
+              "value": "False"
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_AtoN_CLOSED_1",
+          "to": "CLOSED",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "SHUTDOWN_COMPLETE"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_AtoN::SCTP_choice_3"
+        },
+        {
+          "from": "__choice_SCTP_AtoN_CLOSED_1",
+          "to": "__micro_SCTP_AtoN_3_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "SHUTDOWN_ACK"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_AtoN::SCTP_choice_3"
+        },
+        {
+          "from": "__micro_SCTP_AtoN_3_0",
+          "to": "CLOSED",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "AtoN",
+              "messages": [
+                "SHUTDOWN_COMPLETE"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_AtoN_CLOSED_1",
+          "to": "CLOSED",
+          "choice_group": "SCTP_AtoN::SCTP_choice_3"
+        },
+        {
+          "from": "__choice_SCTP_AtoN_CLOSED_1",
+          "to": "LISTEN",
+          "guard": [
+            "!is_active"
+          ],
+          "choice_group": "SCTP_AtoN::SCTP_choice_3"
+        },
+        {
+          "from": "__choice_SCTP_AtoN_CLOSED_1",
+          "to": "__micro_SCTP_AtoN_6_0",
+          "guard": [
+            "is_active"
+          ],
+          "choice_group": "SCTP_AtoN::SCTP_choice_3"
+        },
+        {
+          "from": "__micro_SCTP_AtoN_6_0",
+          "to": "COOKIE_WAIT",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "AtoN",
+              "messages": [
+                "INIT"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "LISTEN",
+          "to": "__choice_SCTP_AtoN_LISTEN_6",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "st[i]",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_AtoN_LISTEN_6",
+          "to": "__micro_SCTP_AtoN_8_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "INIT"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_AtoN::SCTP_choice_4"
+        },
+        {
+          "from": "__micro_SCTP_AtoN_8_0",
+          "to": "LISTEN",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "AtoN",
+              "messages": [
+                "INIT_ACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_AtoN_LISTEN_6",
+          "to": "__micro_SCTP_AtoN_9_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "COOKIE_ECHO"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_AtoN::SCTP_choice_4"
+        },
+        {
+          "from": "__micro_SCTP_AtoN_9_0",
+          "to": "ESTABLISHED",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "AtoN",
+              "messages": [
+                "COOKIE_ACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_AtoN_LISTEN_6",
+          "to": "LISTEN",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "SHUTDOWN_COMPLETE"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_AtoN::SCTP_choice_4"
+        },
+        {
+          "from": "__choice_SCTP_AtoN_LISTEN_6",
+          "to": "__micro_SCTP_AtoN_11_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "SHUTDOWN_ACK"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_AtoN::SCTP_choice_4"
+        },
+        {
+          "from": "__micro_SCTP_AtoN_11_0",
+          "to": "LISTEN",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "AtoN",
+              "messages": [
+                "SHUTDOWN_COMPLETE"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "COOKIE_WAIT",
+          "to": "__choice_SCTP_AtoN_COOKIE_WAIT_10",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "st[i]",
+              "value": "2"
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_AtoN_COOKIE_WAIT_10",
+          "to": "__micro_SCTP_AtoN_13_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "INIT_ACK"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_AtoN::SCTP_choice_5"
+        },
+        {
+          "from": "__micro_SCTP_AtoN_13_0",
+          "to": "COOKIE_ECHOED",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "AtoN",
+              "messages": [
+                "COOKIE_ECHO"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_AtoN_COOKIE_WAIT_10",
+          "to": "__micro_SCTP_AtoN_14_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "INIT"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_AtoN::SCTP_choice_5"
+        },
+        {
+          "from": "__micro_SCTP_AtoN_14_0",
+          "to": "COOKIE_WAIT",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "AtoN",
+              "messages": [
+                "INIT_ACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_AtoN_COOKIE_WAIT_10",
+          "to": "COOKIE_WAIT",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "SHUTDOWN_COMPLETE"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_AtoN::SCTP_choice_5"
+        },
+        {
+          "from": "__choice_SCTP_AtoN_COOKIE_WAIT_10",
+          "to": "COOKIE_WAIT",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "SHUTDOWN_ACK"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_AtoN::SCTP_choice_5"
+        },
+        {
+          "from": "COOKIE_ECHOED",
+          "to": "__choice_SCTP_AtoN_COOKIE_ECHOED_14",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "st[i]",
+              "value": "4"
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_AtoN_COOKIE_ECHOED_14",
+          "to": "ESTABLISHED",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "COOKIE_ACK"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_AtoN::SCTP_choice_6"
+        },
+        {
+          "from": "__choice_SCTP_AtoN_COOKIE_ECHOED_14",
+          "to": "__micro_SCTP_AtoN_19_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "INIT"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_AtoN::SCTP_choice_6"
+        },
+        {
+          "from": "__micro_SCTP_AtoN_19_0",
+          "to": "COOKIE_ECHOED",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "AtoN",
+              "messages": [
+                "INIT_ACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_AtoN_COOKIE_ECHOED_14",
+          "to": "COOKIE_ECHOED",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "INIT_ACK"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_AtoN::SCTP_choice_6"
+        },
+        {
+          "from": "__choice_SCTP_AtoN_COOKIE_ECHOED_14",
+          "to": "COOKIE_ECHOED",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "SHUTDOWN_COMPLETE"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_AtoN::SCTP_choice_6"
+        },
+        {
+          "from": "__choice_SCTP_AtoN_COOKIE_ECHOED_14",
+          "to": "COOKIE_ECHOED",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "SHUTDOWN_ACK"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_AtoN::SCTP_choice_6"
+        },
+        {
+          "from": "ESTABLISHED",
+          "to": "__choice_SCTP_AtoN_ESTABLISHED_19",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "st[i]",
+              "value": "5"
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_AtoN_ESTABLISHED_19",
+          "to": "__micro_SCTP_AtoN_24_0",
+          "guard": [
+            "!data_sent"
+          ],
+          "choice_group": "SCTP_AtoN::SCTP_choice_7"
+        },
+        {
+          "from": "__micro_SCTP_AtoN_24_0",
+          "to": "__micro_SCTP_AtoN_24_1",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "AtoN",
+              "messages": [
+                "DATA"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__micro_SCTP_AtoN_24_1",
+          "to": "__micro_SCTP_AtoN_24_2",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "outstanding",
+              "value": "True"
+            }
+          ]
+        },
+        {
+          "from": "__micro_SCTP_AtoN_24_2",
+          "to": "__choice_SCTP_AtoN_ESTABLISHED_19",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "data_sent",
+              "value": "True"
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_AtoN_ESTABLISHED_19",
+          "to": "__micro_SCTP_AtoN_25_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "DATA"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_AtoN::SCTP_choice_7"
+        },
+        {
+          "from": "__micro_SCTP_AtoN_25_0",
+          "to": "__choice_SCTP_AtoN_ESTABLISHED_19",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "AtoN",
+              "messages": [
+                "SACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_AtoN_ESTABLISHED_19",
+          "to": "__micro_SCTP_AtoN_26_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "SACK"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_AtoN::SCTP_choice_7"
+        },
+        {
+          "from": "__micro_SCTP_AtoN_26_0",
+          "to": "__choice_SCTP_AtoN_ESTABLISHED_19",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "outstanding",
+              "value": "False"
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_AtoN_ESTABLISHED_19",
+          "to": "__choice_SCTP_AtoN_ESTABLISHED_19",
+          "choice_group": "SCTP_AtoN::SCTP_choice_7"
+        },
+        {
+          "from": "__choice_SCTP_AtoN_ESTABLISHED_19",
+          "to": "SHUTDOWN_PENDING",
+          "guard": [
+            "!outstanding"
+          ],
+          "choice_group": "SCTP_AtoN::SCTP_choice_7"
+        },
+        {
+          "from": "__choice_SCTP_AtoN_ESTABLISHED_19",
+          "to": "SHUTDOWN_RECEIVED",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "SHUTDOWN"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_AtoN::SCTP_choice_7"
+        },
+        {
+          "from": "SHUTDOWN_PENDING",
+          "to": "__choice_SCTP_AtoN_SHUTDOWN_PENDING_25",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "st[i]",
+              "value": "6"
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_AtoN_SHUTDOWN_PENDING_25",
+          "to": "__micro_SCTP_AtoN_31_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "SACK"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_AtoN::SCTP_choice_8"
+        },
+        {
+          "from": "__micro_SCTP_AtoN_31_0",
+          "to": "SHUTDOWN_PENDING",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "outstanding",
+              "value": "False"
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_AtoN_SHUTDOWN_PENDING_25",
+          "to": "__micro_SCTP_AtoN_32_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "DATA"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_AtoN::SCTP_choice_8"
+        },
+        {
+          "from": "__micro_SCTP_AtoN_32_0",
+          "to": "SHUTDOWN_PENDING",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "AtoN",
+              "messages": [
+                "SACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_AtoN_SHUTDOWN_PENDING_25",
+          "to": "__micro_SCTP_AtoN_33_0",
+          "guard": [
+            "!outstanding"
+          ],
+          "choice_group": "SCTP_AtoN::SCTP_choice_8"
+        },
+        {
+          "from": "__micro_SCTP_AtoN_33_0",
+          "to": "SHUTDOWN_SENT",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "AtoN",
+              "messages": [
+                "SHUTDOWN"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "SHUTDOWN_SENT",
+          "to": "__choice_SCTP_AtoN_SHUTDOWN_SENT_28",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "st[i]",
+              "value": "7"
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_AtoN_SHUTDOWN_SENT_28",
+          "to": "__micro_SCTP_AtoN_35_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "SHUTDOWN_ACK"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_AtoN::SCTP_choice_9"
+        },
+        {
+          "from": "__micro_SCTP_AtoN_35_0",
+          "to": "CLOSED",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "AtoN",
+              "messages": [
+                "SHUTDOWN_COMPLETE"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_AtoN_SHUTDOWN_SENT_28",
+          "to": "__micro_SCTP_AtoN_36_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "SHUTDOWN"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_AtoN::SCTP_choice_9"
+        },
+        {
+          "from": "__micro_SCTP_AtoN_36_0",
+          "to": "SHUTDOWN_ACK_SENT",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "AtoN",
+              "messages": [
+                "SHUTDOWN_ACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_AtoN_SHUTDOWN_SENT_28",
+          "to": "__micro_SCTP_AtoN_37_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "DATA"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_AtoN::SCTP_choice_9"
+        },
+        {
+          "from": "__micro_SCTP_AtoN_37_0",
+          "to": "SHUTDOWN_SENT",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "AtoN",
+              "messages": [
+                "SACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_AtoN_SHUTDOWN_SENT_28",
+          "to": "SHUTDOWN_SENT",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "SACK"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_AtoN::SCTP_choice_9"
+        },
+        {
+          "from": "SHUTDOWN_RECEIVED",
+          "to": "__choice_SCTP_AtoN_SHUTDOWN_RECEIVED_32",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "st[i]",
+              "value": "8"
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_AtoN_SHUTDOWN_RECEIVED_32",
+          "to": "__micro_SCTP_AtoN_40_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "SACK"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_AtoN::SCTP_choice_10"
+        },
+        {
+          "from": "__micro_SCTP_AtoN_40_0",
+          "to": "SHUTDOWN_RECEIVED",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "outstanding",
+              "value": "False"
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_AtoN_SHUTDOWN_RECEIVED_32",
+          "to": "__micro_SCTP_AtoN_41_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "DATA"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_AtoN::SCTP_choice_10"
+        },
+        {
+          "from": "__micro_SCTP_AtoN_41_0",
+          "to": "SHUTDOWN_RECEIVED",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "AtoN",
+              "messages": [
+                "SACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_AtoN_SHUTDOWN_RECEIVED_32",
+          "to": "__micro_SCTP_AtoN_42_0",
+          "guard": [
+            "!outstanding"
+          ],
+          "choice_group": "SCTP_AtoN::SCTP_choice_10"
+        },
+        {
+          "from": "__micro_SCTP_AtoN_42_0",
+          "to": "SHUTDOWN_ACK_SENT",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "AtoN",
+              "messages": [
+                "SHUTDOWN_ACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "SHUTDOWN_ACK_SENT",
+          "to": "__choice_SCTP_AtoN_SHUTDOWN_ACK_SENT_35",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "st[i]",
+              "value": "9"
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_AtoN_SHUTDOWN_ACK_SENT_35",
+          "to": "CLOSED",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "SHUTDOWN_COMPLETE"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_AtoN::SCTP_choice_11"
+        },
+        {
+          "from": "__choice_SCTP_AtoN_SHUTDOWN_ACK_SENT_35",
+          "to": "__micro_SCTP_AtoN_45_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "SHUTDOWN"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_AtoN::SCTP_choice_11"
+        },
+        {
+          "from": "__micro_SCTP_AtoN_45_0",
+          "to": "SHUTDOWN_ACK_SENT",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "AtoN",
+              "messages": [
+                "SHUTDOWN_ACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_AtoN_SHUTDOWN_ACK_SENT_35",
+          "to": "__micro_SCTP_AtoN_46_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "SHUTDOWN_ACK"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_AtoN::SCTP_choice_11"
+        },
+        {
+          "from": "__micro_SCTP_AtoN_46_0",
+          "to": "CLOSED",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "AtoN",
+              "messages": [
+                "SHUTDOWN_COMPLETE"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "SCTP_BtoN",
+      "initialstate": "__entry_SCTP",
+      "states": [
+        "CLOSED",
+        "LISTEN",
+        "COOKIE_WAIT",
+        "COOKIE_ECHOED",
+        "ESTABLISHED",
+        "SHUTDOWN_PENDING",
+        "SHUTDOWN_SENT",
+        "SHUTDOWN_RECEIVED",
+        "SHUTDOWN_ACK_SENT",
+        "__entry_SCTP",
+        "__choice_SCTP_BtoN_CLOSED_1",
+        "__choice_SCTP_BtoN_LISTEN_6",
+        "__choice_SCTP_BtoN_COOKIE_WAIT_10",
+        "__choice_SCTP_BtoN_COOKIE_ECHOED_14",
+        "__choice_SCTP_BtoN_ESTABLISHED_19",
+        "__choice_SCTP_BtoN_SHUTDOWN_PENDING_25",
+        "__choice_SCTP_BtoN_SHUTDOWN_SENT_28",
+        "__choice_SCTP_BtoN_SHUTDOWN_RECEIVED_32",
+        "__choice_SCTP_BtoN_SHUTDOWN_ACK_SENT_35",
+        "__micro_SCTP_BtoN_1_0",
+        "__micro_SCTP_BtoN_1_1",
+        "__micro_SCTP_BtoN_3_0",
+        "__micro_SCTP_BtoN_6_0",
+        "__micro_SCTP_BtoN_8_0",
+        "__micro_SCTP_BtoN_9_0",
+        "__micro_SCTP_BtoN_11_0",
+        "__micro_SCTP_BtoN_13_0",
+        "__micro_SCTP_BtoN_14_0",
+        "__micro_SCTP_BtoN_19_0",
+        "__micro_SCTP_BtoN_24_0",
+        "__micro_SCTP_BtoN_24_1",
+        "__micro_SCTP_BtoN_24_2",
+        "__micro_SCTP_BtoN_25_0",
+        "__micro_SCTP_BtoN_26_0",
+        "__micro_SCTP_BtoN_31_0",
+        "__micro_SCTP_BtoN_32_0",
+        "__micro_SCTP_BtoN_33_0",
+        "__micro_SCTP_BtoN_35_0",
+        "__micro_SCTP_BtoN_36_0",
+        "__micro_SCTP_BtoN_37_0",
+        "__micro_SCTP_BtoN_40_0",
+        "__micro_SCTP_BtoN_41_0",
+        "__micro_SCTP_BtoN_42_0",
+        "__micro_SCTP_BtoN_45_0",
+        "__micro_SCTP_BtoN_46_0"
+      ],
+      "local_variables": [
+        {
+          "name": "outstanding",
+          "type": "bool"
+        },
+        {
+          "name": "data_sent",
+          "type": "bool"
+        },
+        {
+          "name": "i",
+          "type": "int",
+          "initial_value": "1",
+          "is_parameter": true
+        },
+        {
+          "name": "is_active",
+          "type": "bool",
+          "initial_value": "false",
+          "is_parameter": true
+        }
+      ],
+      "transitions": [
+        {
+          "from": "__entry_SCTP",
+          "to": "CLOSED"
+        },
+        {
+          "from": "CLOSED",
+          "to": "__micro_SCTP_BtoN_1_0",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "st[i]",
+              "value": "0"
+            }
+          ]
+        },
+        {
+          "from": "__micro_SCTP_BtoN_1_0",
+          "to": "__micro_SCTP_BtoN_1_1",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "outstanding",
+              "value": "False"
+            }
+          ]
+        },
+        {
+          "from": "__micro_SCTP_BtoN_1_1",
+          "to": "__choice_SCTP_BtoN_CLOSED_1",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "data_sent",
+              "value": "False"
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_BtoN_CLOSED_1",
+          "to": "CLOSED",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "SHUTDOWN_COMPLETE"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_BtoN::SCTP_choice_3"
+        },
+        {
+          "from": "__choice_SCTP_BtoN_CLOSED_1",
+          "to": "__micro_SCTP_BtoN_3_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "SHUTDOWN_ACK"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_BtoN::SCTP_choice_3"
+        },
+        {
+          "from": "__micro_SCTP_BtoN_3_0",
+          "to": "CLOSED",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "BtoN",
+              "messages": [
+                "SHUTDOWN_COMPLETE"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_BtoN_CLOSED_1",
+          "to": "CLOSED",
+          "choice_group": "SCTP_BtoN::SCTP_choice_3"
+        },
+        {
+          "from": "__choice_SCTP_BtoN_CLOSED_1",
+          "to": "LISTEN",
+          "guard": [
+            "!is_active"
+          ],
+          "choice_group": "SCTP_BtoN::SCTP_choice_3"
+        },
+        {
+          "from": "__choice_SCTP_BtoN_CLOSED_1",
+          "to": "__micro_SCTP_BtoN_6_0",
+          "guard": [
+            "is_active"
+          ],
+          "choice_group": "SCTP_BtoN::SCTP_choice_3"
+        },
+        {
+          "from": "__micro_SCTP_BtoN_6_0",
+          "to": "COOKIE_WAIT",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "BtoN",
+              "messages": [
+                "INIT"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "LISTEN",
+          "to": "__choice_SCTP_BtoN_LISTEN_6",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "st[i]",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_BtoN_LISTEN_6",
+          "to": "__micro_SCTP_BtoN_8_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "INIT"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_BtoN::SCTP_choice_4"
+        },
+        {
+          "from": "__micro_SCTP_BtoN_8_0",
+          "to": "LISTEN",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "BtoN",
+              "messages": [
+                "INIT_ACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_BtoN_LISTEN_6",
+          "to": "__micro_SCTP_BtoN_9_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "COOKIE_ECHO"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_BtoN::SCTP_choice_4"
+        },
+        {
+          "from": "__micro_SCTP_BtoN_9_0",
+          "to": "ESTABLISHED",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "BtoN",
+              "messages": [
+                "COOKIE_ACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_BtoN_LISTEN_6",
+          "to": "LISTEN",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "SHUTDOWN_COMPLETE"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_BtoN::SCTP_choice_4"
+        },
+        {
+          "from": "__choice_SCTP_BtoN_LISTEN_6",
+          "to": "__micro_SCTP_BtoN_11_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "SHUTDOWN_ACK"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_BtoN::SCTP_choice_4"
+        },
+        {
+          "from": "__micro_SCTP_BtoN_11_0",
+          "to": "LISTEN",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "BtoN",
+              "messages": [
+                "SHUTDOWN_COMPLETE"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "COOKIE_WAIT",
+          "to": "__choice_SCTP_BtoN_COOKIE_WAIT_10",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "st[i]",
+              "value": "2"
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_BtoN_COOKIE_WAIT_10",
+          "to": "__micro_SCTP_BtoN_13_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "INIT_ACK"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_BtoN::SCTP_choice_5"
+        },
+        {
+          "from": "__micro_SCTP_BtoN_13_0",
+          "to": "COOKIE_ECHOED",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "BtoN",
+              "messages": [
+                "COOKIE_ECHO"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_BtoN_COOKIE_WAIT_10",
+          "to": "__micro_SCTP_BtoN_14_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "INIT"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_BtoN::SCTP_choice_5"
+        },
+        {
+          "from": "__micro_SCTP_BtoN_14_0",
+          "to": "COOKIE_WAIT",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "BtoN",
+              "messages": [
+                "INIT_ACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_BtoN_COOKIE_WAIT_10",
+          "to": "COOKIE_WAIT",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "SHUTDOWN_COMPLETE"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_BtoN::SCTP_choice_5"
+        },
+        {
+          "from": "__choice_SCTP_BtoN_COOKIE_WAIT_10",
+          "to": "COOKIE_WAIT",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "SHUTDOWN_ACK"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_BtoN::SCTP_choice_5"
+        },
+        {
+          "from": "COOKIE_ECHOED",
+          "to": "__choice_SCTP_BtoN_COOKIE_ECHOED_14",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "st[i]",
+              "value": "4"
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_BtoN_COOKIE_ECHOED_14",
+          "to": "ESTABLISHED",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "COOKIE_ACK"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_BtoN::SCTP_choice_6"
+        },
+        {
+          "from": "__choice_SCTP_BtoN_COOKIE_ECHOED_14",
+          "to": "__micro_SCTP_BtoN_19_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "INIT"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_BtoN::SCTP_choice_6"
+        },
+        {
+          "from": "__micro_SCTP_BtoN_19_0",
+          "to": "COOKIE_ECHOED",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "BtoN",
+              "messages": [
+                "INIT_ACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_BtoN_COOKIE_ECHOED_14",
+          "to": "COOKIE_ECHOED",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "INIT_ACK"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_BtoN::SCTP_choice_6"
+        },
+        {
+          "from": "__choice_SCTP_BtoN_COOKIE_ECHOED_14",
+          "to": "COOKIE_ECHOED",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "SHUTDOWN_COMPLETE"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_BtoN::SCTP_choice_6"
+        },
+        {
+          "from": "__choice_SCTP_BtoN_COOKIE_ECHOED_14",
+          "to": "COOKIE_ECHOED",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "SHUTDOWN_ACK"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_BtoN::SCTP_choice_6"
+        },
+        {
+          "from": "ESTABLISHED",
+          "to": "__choice_SCTP_BtoN_ESTABLISHED_19",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "st[i]",
+              "value": "5"
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_BtoN_ESTABLISHED_19",
+          "to": "__micro_SCTP_BtoN_24_0",
+          "guard": [
+            "!data_sent"
+          ],
+          "choice_group": "SCTP_BtoN::SCTP_choice_7"
+        },
+        {
+          "from": "__micro_SCTP_BtoN_24_0",
+          "to": "__micro_SCTP_BtoN_24_1",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "BtoN",
+              "messages": [
+                "DATA"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__micro_SCTP_BtoN_24_1",
+          "to": "__micro_SCTP_BtoN_24_2",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "outstanding",
+              "value": "True"
+            }
+          ]
+        },
+        {
+          "from": "__micro_SCTP_BtoN_24_2",
+          "to": "__choice_SCTP_BtoN_ESTABLISHED_19",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "data_sent",
+              "value": "True"
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_BtoN_ESTABLISHED_19",
+          "to": "__micro_SCTP_BtoN_25_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "DATA"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_BtoN::SCTP_choice_7"
+        },
+        {
+          "from": "__micro_SCTP_BtoN_25_0",
+          "to": "__choice_SCTP_BtoN_ESTABLISHED_19",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "BtoN",
+              "messages": [
+                "SACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_BtoN_ESTABLISHED_19",
+          "to": "__micro_SCTP_BtoN_26_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "SACK"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_BtoN::SCTP_choice_7"
+        },
+        {
+          "from": "__micro_SCTP_BtoN_26_0",
+          "to": "__choice_SCTP_BtoN_ESTABLISHED_19",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "outstanding",
+              "value": "False"
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_BtoN_ESTABLISHED_19",
+          "to": "__choice_SCTP_BtoN_ESTABLISHED_19",
+          "choice_group": "SCTP_BtoN::SCTP_choice_7"
+        },
+        {
+          "from": "__choice_SCTP_BtoN_ESTABLISHED_19",
+          "to": "SHUTDOWN_PENDING",
+          "guard": [
+            "!outstanding"
+          ],
+          "choice_group": "SCTP_BtoN::SCTP_choice_7"
+        },
+        {
+          "from": "__choice_SCTP_BtoN_ESTABLISHED_19",
+          "to": "SHUTDOWN_RECEIVED",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "SHUTDOWN"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_BtoN::SCTP_choice_7"
+        },
+        {
+          "from": "SHUTDOWN_PENDING",
+          "to": "__choice_SCTP_BtoN_SHUTDOWN_PENDING_25",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "st[i]",
+              "value": "6"
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_BtoN_SHUTDOWN_PENDING_25",
+          "to": "__micro_SCTP_BtoN_31_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "SACK"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_BtoN::SCTP_choice_8"
+        },
+        {
+          "from": "__micro_SCTP_BtoN_31_0",
+          "to": "SHUTDOWN_PENDING",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "outstanding",
+              "value": "False"
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_BtoN_SHUTDOWN_PENDING_25",
+          "to": "__micro_SCTP_BtoN_32_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "DATA"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_BtoN::SCTP_choice_8"
+        },
+        {
+          "from": "__micro_SCTP_BtoN_32_0",
+          "to": "SHUTDOWN_PENDING",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "BtoN",
+              "messages": [
+                "SACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_BtoN_SHUTDOWN_PENDING_25",
+          "to": "__micro_SCTP_BtoN_33_0",
+          "guard": [
+            "!outstanding"
+          ],
+          "choice_group": "SCTP_BtoN::SCTP_choice_8"
+        },
+        {
+          "from": "__micro_SCTP_BtoN_33_0",
+          "to": "SHUTDOWN_SENT",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "BtoN",
+              "messages": [
+                "SHUTDOWN"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "SHUTDOWN_SENT",
+          "to": "__choice_SCTP_BtoN_SHUTDOWN_SENT_28",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "st[i]",
+              "value": "7"
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_BtoN_SHUTDOWN_SENT_28",
+          "to": "__micro_SCTP_BtoN_35_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "SHUTDOWN_ACK"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_BtoN::SCTP_choice_9"
+        },
+        {
+          "from": "__micro_SCTP_BtoN_35_0",
+          "to": "CLOSED",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "BtoN",
+              "messages": [
+                "SHUTDOWN_COMPLETE"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_BtoN_SHUTDOWN_SENT_28",
+          "to": "__micro_SCTP_BtoN_36_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "SHUTDOWN"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_BtoN::SCTP_choice_9"
+        },
+        {
+          "from": "__micro_SCTP_BtoN_36_0",
+          "to": "SHUTDOWN_ACK_SENT",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "BtoN",
+              "messages": [
+                "SHUTDOWN_ACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_BtoN_SHUTDOWN_SENT_28",
+          "to": "__micro_SCTP_BtoN_37_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "DATA"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_BtoN::SCTP_choice_9"
+        },
+        {
+          "from": "__micro_SCTP_BtoN_37_0",
+          "to": "SHUTDOWN_SENT",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "BtoN",
+              "messages": [
+                "SACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_BtoN_SHUTDOWN_SENT_28",
+          "to": "SHUTDOWN_SENT",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "SACK"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_BtoN::SCTP_choice_9"
+        },
+        {
+          "from": "SHUTDOWN_RECEIVED",
+          "to": "__choice_SCTP_BtoN_SHUTDOWN_RECEIVED_32",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "st[i]",
+              "value": "8"
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_BtoN_SHUTDOWN_RECEIVED_32",
+          "to": "__micro_SCTP_BtoN_40_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "SACK"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_BtoN::SCTP_choice_10"
+        },
+        {
+          "from": "__micro_SCTP_BtoN_40_0",
+          "to": "SHUTDOWN_RECEIVED",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "outstanding",
+              "value": "False"
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_BtoN_SHUTDOWN_RECEIVED_32",
+          "to": "__micro_SCTP_BtoN_41_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "DATA"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_BtoN::SCTP_choice_10"
+        },
+        {
+          "from": "__micro_SCTP_BtoN_41_0",
+          "to": "SHUTDOWN_RECEIVED",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "BtoN",
+              "messages": [
+                "SACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_BtoN_SHUTDOWN_RECEIVED_32",
+          "to": "__micro_SCTP_BtoN_42_0",
+          "guard": [
+            "!outstanding"
+          ],
+          "choice_group": "SCTP_BtoN::SCTP_choice_10"
+        },
+        {
+          "from": "__micro_SCTP_BtoN_42_0",
+          "to": "SHUTDOWN_ACK_SENT",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "BtoN",
+              "messages": [
+                "SHUTDOWN_ACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "SHUTDOWN_ACK_SENT",
+          "to": "__choice_SCTP_BtoN_SHUTDOWN_ACK_SENT_35",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "st[i]",
+              "value": "9"
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_BtoN_SHUTDOWN_ACK_SENT_35",
+          "to": "CLOSED",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "SHUTDOWN_COMPLETE"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_BtoN::SCTP_choice_11"
+        },
+        {
+          "from": "__choice_SCTP_BtoN_SHUTDOWN_ACK_SENT_35",
+          "to": "__micro_SCTP_BtoN_45_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "SHUTDOWN"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_BtoN::SCTP_choice_11"
+        },
+        {
+          "from": "__micro_SCTP_BtoN_45_0",
+          "to": "SHUTDOWN_ACK_SENT",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "BtoN",
+              "messages": [
+                "SHUTDOWN_ACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__choice_SCTP_BtoN_SHUTDOWN_ACK_SENT_35",
+          "to": "__micro_SCTP_BtoN_46_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "SHUTDOWN_ACK"
+              ]
+            }
+          ],
+          "choice_group": "SCTP_BtoN::SCTP_choice_11"
+        },
+        {
+          "from": "__micro_SCTP_BtoN_46_0",
+          "to": "CLOSED",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "BtoN",
+              "messages": [
+                "SHUTDOWN_COMPLETE"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "ltl_properties": {
+    "psi1": "always ((st_0 == 9) -> (((st_0 == 9) until (st_0 == 0)) || (always (st_0 == 9))))",
+    "psi2": "always !((st_0 == 8) && (st_1 == 8))",
+    "psi3": "always ((st_0 == 8) -> (((st_0 == 8) until ((st_0 == 9) || (st_0 == 0))) || (always (st_0 == 8))))"
+  },
+  "ctl_properties": {
+    "rho1": "EF (st_0 == 9)",
+    "rho2": "EF (st_1 == 9)",
+    "rho3": "EF (st_0 == 8)",
+    "rho4": "EF (st_1 == 8)",
+    "rho5": "AG (EF ((st_0 == 0) && (st_1 == 0)))"
+  }
+}

@@ -1,0 +1,7 @@
+{
+ "theta2": {
+  "kind": "INVARSPEC",
+  "verdict": "timeout",
+  "seconds": 21600.16
+ }
+}

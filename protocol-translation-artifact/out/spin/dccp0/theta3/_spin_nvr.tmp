@@ -1,0 +1,9 @@
+never theta3 {    /* !([] (! (((DCCP[2]@CLOSEREQ)) && ((DCCP[3]@CLOSEREQ))))) */
+T0_init:
+	do
+	:: atomic { (! ((! (((DCCP[2]@CLOSEREQ)) && ((DCCP[3]@CLOSEREQ)))))) -> assert(!(! ((! (((DCCP[2]@CLOSEREQ)) && ((DCCP[3]@CLOSEREQ))))))) }
+	:: (1) -> goto T0_init
+	od;
+accept_all:
+	skip
+}

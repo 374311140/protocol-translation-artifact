@@ -1,0 +1,5 @@
+{
+ "theta1": "DEADLOCK",
+ "theta2": "[] !(DCCP[2]@TIMEWAIT && DCCP[3]@TIMEWAIT)",
+ "theta3": "[] !(DCCP[2]@CLOSEREQ && DCCP[3]@CLOSEREQ)"
+}

@@ -1,0 +1,20 @@
+{
+ "phi1": {
+  "verdict": "true",
+  "seconds": 2.85,
+  "states": 876,
+  "memMB": 542.253
+ },
+ "phi2": {
+  "verdict": "true",
+  "seconds": 78.72,
+  "states": 1772,
+  "memMB": 542.351
+ },
+ "phi3": {
+  "verdict": "true",
+  "seconds": 2.83,
+  "states": 962,
+  "memMB": 542.253
+ }
+}

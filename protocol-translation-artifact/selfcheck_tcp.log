@@ -1,0 +1,65 @@
+.....................................                                    [100%]
+37 passed in 2.54s
+IR:          /root/project/protocol-translation-artifact/out/gen/tcp/tcp.ir.json
+PML:         /root/project/protocol-translation-artifact/out/gen/tcp/tcp.pml
+Properties: 3 LTL, 3 CTL (replace)
+IR:          /root/project/protocol-translation-artifact/out/gen/tcp/tcp.ir.json
+SMV:         /root/project/protocol-translation-artifact/out/gen/tcp/tcp.smv
+Verify IR:   /root/project/protocol-translation-artifact/out/gen/tcp/tcp.verify.ir.json
+Verify SMV:  /root/project/protocol-translation-artifact/out/gen/tcp/tcp.verify.smv
+Properties: 3 LTL, 3 CTL (replace)
+IR:          /root/project/protocol-translation-artifact/out/gen/tcp_state/tcp.ir.json
+SMV:         /root/project/protocol-translation-artifact/out/gen/tcp_state/tcp.smv
+Verify IR:   /root/project/protocol-translation-artifact/out/gen/tcp_state/tcp.verify.ir.json
+Verify SMV:  /root/project/protocol-translation-artifact/out/gen/tcp_state/tcp.verify.smv
+State-vector 100 byte, depth reached 309, errors: 0
+      876 states, stored
+     1048 states, matched
+     1924 transitions (= stored+matched)
+        4 atomic steps
+
+State-vector 100 byte, depth reached 360, errors: 0
+      897 states, stored
+     1071 states, matched
+     1968 transitions (= stored+matched)
+        4 atomic steps
+
+nodes 880 edges 1927 missing 0 stable_nodes 246 obs 1312
+nodes 901 edges 1971 missing 0 stable_nodes 245 obs 1312
+{
+ "(cf_stable -> cf_inS)": "true",
+ "cf_inR": "true",
+ "((cf_started & !cf_same_data) -> cf_inV)": "true",
+ "((((cf_started & cf_prev_stable) & cf_stable) & !(cf_same_da": "true",
+ "time_sub": 12.63,
+ "EF (cf_stable & cf_hit)": "true",
+ "time_S": 29.38,
+ "EF (((cf_started & cf_prev_stable) & cf_stable) & cf_hit)": "true",
+ "time_D": 25.46,
+ "sizes": {
+  "S": 241,
+  "E": 0,
+  "I": 0,
+  "T": 0,
+  "D": 194,
+  "V": 1482,
+  "R": 516
+ }
+}
+phi1 {'verdict': 'true', 'seconds': 2.79, 'states': 876, 'memMB': 542.253}
+phi2 {'verdict': 'true', 'seconds': 77.85, 'states': 1772, 'memMB': 542.351}
+phi3 {'verdict': 'true', 'seconds': 3.04, 'states': 962, 'memMB': 542.253}
+phi1 INVARSPEC true 0.53
+phi2 LTLSPEC true 16.63
+phi3 LTLSPEC true 12.61
+phi4 CTLSPEC true 3.54
+phi5 CTLSPEC true 3.78
+phi6 CTLSPEC true 3.89
+phi1 INVARSPEC true 0.82
+phi2 LTLSPEC true 7.01
+phi3 LTLSPEC true 2.4
+phi4 CTLSPEC true 1.03
+phi5 CTLSPEC true 1.1
+phi6 CTLSPEC true 1.23
+loaded 880 nodes 1927 edges 796 observations
+all done; see out/

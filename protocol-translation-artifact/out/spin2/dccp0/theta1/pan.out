@@ -1,0 +1,35 @@
+pan:1: invalid end state (at depth 395)
+pan: wrote m.pml.trail
+
+(Spin Version 6.5.2 -- 6 December 2019)
+Warning: Search not completed
+	+ Partial Order Reduction
+	+ Compression
+
+Full statespace search for:
+	never claim         	- (not selected)
+	assertion violations	+
+	cycle checks       	- (disabled by -DSAFETY)
+	invalid end states	+
+
+State-vector 92 byte, depth reached 399, errors: 1
+    53573 states, stored
+    40320 states, matched
+    93893 transitions (= stored+matched)
+        2 atomic steps
+hash conflicts:      1826 (resolved)
+
+Stats on memory usage (in Megabytes):
+    6.131	equivalent memory usage for states (stored*(State-vector + overhead))
+    2.331	actual memory usage for states (compression: 38.02%)
+         	state-vector as stored = 18 byte + 28 byte overhead
+    8.000	memory used for hash table (-w20)
+    5.341	memory used for DFS stack (-m100000)
+   15.587	total actual memory usage
+
+
+nr of templates: [ 0:globals 1:chans 2:procs ]
+collapse counts: [ 0:676 2:25 3:44 4:2 ]
+
+pan: elapsed time 0.05 seconds
+pan: rate   1071460 states/second

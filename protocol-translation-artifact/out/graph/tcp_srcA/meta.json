@@ -1,0 +1,72 @@
+{
+ "labels": {
+  "1": [
+   "CLOSED",
+   "LISTEN",
+   "SYN_SENT",
+   "SYN_RECEIVED",
+   "ESTABLISHED",
+   "FIN_WAIT_1",
+   "CLOSE_WAIT",
+   "FIN_WAIT_2",
+   "CLOSING",
+   "LAST_ACK",
+   "TIME_WAIT",
+   "end"
+  ],
+  "2": [
+   "CLOSED",
+   "LISTEN",
+   "SYN_SENT",
+   "SYN_RECEIVED",
+   "ESTABLISHED",
+   "FIN_WAIT_1",
+   "CLOSE_WAIT",
+   "FIN_WAIT_2",
+   "CLOSING",
+   "LAST_ACK",
+   "TIME_WAIT",
+   "end"
+  ]
+ },
+ "label_states": {
+  "1": [
+   1,
+   7,
+   16,
+   33,
+   36,
+   44,
+   52,
+   55,
+   59,
+   62,
+   65,
+   67
+  ],
+  "2": [
+   1,
+   7,
+   16,
+   33,
+   36,
+   44,
+   52,
+   55,
+   59,
+   62,
+   65,
+   67
+  ]
+ },
+ "pan": [
+  [
+   "876",
+   ""
+  ],
+  [
+   "",
+   "1924"
+  ]
+ ]
+}

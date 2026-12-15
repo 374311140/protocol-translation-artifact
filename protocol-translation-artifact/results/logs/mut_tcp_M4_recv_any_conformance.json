@@ -1,0 +1,51 @@
+{
+ "stable configurations": {
+  "A": 241,
+  "B": 308,
+  "A-B": 0,
+  "B-A": 67,
+  "equal": false
+ },
+ "stable edges": {
+  "A": 26764,
+  "B": 0,
+  "A-B": 26764,
+  "B-A": 0,
+  "equal": false
+ },
+ "initial stable configs": {
+  "A": 1,
+  "B": 0,
+  "A-B": 1,
+  "B-A": 0,
+  "equal": false
+ },
+ "terminal configs": {
+  "A": 0,
+  "B": 2,
+  "A-B": 0,
+  "B-A": 2,
+  "equal": false
+ },
+ "direct stable steps": {
+  "A": 194,
+  "B": 262,
+  "A-B": 0,
+  "B-A": 68,
+  "equal": false
+ },
+ "data-level steps": {
+  "A": 1482,
+  "B": 1890,
+  "A-B": 0,
+  "B-A": 408,
+  "equal": false
+ },
+ "reachable data": {
+  "A": 516,
+  "B": 641,
+  "A-B": 0,
+  "B-A": 125,
+  "equal": false
+ }
+}

@@ -1,0 +1,9 @@
+never theta2 {    /* !([] (! (((DCCP[2]@TIMEWAIT)) && ((DCCP[3]@TIMEWAIT))))) */
+T0_init:
+	do
+	:: atomic { (! ((! (((DCCP[2]@TIMEWAIT)) && ((DCCP[3]@TIMEWAIT)))))) -> assert(!(! ((! (((DCCP[2]@TIMEWAIT)) && ((DCCP[3]@TIMEWAIT))))))) }
+	:: (1) -> goto T0_init
+	od;
+accept_all:
+	skip
+}

@@ -1,0 +1,20 @@
+{
+ "psi1": {
+  "verdict": "true",
+  "seconds": 3.29,
+  "states": 4624,
+  "memMB": 542.448
+ },
+ "psi2": {
+  "verdict": "true",
+  "seconds": 3.22,
+  "states": 3865,
+  "memMB": 542.448
+ },
+ "psi3": {
+  "verdict": "true",
+  "seconds": 3.37,
+  "states": 4109,
+  "memMB": 542.448
+ }
+}

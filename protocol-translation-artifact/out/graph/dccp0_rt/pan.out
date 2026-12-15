@@ -1,0 +1,32 @@
+pan:1: invalid end state (at depth 457)
+
+(Spin Version 6.5.2 -- 6 December 2019)
+	+ Compression
+
+Full statespace search for:
+	never claim         	- (not selected)
+	assertion violations	+
+	cycle checks       	- (disabled by -DSAFETY)
+	invalid end states	+
+
+State-vector 92 byte, depth reached 517, errors: 34
+    93254 states, stored
+   120082 states, matched
+   213336 transitions (= stored+matched)
+        2 atomic steps
+hash conflicts:      6459 (resolved)
+
+Stats on memory usage (in Megabytes):
+   11.384	equivalent memory usage for states (stored*(State-vector + overhead))
+    4.576	actual memory usage for states (compression: 40.20%)
+         	state-vector as stored = 15 byte + 36 byte overhead
+   32.000	memory used for hash table (-w22)
+ 2288.818	memory used for DFS stack (-m50000000)
+ 2325.311	total actual memory usage
+
+
+nr of templates: [ 0:globals 1:chans 2:procs ]
+collapse counts: [ 0:887 2:25 3:56 4:2 ]
+
+pan: elapsed time 0.3 seconds
+pan: rate 310846.67 states/second

@@ -1,0 +1,51 @@
+error: proctype 'SCTP' line 88, state 72: has unconditional self-loop
+
+(Spin Version 6.5.2 -- 6 December 2019)
+	+ Partial Order Reduction
+	+ Compression
+
+Full statespace search for:
+	never claim         	- (not selected)
+	assertion violations	+
+	cycle checks       	- (disabled by -DSAFETY)
+	invalid end states	+
+
+State-vector 100 byte, depth reached 219, errors: 0
+     3856 states, stored
+     5481 states, matched
+     9337 transitions (= stored+matched)
+        3 atomic steps
+hash conflicts:        82 (resolved)
+
+Stats on memory usage (in Megabytes):
+    0.471	equivalent memory usage for states (stored*(State-vector + overhead))
+    0.376	actual memory usage for states (compression: 79.81%)
+         	state-vector as stored = 74 byte + 28 byte overhead
+ 2048.000	memory used for hash table (-w28)
+ 1068.115	memory used for DFS stack (-m20000000)
+ 3116.408	total actual memory usage
+
+
+nr of templates: [ 0:globals 1:chans 2:procs ]
+collapse counts: [ 0:119 2:15 3:15 4:106 5:2 ]
+unreached in proctype NetworkAB
+	model.pml:32, state 6, "-end-"
+	(1 of 6 states)
+unreached in proctype NetworkBA
+	model.pml:39, state 6, "-end-"
+	(1 of 6 states)
+unreached in proctype SCTP
+	model.pml:51, state 7, "snd!SHUTDOWN_COMPLETE"
+	model.pml:63, state 27, "snd!SHUTDOWN_COMPLETE"
+	model.pml:70, state 36, "snd!INIT_ACK"
+	model.pml:79, state 48, "snd!INIT_ACK"
+	model.pml:99, state 77, "outstanding = 0"
+	model.pml:118, state 106, "snd!SACK"
+	model.pml:126, state 117, "snd!SHUTDOWN_ACK"
+	model.pml:129, state 124, "-end-"
+	(8 of 124 states)
+unreached in init
+	(0 of 6 states)
+
+pan: elapsed time 0.01 seconds
+spin_seconds 1.889134345

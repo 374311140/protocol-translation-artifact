@@ -1,0 +1,32 @@
+error: proctype 'SCTP' line 88, state 72: has unconditional self-loop
+
+(Spin Version 6.5.2 -- 6 December 2019)
+	+ Compression
+
+Full statespace search for:
+	never claim         	- (not selected)
+	assertion violations	+
+	cycle checks       	- (disabled by -DSAFETY)
+	invalid end states	+
+
+State-vector 108 byte, depth reached 282, errors: 0
+     5275 states, stored
+     8918 states, matched
+    14193 transitions (= stored+matched)
+        3 atomic steps
+hash conflicts:       168 (resolved)
+
+Stats on memory usage (in Megabytes):
+    0.724	equivalent memory usage for states (stored*(State-vector + overhead))
+    0.473	actual memory usage for states (compression: 65.34%)
+         	state-vector as stored = 58 byte + 36 byte overhead
+   32.000	memory used for hash table (-w22)
+ 2288.818	memory used for DFS stack (-m50000000)
+ 2321.209	total actual memory usage
+
+
+nr of templates: [ 0:globals 1:chans 2:procs ]
+collapse counts: [ 0:414 2:15 3:15 4:112 5:2 ]
+
+pan: elapsed time 0.04 seconds
+pan: rate    131875 states/second

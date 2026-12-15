@@ -1,0 +1,1 @@
+REPLAY OK: finite trace (5 observations) is realised by the source model

@@ -1,0 +1,15 @@
+{
+ "mode": "replace",
+ "ltl_properties": {
+  "psi1": "always ((st_0 == 9) -> (((st_0 == 9) until (st_0 == 0)) || (always (st_0 == 9))))",
+  "psi2": "always !((st_0 == 8) && (st_1 == 8))",
+  "psi3": "always ((st_0 == 8) -> (((st_0 == 8) until ((st_0 == 9) || (st_0 == 0))) || (always (st_0 == 8))))"
+ },
+ "ctl_properties": {
+  "rho1": "EF (st_0 == 9)",
+  "rho2": "EF (st_1 == 9)",
+  "rho3": "EF (st_0 == 8)",
+  "rho4": "EF (st_1 == 8)",
+  "rho5": "AG (EF ((st_0 == 0) && (st_1 == 0)))"
+ }
+}

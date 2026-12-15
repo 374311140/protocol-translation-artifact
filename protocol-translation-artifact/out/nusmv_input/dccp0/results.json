@@ -1,0 +1,32 @@
+{
+ "theta1": {
+  "kind": "INVARSPEC",
+  "verdict": "false",
+  "seconds": 11.72
+ },
+ "theta2": {
+  "kind": "INVARSPEC",
+  "verdict": "true",
+  "seconds": 12.38
+ },
+ "theta3": {
+  "kind": "INVARSPEC",
+  "verdict": "true",
+  "seconds": 13.07
+ },
+ "theta4": {
+  "kind": "CTLSPEC",
+  "verdict": "true",
+  "seconds": 13.57
+ },
+ "theta5": {
+  "kind": "CTLSPEC",
+  "verdict": "true",
+  "seconds": 13.71
+ },
+ "theta6": {
+  "kind": "CTLSPEC",
+  "verdict": "false",
+  "seconds": 18.08
+ }
+}

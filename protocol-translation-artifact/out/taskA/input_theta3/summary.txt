@@ -1,0 +1,1 @@
+theta3 INVARSPEC false 8777.4

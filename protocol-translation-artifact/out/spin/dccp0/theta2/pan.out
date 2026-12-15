@@ -1,0 +1,47 @@
+
+(Spin Version 6.5.2 -- 6 December 2019)
+	+ Partial Order Reduction
+	+ Compression
+
+Full statespace search for:
+	never claim         	+ (theta2)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	+ (fairness enabled)
+	invalid end states	- (disabled by never claim)
+
+State-vector 100 byte, depth reached 845, errors: 0
+    86056 states, stored
+    78407 states, matched
+   164463 transitions (= stored+matched)
+        2 atomic steps
+hash conflicts:      8502 (resolved)
+
+Stats on memory usage (in Megabytes):
+   11.161	equivalent memory usage for states (stored*(State-vector + overhead))
+    4.185	actual memory usage for states (compression: 37.50%)
+         	state-vector as stored = 15 byte + 36 byte overhead
+    8.000	memory used for hash table (-w20)
+  534.058	memory used for DFS stack (-m10000000)
+  546.159	total actual memory usage
+
+
+nr of templates: [ 0:globals 1:chans 2:procs ]
+collapse counts: [ 0:887 2:25 3:48 4:2 5:1 ]
+unreached in proctype Network
+	m.pml:33, state 12, "-end-"
+	(1 of 12 states)
+unreached in proctype DCCP
+	m.pml:58, state 21, "snd!DCCP_RESET"
+	m.pml:80, state 52, "snd!DCCP_CLOSE"
+	m.pml:81, state 55, "snd!DCCP_RESET"
+	m.pml:126, state 100, "-end-"
+	(4 of 100 states)
+unreached in init
+	(0 of 5 states)
+unreached in claim theta2
+	_spin_nvr.tmp:8, state 10, "-end-"
+	(1 of 10 states)
+
+pan: elapsed time 0.14 seconds
+pan: rate 614685.71 states/second
+warning: only one claim defined, -N ignored

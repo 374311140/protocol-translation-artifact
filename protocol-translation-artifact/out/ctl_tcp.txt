@@ -1,0 +1,3 @@
+true : AG EF & = 2 0 = 3 0
+true : AG EF & = 2 4 = 3 4
+true : AG -> = 2 5 & EF = 2 7 EF = 2 8

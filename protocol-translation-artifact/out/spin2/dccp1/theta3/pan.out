@@ -1,0 +1,37 @@
+error: max search depth too small
+Depth=   99999 States=    1e+06 Transitions= 2.91e+06 Memory=  1075.532	t=     1.56 R=   6e+05
+pan:1: assertion violated  !( !( !(((DCCP[2]._p==CLOSEREQ)&&(DCCP[3]._p==CLOSEREQ))))) (at depth 99994)
+pan: wrote m.pml.trail
+
+(Spin Version 6.5.2 -- 6 December 2019)
+Warning: Search not completed
+	+ Compression
+
+Full statespace search for:
+	never claim         	+ (theta3)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	+ (fairness enabled)
+	invalid end states	- (disabled by never claim)
+
+State-vector 100 byte, depth reached 99999, errors: 1
+  1982480 states, stored
+  3787046 states, matched
+  5769526 transitions (= stored+matched)
+        2 atomic steps
+hash conflicts:    330544 (resolved)
+
+Stats on memory usage (in Megabytes):
+  257.127	equivalent memory usage for states (stored*(State-vector + overhead))
+   91.293	actual memory usage for states (compression: 35.51%)
+         	state-vector as stored = 12 byte + 36 byte overhead
+ 1024.000	memory used for hash table (-w27)
+    5.341	memory used for DFS stack (-m100000)
+ 1120.552	total actual memory usage
+
+
+nr of templates: [ 0:globals 1:chans 2:procs ]
+collapse counts: [ 0:5406 2:51 3:120 4:2 5:1 ]
+
+pan: elapsed time 3.37 seconds
+pan: rate    588273 states/second
+warning: only one claim defined, -N ignored

@@ -1,0 +1,75 @@
+Depth=     173 States=    1e+06 Transitions=  1.7e+06 Memory=  3155.959	t=     0.69 R=   1e+06
+Depth=     353 States=    2e+06 Transitions= 3.44e+06 Memory=  3195.412	t=     1.38 R=   1e+06
+Depth=     409 States=    3e+06 Transitions= 5.15e+06 Memory=  3234.768	t=     2.07 R=   1e+06
+Depth=     539 States=    4e+06 Transitions= 6.92e+06 Memory=  3274.221	t=     2.78 R=   1e+06
+Depth=     829 States=    5e+06 Transitions= 8.71e+06 Memory=  3313.479	t=     3.51 R=   1e+06
+Depth=    1113 States=    6e+06 Transitions= 1.05e+07 Memory=  3352.736	t=      4.2 R=   1e+06
+Depth=    1815 States=    7e+06 Transitions= 1.23e+07 Memory=  3391.897	t=     4.94 R=   1e+06
+Depth=    2200 States=    8e+06 Transitions= 1.41e+07 Memory=  3431.057	t=     5.59 R=   1e+06
+Depth=    2751 States=    9e+06 Transitions= 1.59e+07 Memory=  3470.412	t=     6.25 R=   1e+06
+Depth=    3089 States=    1e+07 Transitions= 1.77e+07 Memory=  3509.475	t=     6.92 R=   1e+06
+Depth=    4131 States=  1.1e+07 Transitions= 1.96e+07 Memory=  3548.537	t=     7.63 R=   1e+06
+Depth=    5574 States=  1.2e+07 Transitions= 2.14e+07 Memory=  3587.502	t=     8.37 R=   1e+06
+Depth=    8157 States=  1.3e+07 Transitions= 2.34e+07 Memory=  3626.369	t=     9.16 R=   1e+06
+Depth=    8198 States=  1.4e+07 Transitions= 2.51e+07 Memory=  3665.920	t=      9.8 R=   1e+06
+Depth=    8405 States=  1.5e+07 Transitions=  2.7e+07 Memory=  3704.983	t=     10.5 R=   1e+06
+Depth=    8746 States=  1.6e+07 Transitions= 2.88e+07 Memory=  3744.045	t=     11.2 R=   1e+06
+Depth=    9129 States=  1.7e+07 Transitions= 3.07e+07 Memory=  3783.108	t=       12 R=   1e+06
+Depth=   10057 States=  1.8e+07 Transitions= 3.26e+07 Memory=  3822.072	t=     12.8 R=   1e+06
+Depth=   10779 States=  1.9e+07 Transitions= 3.45e+07 Memory=  3860.940	t=     13.6 R=   1e+06
+Depth=   11799 States=    2e+07 Transitions= 3.64e+07 Memory=  3899.807	t=     14.3 R=   1e+06
+Depth=   13774 States=  2.1e+07 Transitions= 3.84e+07 Memory=  3938.479	t=     15.2 R=   1e+06
+pan:1: invalid end state (at depth 16155)
+Depth=   16805 States=  2.2e+07 Transitions= 4.03e+07 Memory=  3980.959	t=       16 R=   1e+06
+Depth=   16945 States=  2.3e+07 Transitions=  4.2e+07 Memory=  4027.248	t=     16.7 R=   1e+06
+Depth=   16945 States=  2.4e+07 Transitions= 4.37e+07 Memory=  4071.486	t=     17.4 R=   1e+06
+Depth=   17554 States=  2.5e+07 Transitions= 4.54e+07 Memory=  4115.822	t=     18.1 R=   1e+06
+Depth=   17554 States=  2.6e+07 Transitions= 4.71e+07 Memory=  4160.158	t=     18.9 R=   1e+06
+Depth=   18972 States=  2.7e+07 Transitions= 4.88e+07 Memory=  4203.713	t=     19.6 R=   1e+06
+Depth=   18972 States=  2.8e+07 Transitions= 5.06e+07 Memory=  4248.537	t=     20.3 R=   1e+06
+Depth=   18972 States=  2.9e+07 Transitions= 5.22e+07 Memory=  4292.873	t=       21 R=   1e+06
+Depth=   18972 States=    3e+07 Transitions= 5.38e+07 Memory=  4336.526	t=     21.7 R=   1e+06
+Depth=   18972 States=  3.1e+07 Transitions= 5.56e+07 Memory=  4380.373	t=     22.4 R=   1e+06
+Depth=   18972 States=  3.2e+07 Transitions= 5.74e+07 Memory=  4423.244	t=     23.1 R=   1e+06
+Depth=   18972 States=  3.3e+07 Transitions= 5.91e+07 Memory=  4467.287	t=     23.8 R=   1e+06
+pan: reached -DMEMLIM bound
+	4.71849e+09 bytes used
+	102400 bytes more needed
+	4.71859e+09 bytes limit
+hint: to reduce memory, recompile with
+  -DMA=92   # better/slower compression, or
+  -DBITSTATE # supertrace, approximation
+
+(Spin Version 6.5.2 -- 6 December 2019)
+Warning: Search not completed
+	+ Partial Order Reduction
+	+ Compression
+
+Full statespace search for:
+	never claim         	- (not selected)
+	assertion violations	+
+	cycle checks       	- (disabled by -DSAFETY)
+	invalid end states	+
+
+State-vector 92 byte, depth reached 18972, errors: 119686
+ 33765397 states, stored
+ 26676628 states, matched
+ 60442025 transitions (= stored+matched)
+        2 atomic steps
+hash conflicts:   1293900 (resolved)
+
+Stats on memory usage (in Megabytes):
+ 3864.143	equivalent memory usage for states (stored*(State-vector + overhead))
+ 1384.083	actual memory usage for states (compression: 35.82%)
+         	state-vector as stored = 15 byte + 28 byte overhead
+ 2048.000	memory used for hash table (-w28)
+ 1068.115	memory used for DFS stack (-m20000000)
+ 4499.904	total actual memory usage
+
+
+nr of templates: [ 0:globals 1:chans 2:procs ]
+collapse counts: [ 0:1858188 2:25 3:52 4:2 ]
+
+pan: elapsed time 24.3 seconds
+pan: rate 1388379.8 states/second
+spin_seconds 26.015455769

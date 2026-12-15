@@ -1,0 +1,32 @@
+{
+ "phi1": {
+  "kind": "INVARSPEC",
+  "verdict": "true",
+  "seconds": 0.43
+ },
+ "phi2": {
+  "kind": "LTLSPEC",
+  "verdict": "true",
+  "seconds": 16.72
+ },
+ "phi3": {
+  "kind": "LTLSPEC",
+  "verdict": "true",
+  "seconds": 12.47
+ },
+ "phi4": {
+  "kind": "CTLSPEC",
+  "verdict": "true",
+  "seconds": 3.61
+ },
+ "phi5": {
+  "kind": "CTLSPEC",
+  "verdict": "true",
+  "seconds": 3.97
+ },
+ "phi6": {
+  "kind": "CTLSPEC",
+  "verdict": "true",
+  "seconds": 4.36
+ }
+}

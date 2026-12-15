@@ -1,0 +1,13 @@
+{
+ "mode": "replace",
+ "ltl_properties": {
+  "theta1": "always !deadlock",
+  "theta2": "always !((DCCP_AtoN_s == ST_TIMEWAIT) && (DCCP_BtoN_s == ST_TIMEWAIT))",
+  "theta3": "always !((DCCP_AtoN_s == ST_CLOSEREQ) && (DCCP_BtoN_s == ST_CLOSEREQ))"
+ },
+ "ctl_properties": {
+  "theta4": "EF ((DCCP_AtoN_s == ST_OPEN) && (DCCP_BtoN_s == ST_OPEN))",
+  "theta5": "AG (((DCCP_AtoN_s == ST_CLOSEREQ) -> (DCCP_AtoN_I_am_active == true)) && ((DCCP_BtoN_s == ST_CLOSEREQ) -> (DCCP_BtoN_I_am_active == true)))",
+  "theta6": "AG (EF ((DCCP_AtoN_s == ST_CLOSED) && (DCCP_BtoN_s == ST_CLOSED)))"
+ }
+}

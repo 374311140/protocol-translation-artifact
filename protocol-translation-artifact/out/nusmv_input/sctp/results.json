@@ -1,0 +1,42 @@
+{
+ "psi1": {
+  "kind": "LTLSPEC",
+  "verdict": "true",
+  "seconds": 21.81
+ },
+ "psi2": {
+  "kind": "INVARSPEC",
+  "verdict": "true",
+  "seconds": 13.62
+ },
+ "psi3": {
+  "kind": "LTLSPEC",
+  "verdict": "true",
+  "seconds": 21.23
+ },
+ "rho1": {
+  "kind": "CTLSPEC",
+  "verdict": "true",
+  "seconds": 17.81
+ },
+ "rho2": {
+  "kind": "CTLSPEC",
+  "verdict": "true",
+  "seconds": 17.56
+ },
+ "rho3": {
+  "kind": "CTLSPEC",
+  "verdict": "true",
+  "seconds": 16.62
+ },
+ "rho4": {
+  "kind": "CTLSPEC",
+  "verdict": "true",
+  "seconds": 17.81
+ },
+ "rho5": {
+  "kind": "CTLSPEC",
+  "verdict": "true",
+  "seconds": 17.7
+ }
+}

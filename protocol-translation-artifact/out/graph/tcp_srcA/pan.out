@@ -1,0 +1,29 @@
+
+(Spin Version 6.5.2 -- 6 December 2019)
+	+ Compression
+
+Full statespace search for:
+	never claim         	- (not selected)
+	assertion violations	+
+	cycle checks       	- (disabled by -DSAFETY)
+	invalid end states	+
+
+State-vector 100 byte, depth reached 309, errors: 0
+      876 states, stored
+     1048 states, matched
+     1924 transitions (= stored+matched)
+        4 atomic steps
+hash conflicts:         0 (resolved)
+
+Stats on memory usage (in Megabytes):
+    0.114	equivalent memory usage for states (stored*(State-vector + overhead))
+    0.285	actual memory usage for states
+   32.000	memory used for hash table (-w22)
+ 2288.818	memory used for DFS stack (-m50000000)
+ 2321.014	total actual memory usage
+
+
+nr of templates: [ 0:globals 1:chans 2:procs ]
+collapse counts: [ 0:517 2:10 3:56 4:2 ]
+
+pan: elapsed time 0.01 seconds

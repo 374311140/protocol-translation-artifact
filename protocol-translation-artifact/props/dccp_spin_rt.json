@@ -1,0 +1,5 @@
+{
+ "theta1": "DEADLOCK",
+ "theta2": "[] !(IRP_1[2]@TIMEWAIT && IRP_1[3]@TIMEWAIT)",
+ "theta3": "[] !(IRP_1[2]@CLOSEREQ && IRP_1[3]@CLOSEREQ)"
+}

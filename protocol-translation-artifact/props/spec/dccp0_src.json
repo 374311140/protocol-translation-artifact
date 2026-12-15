@@ -1,0 +1,47 @@
+{
+ "endpoints": [
+  {
+   "pid": 2,
+   "proctype": "DCCP",
+   "labels": [
+    "CLOSED",
+    "LISTEN",
+    "REQUEST",
+    "RESPOND",
+    "PARTOPEN",
+    "OPEN",
+    "CLOSEREQ",
+    "CLOSING",
+    "TIMEWAIT"
+   ],
+   "locals": [
+    "I_am_active"
+   ]
+  },
+  {
+   "pid": 3,
+   "proctype": "DCCP",
+   "labels": [
+    "CLOSED",
+    "LISTEN",
+    "REQUEST",
+    "RESPOND",
+    "PARTOPEN",
+    "OPEN",
+    "CLOSEREQ",
+    "CLOSING",
+    "TIMEWAIT"
+   ],
+   "locals": [
+    "I_am_active"
+   ]
+  }
+ ],
+ "globals": [],
+ "channels": [
+  "AtoN",
+  "NtoA",
+  "BtoN",
+  "NtoB"
+ ]
+}

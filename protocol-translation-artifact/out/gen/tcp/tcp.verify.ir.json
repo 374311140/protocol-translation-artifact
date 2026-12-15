@@ -1,0 +1,1200 @@
+{
+  "protocol": "TCP",
+  "Processes": [
+    "Network",
+    "TCP_AtoN",
+    "TCP_BtoN"
+  ],
+  "mtype": [
+    "SYN",
+    "FIN",
+    "ACK",
+    "ABORT",
+    "CLOSE",
+    "RST",
+    "OPEN"
+  ],
+  "channels": [
+    {
+      "name": "AtoN",
+      "buffer": 1,
+      "types": [
+        "mtype"
+      ]
+    },
+    {
+      "name": "NtoA",
+      "buffer": 1,
+      "types": [
+        "mtype"
+      ]
+    },
+    {
+      "name": "BtoN",
+      "buffer": 1,
+      "types": [
+        "mtype"
+      ]
+    },
+    {
+      "name": "NtoB",
+      "buffer": 1,
+      "types": [
+        "mtype"
+      ]
+    }
+  ],
+  "global_variables": [
+    {
+      "name": "state",
+      "type": "int",
+      "is_array": true,
+      "size": 2,
+      "initial_values": {
+        "0": "ClosedState",
+        "1": "ClosedState"
+      }
+    }
+  ],
+  "fsm": [
+    {
+      "role": "Network",
+      "initialstate": "__entry_Network",
+      "states": [
+        "__entry_Network",
+        "__nested_if_Network_1",
+        "__nested_if_Network_2"
+      ],
+      "local_variables": [
+        {
+          "name": "msg",
+          "type": "mtype"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "__entry_Network",
+          "to": "__nested_if_Network_1",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "AtoN",
+              "messages": [
+                "msg"
+              ],
+              "is_variable": true
+            }
+          ],
+          "choice_group": "Network_choice_1"
+        },
+        {
+          "from": "__nested_if_Network_1",
+          "to": "__entry_Network",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "NtoB",
+              "messages": [
+                "msg"
+              ],
+              "is_variable": true
+            }
+          ],
+          "choice_group": "Network_choice_2"
+        },
+        {
+          "from": "__entry_Network",
+          "to": "__nested_if_Network_2",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "BtoN",
+              "messages": [
+                "msg"
+              ],
+              "is_variable": true
+            }
+          ],
+          "choice_group": "Network_choice_1"
+        },
+        {
+          "from": "__nested_if_Network_2",
+          "to": "__entry_Network",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "NtoA",
+              "messages": [
+                "msg"
+              ],
+              "is_variable": true
+            }
+          ],
+          "choice_group": "Network_choice_3"
+        }
+      ]
+    },
+    {
+      "role": "TCP_AtoN",
+      "initialstate": "__entry_TCP",
+      "states": [
+        "CLOSED",
+        "LISTEN",
+        "SYN_SENT",
+        "SYN_RECEIVED",
+        "ESTABLISHED",
+        "FIN_WAIT_1",
+        "CLOSE_WAIT",
+        "FIN_WAIT_2",
+        "CLOSING",
+        "LAST_ACK",
+        "TIME_WAIT",
+        "end",
+        "__entry_TCP",
+        "__nested_if_TCP_3",
+        "__end_TCP",
+        "__choice_TCP_AtoN_CLOSED_1",
+        "__choice_TCP_AtoN_LISTEN_3",
+        "__choice_TCP_AtoN_SYN_SENT_5",
+        "__choice_TCP_AtoN_ESTABLISHED_11",
+        "__choice_TCP_AtoN_FIN_WAIT_1_13",
+        "__micro_TCP_AtoN_5_0",
+        "__micro_TCP_AtoN_5_1",
+        "__micro_TCP_AtoN_9_0",
+        "__micro_TCP_AtoN_11_0",
+        "__micro_TCP_AtoN_11_1",
+        "__micro_TCP_AtoN_13_0",
+        "__micro_TCP_AtoN_16_0",
+        "__micro_TCP_AtoN_18_0",
+        "__micro_TCP_AtoN_20_0",
+        "__micro_TCP_AtoN_21_0",
+        "__micro_TCP_AtoN_21_1",
+        "__micro_TCP_AtoN_22_0",
+        "__micro_TCP_AtoN_23_0"
+      ],
+      "local_variables": [
+        {
+          "name": "i",
+          "type": "int",
+          "initial_value": "0",
+          "is_parameter": true
+        }
+      ],
+      "transitions": [
+        {
+          "from": "__entry_TCP",
+          "to": "CLOSED"
+        },
+        {
+          "from": "CLOSED",
+          "to": "__choice_TCP_AtoN_CLOSED_1",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "state[i]",
+              "value": "ClosedState"
+            }
+          ]
+        },
+        {
+          "from": "__choice_TCP_AtoN_CLOSED_1",
+          "to": "LISTEN",
+          "choice_group": "TCP_AtoN::TCP_choice_4"
+        },
+        {
+          "from": "__choice_TCP_AtoN_CLOSED_1",
+          "to": "SYN_SENT",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "AtoN",
+              "messages": [
+                "SYN"
+              ]
+            }
+          ],
+          "choice_group": "TCP_AtoN::TCP_choice_4"
+        },
+        {
+          "from": "LISTEN",
+          "to": "__choice_TCP_AtoN_LISTEN_3",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "state[i]",
+              "value": "ListenState"
+            }
+          ]
+        },
+        {
+          "from": "__choice_TCP_AtoN_LISTEN_3",
+          "to": "__micro_TCP_AtoN_5_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "SYN"
+              ]
+            }
+          ],
+          "choice_group": "TCP_AtoN::TCP_choice_5"
+        },
+        {
+          "from": "__micro_TCP_AtoN_5_0",
+          "to": "__micro_TCP_AtoN_5_1",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "AtoN",
+              "messages": [
+                "SYN"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__micro_TCP_AtoN_5_1",
+          "to": "SYN_RECEIVED",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "AtoN",
+              "messages": [
+                "ACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__choice_TCP_AtoN_LISTEN_3",
+          "to": "CLOSED",
+          "guard": [
+            "timeout"
+          ],
+          "choice_group": "TCP_AtoN::TCP_choice_5"
+        },
+        {
+          "from": "SYN_SENT",
+          "to": "__choice_TCP_AtoN_SYN_SENT_5",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "state[i]",
+              "value": "SynSentState"
+            }
+          ]
+        },
+        {
+          "from": "__choice_TCP_AtoN_SYN_SENT_5",
+          "to": "__nested_if_TCP_3",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "SYN"
+              ]
+            }
+          ],
+          "choice_group": "TCP_AtoN::TCP_choice_6"
+        },
+        {
+          "from": "__nested_if_TCP_3",
+          "to": "__micro_TCP_AtoN_9_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "ACK"
+              ]
+            }
+          ],
+          "choice_group": "TCP_AtoN::TCP_choice_7"
+        },
+        {
+          "from": "__micro_TCP_AtoN_9_0",
+          "to": "ESTABLISHED",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "AtoN",
+              "messages": [
+                "ACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__nested_if_TCP_3",
+          "to": "SYN_RECEIVED",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "AtoN",
+              "messages": [
+                "ACK"
+              ]
+            }
+          ],
+          "choice_group": "TCP_AtoN::TCP_choice_7"
+        },
+        {
+          "from": "__choice_TCP_AtoN_SYN_SENT_5",
+          "to": "__micro_TCP_AtoN_11_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "ACK"
+              ]
+            }
+          ],
+          "choice_group": "TCP_AtoN::TCP_choice_6"
+        },
+        {
+          "from": "__micro_TCP_AtoN_11_0",
+          "to": "__micro_TCP_AtoN_11_1",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "SYN"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__micro_TCP_AtoN_11_1",
+          "to": "ESTABLISHED",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "AtoN",
+              "messages": [
+                "ACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__choice_TCP_AtoN_SYN_SENT_5",
+          "to": "CLOSED",
+          "guard": [
+            "timeout"
+          ],
+          "choice_group": "TCP_AtoN::TCP_choice_6"
+        },
+        {
+          "from": "SYN_RECEIVED",
+          "to": "__micro_TCP_AtoN_13_0",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "state[i]",
+              "value": "SynRecState"
+            }
+          ]
+        },
+        {
+          "from": "__micro_TCP_AtoN_13_0",
+          "to": "ESTABLISHED",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "ACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "ESTABLISHED",
+          "to": "__choice_TCP_AtoN_ESTABLISHED_11",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "state[i]",
+              "value": "EstState"
+            }
+          ]
+        },
+        {
+          "from": "__choice_TCP_AtoN_ESTABLISHED_11",
+          "to": "FIN_WAIT_1",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "AtoN",
+              "messages": [
+                "FIN"
+              ]
+            }
+          ],
+          "choice_group": "TCP_AtoN::TCP_choice_8"
+        },
+        {
+          "from": "__choice_TCP_AtoN_ESTABLISHED_11",
+          "to": "__micro_TCP_AtoN_16_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "FIN"
+              ]
+            }
+          ],
+          "choice_group": "TCP_AtoN::TCP_choice_8"
+        },
+        {
+          "from": "__micro_TCP_AtoN_16_0",
+          "to": "CLOSE_WAIT",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "AtoN",
+              "messages": [
+                "ACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "FIN_WAIT_1",
+          "to": "__choice_TCP_AtoN_FIN_WAIT_1_13",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "state[i]",
+              "value": "FinW1State"
+            }
+          ]
+        },
+        {
+          "from": "__choice_TCP_AtoN_FIN_WAIT_1_13",
+          "to": "__micro_TCP_AtoN_18_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "FIN"
+              ]
+            }
+          ],
+          "choice_group": "TCP_AtoN::TCP_choice_9"
+        },
+        {
+          "from": "__micro_TCP_AtoN_18_0",
+          "to": "CLOSING",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "AtoN",
+              "messages": [
+                "ACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__choice_TCP_AtoN_FIN_WAIT_1_13",
+          "to": "FIN_WAIT_2",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "ACK"
+              ]
+            }
+          ],
+          "choice_group": "TCP_AtoN::TCP_choice_9"
+        },
+        {
+          "from": "CLOSE_WAIT",
+          "to": "__micro_TCP_AtoN_20_0",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "state[i]",
+              "value": "CloseWaitState"
+            }
+          ]
+        },
+        {
+          "from": "__micro_TCP_AtoN_20_0",
+          "to": "LAST_ACK",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "AtoN",
+              "messages": [
+                "FIN"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "FIN_WAIT_2",
+          "to": "__micro_TCP_AtoN_21_0",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "state[i]",
+              "value": "FinW2State"
+            }
+          ]
+        },
+        {
+          "from": "__micro_TCP_AtoN_21_0",
+          "to": "__micro_TCP_AtoN_21_1",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "FIN"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__micro_TCP_AtoN_21_1",
+          "to": "TIME_WAIT",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "AtoN",
+              "messages": [
+                "ACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "CLOSING",
+          "to": "__micro_TCP_AtoN_22_0",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "state[i]",
+              "value": "ClosingState"
+            }
+          ]
+        },
+        {
+          "from": "__micro_TCP_AtoN_22_0",
+          "to": "TIME_WAIT",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "ACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "LAST_ACK",
+          "to": "__micro_TCP_AtoN_23_0",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "state[i]",
+              "value": "LastAckState"
+            }
+          ]
+        },
+        {
+          "from": "__micro_TCP_AtoN_23_0",
+          "to": "CLOSED",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoA",
+              "messages": [
+                "ACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "TIME_WAIT",
+          "to": "CLOSED",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "state[i]",
+              "value": "TimeWaitState"
+            }
+          ]
+        },
+        {
+          "from": "end",
+          "to": "__end_TCP",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "state[i]",
+              "value": "EndState"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "TCP_BtoN",
+      "initialstate": "__entry_TCP",
+      "states": [
+        "CLOSED",
+        "LISTEN",
+        "SYN_SENT",
+        "SYN_RECEIVED",
+        "ESTABLISHED",
+        "FIN_WAIT_1",
+        "CLOSE_WAIT",
+        "FIN_WAIT_2",
+        "CLOSING",
+        "LAST_ACK",
+        "TIME_WAIT",
+        "end",
+        "__entry_TCP",
+        "__nested_if_TCP_3",
+        "__end_TCP",
+        "__choice_TCP_BtoN_CLOSED_1",
+        "__choice_TCP_BtoN_LISTEN_3",
+        "__choice_TCP_BtoN_SYN_SENT_5",
+        "__choice_TCP_BtoN_ESTABLISHED_11",
+        "__choice_TCP_BtoN_FIN_WAIT_1_13",
+        "__micro_TCP_BtoN_5_0",
+        "__micro_TCP_BtoN_5_1",
+        "__micro_TCP_BtoN_9_0",
+        "__micro_TCP_BtoN_11_0",
+        "__micro_TCP_BtoN_11_1",
+        "__micro_TCP_BtoN_13_0",
+        "__micro_TCP_BtoN_16_0",
+        "__micro_TCP_BtoN_18_0",
+        "__micro_TCP_BtoN_20_0",
+        "__micro_TCP_BtoN_21_0",
+        "__micro_TCP_BtoN_21_1",
+        "__micro_TCP_BtoN_22_0",
+        "__micro_TCP_BtoN_23_0"
+      ],
+      "local_variables": [
+        {
+          "name": "i",
+          "type": "int",
+          "initial_value": "1",
+          "is_parameter": true
+        }
+      ],
+      "transitions": [
+        {
+          "from": "__entry_TCP",
+          "to": "CLOSED"
+        },
+        {
+          "from": "CLOSED",
+          "to": "__choice_TCP_BtoN_CLOSED_1",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "state[i]",
+              "value": "ClosedState"
+            }
+          ]
+        },
+        {
+          "from": "__choice_TCP_BtoN_CLOSED_1",
+          "to": "LISTEN",
+          "choice_group": "TCP_BtoN::TCP_choice_4"
+        },
+        {
+          "from": "__choice_TCP_BtoN_CLOSED_1",
+          "to": "SYN_SENT",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "BtoN",
+              "messages": [
+                "SYN"
+              ]
+            }
+          ],
+          "choice_group": "TCP_BtoN::TCP_choice_4"
+        },
+        {
+          "from": "LISTEN",
+          "to": "__choice_TCP_BtoN_LISTEN_3",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "state[i]",
+              "value": "ListenState"
+            }
+          ]
+        },
+        {
+          "from": "__choice_TCP_BtoN_LISTEN_3",
+          "to": "__micro_TCP_BtoN_5_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "SYN"
+              ]
+            }
+          ],
+          "choice_group": "TCP_BtoN::TCP_choice_5"
+        },
+        {
+          "from": "__micro_TCP_BtoN_5_0",
+          "to": "__micro_TCP_BtoN_5_1",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "BtoN",
+              "messages": [
+                "SYN"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__micro_TCP_BtoN_5_1",
+          "to": "SYN_RECEIVED",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "BtoN",
+              "messages": [
+                "ACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__choice_TCP_BtoN_LISTEN_3",
+          "to": "CLOSED",
+          "guard": [
+            "timeout"
+          ],
+          "choice_group": "TCP_BtoN::TCP_choice_5"
+        },
+        {
+          "from": "SYN_SENT",
+          "to": "__choice_TCP_BtoN_SYN_SENT_5",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "state[i]",
+              "value": "SynSentState"
+            }
+          ]
+        },
+        {
+          "from": "__choice_TCP_BtoN_SYN_SENT_5",
+          "to": "__nested_if_TCP_3",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "SYN"
+              ]
+            }
+          ],
+          "choice_group": "TCP_BtoN::TCP_choice_6"
+        },
+        {
+          "from": "__nested_if_TCP_3",
+          "to": "__micro_TCP_BtoN_9_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "ACK"
+              ]
+            }
+          ],
+          "choice_group": "TCP_BtoN::TCP_choice_7"
+        },
+        {
+          "from": "__micro_TCP_BtoN_9_0",
+          "to": "ESTABLISHED",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "BtoN",
+              "messages": [
+                "ACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__nested_if_TCP_3",
+          "to": "SYN_RECEIVED",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "BtoN",
+              "messages": [
+                "ACK"
+              ]
+            }
+          ],
+          "choice_group": "TCP_BtoN::TCP_choice_7"
+        },
+        {
+          "from": "__choice_TCP_BtoN_SYN_SENT_5",
+          "to": "__micro_TCP_BtoN_11_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "ACK"
+              ]
+            }
+          ],
+          "choice_group": "TCP_BtoN::TCP_choice_6"
+        },
+        {
+          "from": "__micro_TCP_BtoN_11_0",
+          "to": "__micro_TCP_BtoN_11_1",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "SYN"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__micro_TCP_BtoN_11_1",
+          "to": "ESTABLISHED",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "BtoN",
+              "messages": [
+                "ACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__choice_TCP_BtoN_SYN_SENT_5",
+          "to": "CLOSED",
+          "guard": [
+            "timeout"
+          ],
+          "choice_group": "TCP_BtoN::TCP_choice_6"
+        },
+        {
+          "from": "SYN_RECEIVED",
+          "to": "__micro_TCP_BtoN_13_0",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "state[i]",
+              "value": "SynRecState"
+            }
+          ]
+        },
+        {
+          "from": "__micro_TCP_BtoN_13_0",
+          "to": "ESTABLISHED",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "ACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "ESTABLISHED",
+          "to": "__choice_TCP_BtoN_ESTABLISHED_11",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "state[i]",
+              "value": "EstState"
+            }
+          ]
+        },
+        {
+          "from": "__choice_TCP_BtoN_ESTABLISHED_11",
+          "to": "FIN_WAIT_1",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "BtoN",
+              "messages": [
+                "FIN"
+              ]
+            }
+          ],
+          "choice_group": "TCP_BtoN::TCP_choice_8"
+        },
+        {
+          "from": "__choice_TCP_BtoN_ESTABLISHED_11",
+          "to": "__micro_TCP_BtoN_16_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "FIN"
+              ]
+            }
+          ],
+          "choice_group": "TCP_BtoN::TCP_choice_8"
+        },
+        {
+          "from": "__micro_TCP_BtoN_16_0",
+          "to": "CLOSE_WAIT",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "BtoN",
+              "messages": [
+                "ACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "FIN_WAIT_1",
+          "to": "__choice_TCP_BtoN_FIN_WAIT_1_13",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "state[i]",
+              "value": "FinW1State"
+            }
+          ]
+        },
+        {
+          "from": "__choice_TCP_BtoN_FIN_WAIT_1_13",
+          "to": "__micro_TCP_BtoN_18_0",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "FIN"
+              ]
+            }
+          ],
+          "choice_group": "TCP_BtoN::TCP_choice_9"
+        },
+        {
+          "from": "__micro_TCP_BtoN_18_0",
+          "to": "CLOSING",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "BtoN",
+              "messages": [
+                "ACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__choice_TCP_BtoN_FIN_WAIT_1_13",
+          "to": "FIN_WAIT_2",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "ACK"
+              ]
+            }
+          ],
+          "choice_group": "TCP_BtoN::TCP_choice_9"
+        },
+        {
+          "from": "CLOSE_WAIT",
+          "to": "__micro_TCP_BtoN_20_0",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "state[i]",
+              "value": "CloseWaitState"
+            }
+          ]
+        },
+        {
+          "from": "__micro_TCP_BtoN_20_0",
+          "to": "LAST_ACK",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "BtoN",
+              "messages": [
+                "FIN"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "FIN_WAIT_2",
+          "to": "__micro_TCP_BtoN_21_0",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "state[i]",
+              "value": "FinW2State"
+            }
+          ]
+        },
+        {
+          "from": "__micro_TCP_BtoN_21_0",
+          "to": "__micro_TCP_BtoN_21_1",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "FIN"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "__micro_TCP_BtoN_21_1",
+          "to": "TIME_WAIT",
+          "trigger": [
+            {
+              "type": "send",
+              "channel": "BtoN",
+              "messages": [
+                "ACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "CLOSING",
+          "to": "__micro_TCP_BtoN_22_0",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "state[i]",
+              "value": "ClosingState"
+            }
+          ]
+        },
+        {
+          "from": "__micro_TCP_BtoN_22_0",
+          "to": "TIME_WAIT",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "ACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "LAST_ACK",
+          "to": "__micro_TCP_BtoN_23_0",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "state[i]",
+              "value": "LastAckState"
+            }
+          ]
+        },
+        {
+          "from": "__micro_TCP_BtoN_23_0",
+          "to": "CLOSED",
+          "trigger": [
+            {
+              "type": "recv",
+              "channel": "NtoB",
+              "messages": [
+                "ACK"
+              ]
+            }
+          ]
+        },
+        {
+          "from": "TIME_WAIT",
+          "to": "CLOSED",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "state[i]",
+              "value": "TimeWaitState"
+            }
+          ]
+        },
+        {
+          "from": "end",
+          "to": "__end_TCP",
+          "actions": [
+            {
+              "type": "assign",
+              "target": "state[i]",
+              "value": "EndState"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "init_assignments": {
+    "state[0]": "ClosedState",
+    "state[1]": "ClosedState"
+  },
+  "constants": {
+    "ClosedState": "0",
+    "ListenState": "1",
+    "SynSentState": "2",
+    "SynRecState": "3",
+    "EstState": "4",
+    "FinW1State": "5",
+    "CloseWaitState": "6",
+    "FinW2State": "7",
+    "ClosingState": "8",
+    "LastAckState": "9",
+    "TimeWaitState": "10",
+    "EndState": "-1",
+    "leftConnecting": "((state[0] == ListenState) && (state[1] == SynSentState))",
+    "leftEstablished": "(state[0] == EstState)",
+    "rightEstablished": "(state[1] == EstState)",
+    "leftClosed": "(state[0] == ClosedState)"
+  },
+  "ltl_properties": {
+    "phi1": "always ( leftClosed implies !rightEstablished )",
+    "phi2": "!(eventually (((always (state[0] == SynSentState))   ||\n                 (always (state[0] == SynRecState))    ||\n                 (always (state[0] == EstState))       ||\n                 (always (state[0] == FinW1State))     ||\n                 (always (state[0] == CloseWaitState)) ||\n                 (always (state[0] == FinW2State))     ||\n                 (always (state[0] == ClosingState))   ||\n                 (always (state[0] == LastAckState))   ||\n                 (always (state[0] == TimeWaitState)))\n                &&\n                ((always (state[1] == SynSentState))   ||\n                 (always (state[1] == SynRecState))    ||\n                 (always (state[1] == EstState))       ||\n                 (always (state[1] == FinW1State))     ||\n                 (always (state[1] == CloseWaitState)) ||\n                 (always (state[1] == FinW2State))     ||\n                 (always (state[1] == ClosingState))   ||\n                 (always (state[1] == LastAckState))   ||\n                 (always (state[1] == TimeWaitState)))))",
+    "phi3": "always (\n\t\t(state[0] == SynRecState)\n\t\t\timplies (\n\t\t\t\teventually (\n\t\t\t\t\t(state[0] == EstState   || \n\t\t\t\t\t state[0] == FinW1State ||\n\t\t\t\t\t state[0] == ClosedState)\n\t\t\t\t)\n\t\t\t)\n\t\t)"
+  },
+  "ctl_properties": {
+    "phi4": "AG (EF (state[0] == ClosedState && state[1] == ClosedState))",
+    "phi5": "AG (EF (state[0] == EstState && state[1] == EstState))",
+    "phi6": "AG ((state[0] == FinW1State) -> ((EF (state[0] == FinW2State)) && (EF (state[0] == ClosingState))))"
+  }
+}

@@ -1,0 +1,197 @@
+.....................................                                    [100%]
+37 passed in 2.32s
+IR:          /root/project/protocol-translation-artifact/out/gen/tcp/tcp.ir.json
+PML:         /root/project/protocol-translation-artifact/out/gen/tcp/tcp.pml
+Properties: 3 LTL, 3 CTL (replace)
+IR:          /root/project/protocol-translation-artifact/out/gen/tcp/tcp.ir.json
+SMV:         /root/project/protocol-translation-artifact/out/gen/tcp/tcp.smv
+Verify IR:   /root/project/protocol-translation-artifact/out/gen/tcp/tcp.verify.ir.json
+Verify SMV:  /root/project/protocol-translation-artifact/out/gen/tcp/tcp.verify.smv
+Properties: 3 LTL, 3 CTL (replace)
+IR:          /root/project/protocol-translation-artifact/out/gen/tcp_state/tcp.ir.json
+SMV:         /root/project/protocol-translation-artifact/out/gen/tcp_state/tcp.smv
+Verify IR:   /root/project/protocol-translation-artifact/out/gen/tcp_state/tcp.verify.ir.json
+Verify SMV:  /root/project/protocol-translation-artifact/out/gen/tcp_state/tcp.verify.smv
+State-vector 100 byte, depth reached 309, errors: 0
+      876 states, stored
+     1048 states, matched
+     1924 transitions (= stored+matched)
+        4 atomic steps
+
+State-vector 100 byte, depth reached 360, errors: 0
+      897 states, stored
+     1071 states, matched
+     1968 transitions (= stored+matched)
+        4 atomic steps
+
+nodes 880 edges 1927 missing 0 stable_nodes 246 obs 1312
+nodes 901 edges 1971 missing 0 stable_nodes 245 obs 1312
+{
+ "(cf_stable -> cf_inS)": "true",
+ "cf_inR": "true",
+ "((cf_started & !cf_same_data) -> cf_inV)": "true",
+ "((((cf_started & cf_prev_stable) & cf_stable) & !(cf_same_da": "true",
+ "time_sub": 12.68,
+ "EF (cf_stable & cf_hit)": "true",
+ "time_S": 24.96,
+ "EF (((cf_started & cf_prev_stable) & cf_stable) & cf_hit)": "true",
+ "time_D": 23.79,
+ "sizes": {
+  "S": 241,
+  "E": 0,
+  "I": 0,
+  "T": 0,
+  "D": 194,
+  "V": 1482,
+  "R": 516
+ }
+}
+phi1 {'verdict': 'true', 'seconds': 2.85, 'states': 876, 'memMB': 542.253}
+phi2 {'verdict': 'true', 'seconds': 78.72, 'states': 1772, 'memMB': 542.351}
+phi3 {'verdict': 'true', 'seconds': 2.83, 'states': 962, 'memMB': 542.253}
+phi1 INVARSPEC true 0.43
+phi2 LTLSPEC true 16.72
+phi3 LTLSPEC true 12.47
+phi4 CTLSPEC true 3.61
+phi5 CTLSPEC true 3.97
+phi6 CTLSPEC true 4.36
+phi1 INVARSPEC true 0.8
+phi2 LTLSPEC true 7.2
+phi3 LTLSPEC true 2.72
+phi4 CTLSPEC true 1.14
+phi5 CTLSPEC true 1.12
+phi6 CTLSPEC true 1.17
+IR:          /root/project/protocol-translation-artifact/out/gen/sctp/sctp.ir.json
+PML:         /root/project/protocol-translation-artifact/out/gen/sctp/sctp.pml
+Properties: 3 LTL, 5 CTL (replace)
+IR:          /root/project/protocol-translation-artifact/out/gen/sctp/sctp.ir.json
+SMV:         /root/project/protocol-translation-artifact/out/gen/sctp/sctp.smv
+Verify IR:   /root/project/protocol-translation-artifact/out/gen/sctp/sctp.verify.ir.json
+Verify SMV:  /root/project/protocol-translation-artifact/out/gen/sctp/sctp.verify.smv
+Properties: 3 LTL, 5 CTL (replace)
+IR:          /root/project/protocol-translation-artifact/out/gen/sctp_state/sctp.ir.json
+SMV:         /root/project/protocol-translation-artifact/out/gen/sctp_state/sctp.smv
+Verify IR:   /root/project/protocol-translation-artifact/out/gen/sctp_state/sctp.verify.ir.json
+Verify SMV:  /root/project/protocol-translation-artifact/out/gen/sctp_state/sctp.verify.smv
+State-vector 108 byte, depth reached 282, errors: 0
+     5275 states, stored
+     8918 states, matched
+    14193 transitions (= stored+matched)
+        3 atomic steps
+
+State-vector 108 byte, depth reached 387, errors: 0
+     6035 states, stored
+    10221 states, matched
+    16256 transitions (= stored+matched)
+        3 atomic steps
+
+nodes 5278 edges 14195 missing 0 stable_nodes 670 obs 3972
+nodes 6038 edges 16258 missing 0 stable_nodes 670 obs 3972
+{
+ "(cf_stable -> cf_inS)": "true",
+ "cf_inR": "true",
+ "((cf_started & !cf_same_data) -> cf_inV)": "true",
+ "((((cf_started & cf_prev_stable) & cf_stable) & !(cf_same_da": "true",
+ "time_sub": 71.47,
+ "EF (cf_stable & cf_hit)": "true",
+ "time_S": 216.44,
+ "EF (((cf_started & cf_prev_stable) & cf_stable) & cf_hit)": "true",
+ "time_D": 272.11,
+ "sizes": {
+  "S": 547,
+  "E": 0,
+  "I": 0,
+  "T": 0,
+  "D": 506,
+  "V": 4686,
+  "R": 1467
+ }
+}
+psi1 {'verdict': 'true', 'seconds': 3.29, 'states': 4624, 'memMB': 542.448}
+psi2 {'verdict': 'true', 'seconds': 3.22, 'states': 3865, 'memMB': 542.448}
+psi3 {'verdict': 'true', 'seconds': 3.37, 'states': 4109, 'memMB': 542.448}
+psi1 LTLSPEC true 21.81
+psi2 INVARSPEC true 13.62
+psi3 LTLSPEC true 21.23
+rho1 CTLSPEC true 17.81
+rho2 CTLSPEC true 17.56
+rho3 CTLSPEC true 16.62
+rho4 CTLSPEC true 17.81
+rho5 CTLSPEC true 17.7
+psi1 LTLSPEC true 11.13
+psi2 INVARSPEC true 4.16
+psi3 LTLSPEC true 12.03
+rho1 CTLSPEC true 6.73
+rho2 CTLSPEC true 6.83
+rho3 CTLSPEC true 7.18
+rho4 CTLSPEC true 6.75
+rho5 CTLSPEC true 6.9
+IR:          /root/project/protocol-translation-artifact/out/gen/dccp0/dccp0.ir.json
+PML:         /root/project/protocol-translation-artifact/out/gen/dccp0/dccp0.pml
+Properties: 3 LTL, 3 CTL (replace)
+IR:          /root/project/protocol-translation-artifact/out/gen/dccp0/dccp0.ir.json
+SMV:         /root/project/protocol-translation-artifact/out/gen/dccp0/dccp0.smv
+Verify IR:   /root/project/protocol-translation-artifact/out/gen/dccp0/dccp0.verify.ir.json
+Verify SMV:  /root/project/protocol-translation-artifact/out/gen/dccp0/dccp0.verify.smv
+Properties: 3 LTL, 3 CTL (replace)
+IR:          /root/project/protocol-translation-artifact/out/gen/dccp0_state/dccp0.ir.json
+SMV:         /root/project/protocol-translation-artifact/out/gen/dccp0_state/dccp0.smv
+Verify IR:   /root/project/protocol-translation-artifact/out/gen/dccp0_state/dccp0.verify.ir.json
+Verify SMV:  /root/project/protocol-translation-artifact/out/gen/dccp0_state/dccp0.verify.smv
+State-vector 92 byte, depth reached 515, errors: 34
+    92653 states, stored
+   120061 states, matched
+   212714 transitions (= stored+matched)
+        2 atomic steps
+
+State-vector 92 byte, depth reached 517, errors: 34
+    93254 states, stored
+   120082 states, matched
+   213336 transitions (= stored+matched)
+        2 atomic steps
+
+nodes 92655 edges 212715 missing 0 stable_nodes 35182 obs 19738
+nodes 93256 edges 213337 missing 0 stable_nodes 35182 obs 19738
+{
+ "(cf_stable -> cf_inS)": "true",
+ "cf_inR": "true",
+ "((cf_started & !cf_same_data) -> cf_inV)": "true",
+ "((((cf_started & cf_prev_stable) & cf_stable) & !(cf_same_da": "true",
+ "time_sub": 175.16,
+ "EF (cf_stable & cf_hit)": "true",
+ "time_S": 4534.21,
+ "EF (((cf_started & cf_prev_stable) & cf_stable) & cf_hit)": "true",
+ "time_D": 8247.6,
+ "sizes": {
+  "S": 7880,
+  "E": 0,
+  "I": 0,
+  "T": 24,
+  "D": 17816,
+  "V": 10922,
+  "R": 2554
+ }
+}
+theta1 {'verdict': 'false', 'seconds': 3.04, 'states': 53573, 'memMB': 544.304}
+theta2 {'verdict': 'true', 'seconds': 3.38, 'states': 86056, 'memMB': 546.159}
+theta3 {'verdict': 'true', 'seconds': 3.49, 'states': 86052, 'memMB': 546.159}
+theta1 INVARSPEC false 11.72
+theta2 INVARSPEC true 12.38
+theta3 INVARSPEC true 13.07
+theta4 CTLSPEC true 13.57
+theta5 CTLSPEC true 13.71
+theta6 CTLSPEC false 18.08
+theta1 INVARSPEC false 6.71
+theta2 INVARSPEC true 6.1
+theta3 INVARSPEC true 6.92
+theta4 CTLSPEC true 21.27
+theta5 CTLSPEC true 20.17
+theta6 CTLSPEC false 24.78
+loaded 880 nodes 1927 edges 796 observations
+loaded 5278 nodes 14195 edges 2505 observations
+loaded 92655 nodes 212715 edges 17184 observations
+40 states, loop at None
+loaded 92655 nodes 212715 edges 17184 observations
+7 states, loop at None
+loaded 92655 nodes 212715 edges 17184 observations
+all done; see out/
