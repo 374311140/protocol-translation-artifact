@@ -1,0 +1,4 @@
+parse start ...
+warn: dubious use of 'else' combined with channel i/o.
+warn: dubious use of 'else' combined with channel i/o.
+error: syntax error

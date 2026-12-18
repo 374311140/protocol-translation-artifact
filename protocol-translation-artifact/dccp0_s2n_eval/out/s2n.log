@@ -1,0 +1,1037 @@
+parse start ...
+parse finished.
+marking start ...
+your marked spin source has been saved as dccp0_s2n_mark.pml.
+marking finished.
+
+translation start ...
+module main start building ...
+creating module main ...
+translating global variable to module main ...
+translating chan AtoN
+module of chan doesnot exists.
+creating module Ch_1_mtype and her variables ...
+module Ch_1_mtype created.
+add variable AtoN to varlist.
+chan AtoN translated.
+translating chan NtoA
+module of chan has already existed.
+add variable NtoA to varlist.
+chan NtoA translated.
+translating chan BtoN
+module of chan has already existed.
+add variable BtoN to varlist.
+chan BtoN translated.
+translating chan NtoB
+module of chan has already existed.
+add variable NtoB to varlist.
+chan NtoB translated.
+global variables translated.
+module main created.
+module main builded
+
+proctype Network to module Network start building ...
+create module Network ...
+begin translating sequence in proctype Network ...
+translating variable msg ...
+variable msg translated.
+IF/DO translating ...
+looking for variable AtoN in module Network.
+looking for variable AtoN in module Network.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel AtoN translating ...
+looking for variable msg in module Network.
+looking for variable AtoN in module Network.
+looking for variable point in module Ch_1_mtype.
+IF/DO translating ...
+looking for variable NtoB in module Network.
+looking for variable point in module Ch_1_mtype.
+looking for variable NtoB in module Network.
+SEND of channel NtoB translating ...
+looking for variable NtoB in module Network.
+looking for variable point in module Ch_1_mtype.
+looking for variable msg in module Network.
+looking for variable NtoB in module Network.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module Network.
+looking for variable BtoN in module Network.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel BtoN translating ...
+looking for variable msg in module Network.
+looking for variable BtoN in module Network.
+looking for variable point in module Ch_1_mtype.
+IF/DO translating ...
+looking for variable NtoA in module Network.
+looking for variable point in module Ch_1_mtype.
+looking for variable NtoA in module Network.
+SEND of channel NtoA translating ...
+looking for variable NtoA in module Network.
+looking for variable point in module Ch_1_mtype.
+looking for variable msg in module Network.
+looking for variable NtoA in module Network.
+looking for variable point in module Ch_1_mtype.
+sequence translated.
+add variable pc to varpc ...
+building constraint on variable pc ...
+constraint in TRANS finished.
+module Network created.
+create instance p_Network of module Network ...
+instance p_Network of module Network created.
+proctype Network to module Network builded
+
+proctype DCCP_A to module DCCP_A start building ...
+create module DCCP_A ...
+begin translating sequence in proctype DCCP_A ...
+translating variable I_am_active ...
+variable I_am_active translated.
+ASGN of I_am_active translating ...
+looking for variable I_am_active in module DCCP_A.
+IF/DO translating ...
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+SEND of channel AtoN translating ...
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+IF/DO translating ...
+looking for variable NtoA in module DCCP_A.
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoA translating ...
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+SEND of channel AtoN translating ...
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+wrong express --- translateExpress
+ASGN of I_am_active translating ...
+looking for variable I_am_active in module DCCP_A.
+IF/DO translating ...
+looking for variable NtoA in module DCCP_A.
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoA translating ...
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+SEND of channel AtoN translating ...
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable NtoA in module DCCP_A.
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoA translating ...
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable NtoA in module DCCP_A.
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoA translating ...
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+SEND of channel AtoN translating ...
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+wrong express --- translateExpress
+ASGN of I_am_active translating ...
+looking for variable I_am_active in module DCCP_A.
+IF/DO translating ...
+looking for variable NtoA in module DCCP_A.
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoA translating ...
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable NtoA in module DCCP_A.
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoA translating ...
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+wrong express --- translateExpress
+IF/DO translating ...
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+SEND of channel AtoN translating ...
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+SEND of channel AtoN translating ...
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+IF/DO translating ...
+looking for variable NtoA in module DCCP_A.
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoA translating ...
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+SEND of channel AtoN translating ...
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable NtoA in module DCCP_A.
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoA translating ...
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+SEND of channel AtoN translating ...
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+SEND of channel AtoN translating ...
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+wrong express --- translateExpress
+looking for variable NtoA in module DCCP_A.
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoA translating ...
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+SEND of channel AtoN translating ...
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable NtoA in module DCCP_A.
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoA translating ...
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+SEND of channel AtoN translating ...
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable NtoA in module DCCP_A.
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoA translating ...
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+IF/DO translating ...
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+SEND of channel AtoN translating ...
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+SEND of channel AtoN translating ...
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable NtoA in module DCCP_A.
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoA translating ...
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable NtoA in module DCCP_A.
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoA translating ...
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable NtoA in module DCCP_A.
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoA translating ...
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable I_am_active in module DCCP_A.
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+SEND of channel AtoN translating ...
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable NtoA in module DCCP_A.
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoA translating ...
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+SEND of channel AtoN translating ...
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable I_am_active in module DCCP_A.
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+SEND of channel AtoN translating ...
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable NtoA in module DCCP_A.
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoA translating ...
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+SEND of channel AtoN translating ...
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+IF/DO translating ...
+looking for variable NtoA in module DCCP_A.
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoA translating ...
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+SEND of channel AtoN translating ...
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable AtoN in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+looking for variable NtoA in module DCCP_A.
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoA translating ...
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+wrong express --- translateExpress
+IF/DO translating ...
+looking for variable NtoA in module DCCP_A.
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoA translating ...
+looking for variable NtoA in module DCCP_A.
+looking for variable point in module Ch_1_mtype.
+wrong express --- translateExpress
+sequence translated.
+add variable pc to varpc ...
+building constraint on variable pc ...
+constraint in TRANS finished.
+module DCCP_A created.
+create instance p_DCCP_A of module DCCP_A ...
+instance p_DCCP_A of module DCCP_A created.
+proctype DCCP_A to module DCCP_A builded
+
+proctype DCCP_B to module DCCP_B start building ...
+create module DCCP_B ...
+begin translating sequence in proctype DCCP_B ...
+translating variable I_am_active ...
+variable I_am_active translated.
+ASGN of I_am_active translating ...
+looking for variable I_am_active in module DCCP_B.
+IF/DO translating ...
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+SEND of channel BtoN translating ...
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+IF/DO translating ...
+looking for variable NtoB in module DCCP_B.
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoB translating ...
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+SEND of channel BtoN translating ...
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+wrong express --- translateExpress
+ASGN of I_am_active translating ...
+looking for variable I_am_active in module DCCP_B.
+IF/DO translating ...
+looking for variable NtoB in module DCCP_B.
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoB translating ...
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+SEND of channel BtoN translating ...
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable NtoB in module DCCP_B.
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoB translating ...
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable NtoB in module DCCP_B.
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoB translating ...
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+SEND of channel BtoN translating ...
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+wrong express --- translateExpress
+ASGN of I_am_active translating ...
+looking for variable I_am_active in module DCCP_B.
+IF/DO translating ...
+looking for variable NtoB in module DCCP_B.
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoB translating ...
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable NtoB in module DCCP_B.
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoB translating ...
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+wrong express --- translateExpress
+IF/DO translating ...
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+SEND of channel BtoN translating ...
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+SEND of channel BtoN translating ...
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+IF/DO translating ...
+looking for variable NtoB in module DCCP_B.
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoB translating ...
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+SEND of channel BtoN translating ...
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable NtoB in module DCCP_B.
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoB translating ...
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+SEND of channel BtoN translating ...
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+SEND of channel BtoN translating ...
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+wrong express --- translateExpress
+looking for variable NtoB in module DCCP_B.
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoB translating ...
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+SEND of channel BtoN translating ...
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable NtoB in module DCCP_B.
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoB translating ...
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+SEND of channel BtoN translating ...
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable NtoB in module DCCP_B.
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoB translating ...
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+IF/DO translating ...
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+SEND of channel BtoN translating ...
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+SEND of channel BtoN translating ...
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable NtoB in module DCCP_B.
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoB translating ...
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable NtoB in module DCCP_B.
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoB translating ...
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable NtoB in module DCCP_B.
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoB translating ...
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable I_am_active in module DCCP_B.
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+SEND of channel BtoN translating ...
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable NtoB in module DCCP_B.
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoB translating ...
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+SEND of channel BtoN translating ...
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable I_am_active in module DCCP_B.
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+SEND of channel BtoN translating ...
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable NtoB in module DCCP_B.
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoB translating ...
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+SEND of channel BtoN translating ...
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+IF/DO translating ...
+looking for variable NtoB in module DCCP_B.
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoB translating ...
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+SEND of channel BtoN translating ...
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable BtoN in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+looking for variable NtoB in module DCCP_B.
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoB translating ...
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+wrong express --- translateExpress
+IF/DO translating ...
+looking for variable NtoB in module DCCP_B.
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+RECEIVE of channel NtoB translating ...
+looking for variable NtoB in module DCCP_B.
+looking for variable point in module Ch_1_mtype.
+wrong express --- translateExpress
+sequence translated.
+add variable pc to varpc ...
+building constraint on variable pc ...
+constraint in TRANS finished.
+module DCCP_B created.
+create instance p_DCCP_B of module DCCP_B ...
+instance p_DCCP_B of module DCCP_B created.
+proctype DCCP_B to module DCCP_B builded
+
+translation finished.
+
+target NuSMV file writing ...
+module main writting start ...
+ VAR session writting start ...
+variable AtoN declare ...
+variable NtoA declare ...
+variable BtoN declare ...
+variable NtoB declare ...
+variable p_Network declare ...
+variable p_DCCP_A declare ...
+variable p_DCCP_B declare ...
+VAR clause finished.
+TRANS session writting start ...
+TRANS session finished.
+module main wittern finished.
+module Ch_1_mtype writting start ...
+ VAR session writting start ...
+variable ele1 declare ...
+variable point declare ...
+VAR clause finished.
+ASSIGN session writting start ...
+variable ele1[0]'s init...
+variable point's init...
+ASSIGN session finishend.
+TRANS session writting start ...
+TRANS session finished.
+module Ch_1_mtype wittern finished.
+module Network writting start ...
+ VAR session writting start ...
+variable msg declare ...
+variable pc declare ...
+VAR clause finished.
+ASSIGN session writting start ...
+variable msg's init...
+variable pc's init...
+state change of variable sup.AtoN.ele1[0] start ...
+state change of variable sup.AtoN.ele1[0] finished.
+state change of variable msg start ...
+state change of variable msg finished.
+state change of variable sup.AtoN.point start ...
+state change of variable sup.AtoN.point finished.
+state change of variable sup.NtoB.ele1[0] start ...
+state change of variable sup.NtoB.ele1[0] finished.
+state change of variable sup.NtoB.point start ...
+state change of variable sup.NtoB.point finished.
+state change of variable sup.BtoN.ele1[0] start ...
+state change of variable sup.BtoN.ele1[0] finished.
+state change of variable sup.BtoN.point start ...
+state change of variable sup.BtoN.point finished.
+state change of variable sup.NtoA.ele1[0] start ...
+state change of variable sup.NtoA.ele1[0] finished.
+state change of variable sup.NtoA.point start ...
+state change of variable sup.NtoA.point finished.
+ASSIGN session finishend.
+TRANS session writting start ...
+flow M1 -> M2 created.
+flow M1 -> M5 created.
+flow M2 -> M3 created.
+flow M3 -> M4 created.
+flow M4 -> M1 created.
+flow M5 -> M6 created.
+flow M6 -> M7 created.
+flow M7 -> M1 created.
+TRANS session finished.
+module Network wittern finished.
+module DCCP_A writting start ...
+ VAR session writting start ...
+variable I_am_active declare ...
+variable pc declare ...
+VAR clause finished.
+ASSIGN session writting start ...
+variable I_am_active's init...
+variable pc's init...
+state change of variable I_am_active start ...
+state change of variable I_am_active finished.
+state change of variable sup.AtoN.ele1[0] start ...
+state change of variable sup.AtoN.ele1[0] finished.
+state change of variable sup.AtoN.point start ...
+state change of variable sup.AtoN.point finished.
+state change of variable sup.NtoA.ele1[0] start ...
+state change of variable sup.NtoA.ele1[0] finished.
+state change of variable sup.NtoA.point start ...
+state change of variable sup.NtoA.point finished.
+ASSIGN session finishend.
+TRANS session writting start ...
+flow M1 -> M2 created.
+flow M2 -> M3 created.
+flow M2 -> M4 created.
+flow M3 -> M6 created.
+flow M4 -> M5 created.
+flow M5 -> M12 created.
+flow M6 -> M7 created.
+cannot happen -- putExpress
+flow M6 -> M10 created.
+flow M7 -> M8 created.
+flow M8 -> M9 created.
+flow M9 -> M24 created.
+flow M10 -> M11 created.
+flow M11 -> M1 created.
+flow M12 -> M13 created.
+flow M13 -> M14 created.
+flow M13 -> M17 created.
+flow M13 -> M19 created.
+cannot happen -- putExpress
+flow M13 -> M22 created.
+flow M14 -> M15 created.
+flow M15 -> M16 created.
+flow M16 -> M36 created.
+flow M17 -> M18 created.
+flow M18 -> M1 created.
+flow M19 -> M20 created.
+flow M20 -> M21 created.
+flow M21 -> M1 created.
+flow M22 -> M23 created.
+flow M23 -> M1 created.
+flow M24 -> M25 created.
+flow M25 -> M26 created.
+flow M25 -> M28 created.
+cannot happen -- putExpress
+flow M25 -> M30 created.
+flow M25 -> M35 created.
+flow M26 -> M27 created.
+flow M27 -> M54 created.
+flow M28 -> M29 created.
+flow M29 -> M54 created.
+flow M30 -> M31 created.
+flow M31 -> M32 created.
+flow M31 -> M33 created.
+flow M32 -> M34 created.
+flow M33 -> M34 created.
+flow M34 -> M1 created.
+flow M35 -> M25 created.
+flow M36 -> M37 created.
+flow M36 -> M40 created.
+flow M36 -> M43 created.
+cannot happen -- putExpress
+flow M36 -> M44 created.
+flow M36 -> M46 created.
+flow M36 -> M49 created.
+flow M36 -> M52 created.
+flow M37 -> M38 created.
+flow M38 -> M39 created.
+flow M39 -> M54 created.
+flow M40 -> M41 created.
+flow M41 -> M42 created.
+flow M42 -> M54 created.
+flow M43 -> M36 created.
+flow M44 -> M45 created.
+flow M45 -> M1 created.
+flow M46 -> M47 created.
+flow M47 -> M48 created.
+flow M48 -> M81 created.
+flow M49 -> M50 created.
+flow M50 -> M51 created.
+flow M51 -> M1 created.
+flow M52 -> M53 created.
+flow M53 -> M54 created.
+flow M54 -> M55 created.
+flow M54 -> M56 created.
+flow M54 -> M57 created.
+flow M54 -> M58 created.
+flow M54 -> M59 created.
+flow M54 -> M60 created.
+flow M54 -> M63 created.
+flow M54 -> M66 created.
+flow M54 -> M69 created.
+flow M54 -> M72 created.
+flow M55 -> M54 created.
+flow M56 -> M54 created.
+flow M57 -> M54 created.
+flow M58 -> M54 created.
+flow M59 -> M54 created.
+flow M60 -> M61 created.
+flow M61 -> M62 created.
+flow M62 -> M73 created.
+flow M63 -> M64 created.
+flow M64 -> M65 created.
+flow M65 -> M1 created.
+flow M66 -> M67 created.
+flow M67 -> M68 created.
+flow M68 -> M81 created.
+flow M69 -> M70 created.
+flow M70 -> M71 created.
+flow M71 -> M81 created.
+flow M72 -> M1 created.
+flow M73 -> M74 created.
+flow M73 -> M77 created.
+cannot happen -- putExpress
+flow M73 -> M79 created.
+flow M74 -> M75 created.
+flow M75 -> M76 created.
+flow M76 -> M1 created.
+flow M77 -> M78 created.
+flow M78 -> M86 created.
+flow M79 -> M80 created.
+flow M80 -> M1 created.
+flow M81 -> M82 created.
+cannot happen -- putExpress
+flow M81 -> M84 created.
+flow M82 -> M83 created.
+flow M83 -> M86 created.
+flow M84 -> M85 created.
+flow M85 -> M1 created.
+flow M86 -> M87 created.
+flow M87 -> M1 created.
+cannot happen -- putExpress
+cannot happen -- putExpress
+cannot happen -- putExpress
+cannot happen -- putExpress
+cannot happen -- putExpress
+cannot happen -- putExpress
+TRANS session finished.
+module DCCP_A wittern finished.
+module DCCP_B writting start ...
+ VAR session writting start ...
+variable I_am_active declare ...
+variable pc declare ...
+VAR clause finished.
+ASSIGN session writting start ...
+variable I_am_active's init...
+variable pc's init...
+state change of variable I_am_active start ...
+state change of variable I_am_active finished.
+state change of variable sup.BtoN.ele1[0] start ...
+state change of variable sup.BtoN.ele1[0] finished.
+state change of variable sup.BtoN.point start ...
+state change of variable sup.BtoN.point finished.
+state change of variable sup.NtoB.ele1[0] start ...
+state change of variable sup.NtoB.ele1[0] finished.
+state change of variable sup.NtoB.point start ...
+state change of variable sup.NtoB.point finished.
+ASSIGN session finishend.
+TRANS session writting start ...
+flow M1 -> M2 created.
+flow M2 -> M3 created.
+flow M2 -> M4 created.
+flow M3 -> M6 created.
+flow M4 -> M5 created.
+flow M5 -> M12 created.
+flow M6 -> M7 created.
+cannot happen -- putExpress
+flow M6 -> M10 created.
+flow M7 -> M8 created.
+flow M8 -> M9 created.
+flow M9 -> M24 created.
+flow M10 -> M11 created.
+flow M11 -> M1 created.
+flow M12 -> M13 created.
+flow M13 -> M14 created.
+flow M13 -> M17 created.
+flow M13 -> M19 created.
+cannot happen -- putExpress
+flow M13 -> M22 created.
+flow M14 -> M15 created.
+flow M15 -> M16 created.
+flow M16 -> M36 created.
+flow M17 -> M18 created.
+flow M18 -> M1 created.
+flow M19 -> M20 created.
+flow M20 -> M21 created.
+flow M21 -> M1 created.
+flow M22 -> M23 created.
+flow M23 -> M1 created.
+flow M24 -> M25 created.
+flow M25 -> M26 created.
+flow M25 -> M28 created.
+cannot happen -- putExpress
+flow M25 -> M30 created.
+flow M25 -> M35 created.
+flow M26 -> M27 created.
+flow M27 -> M54 created.
+flow M28 -> M29 created.
+flow M29 -> M54 created.
+flow M30 -> M31 created.
+flow M31 -> M32 created.
+flow M31 -> M33 created.
+flow M32 -> M34 created.
+flow M33 -> M34 created.
+flow M34 -> M1 created.
+flow M35 -> M25 created.
+flow M36 -> M37 created.
+flow M36 -> M40 created.
+flow M36 -> M43 created.
+cannot happen -- putExpress
+flow M36 -> M44 created.
+flow M36 -> M46 created.
+flow M36 -> M49 created.
+flow M36 -> M52 created.
+flow M37 -> M38 created.
+flow M38 -> M39 created.
+flow M39 -> M54 created.
+flow M40 -> M41 created.
+flow M41 -> M42 created.
+flow M42 -> M54 created.
+flow M43 -> M36 created.
+flow M44 -> M45 created.
+flow M45 -> M1 created.
+flow M46 -> M47 created.
+flow M47 -> M48 created.
+flow M48 -> M81 created.
+flow M49 -> M50 created.
+flow M50 -> M51 created.
+flow M51 -> M1 created.
+flow M52 -> M53 created.
+flow M53 -> M54 created.
+flow M54 -> M55 created.
+flow M54 -> M56 created.
+flow M54 -> M57 created.
+flow M54 -> M58 created.
+flow M54 -> M59 created.
+flow M54 -> M60 created.
+flow M54 -> M63 created.
+flow M54 -> M66 created.
+flow M54 -> M69 created.
+flow M54 -> M72 created.
+flow M55 -> M54 created.
+flow M56 -> M54 created.
+flow M57 -> M54 created.
+flow M58 -> M54 created.
+flow M59 -> M54 created.
+flow M60 -> M61 created.
+flow M61 -> M62 created.
+flow M62 -> M73 created.
+flow M63 -> M64 created.
+flow M64 -> M65 created.
+flow M65 -> M1 created.
+flow M66 -> M67 created.
+flow M67 -> M68 created.
+flow M68 -> M81 created.
+flow M69 -> M70 created.
+flow M70 -> M71 created.
+flow M71 -> M81 created.
+flow M72 -> M1 created.
+flow M73 -> M74 created.
+flow M73 -> M77 created.
+cannot happen -- putExpress
+flow M73 -> M79 created.
+flow M74 -> M75 created.
+flow M75 -> M76 created.
+flow M76 -> M1 created.
+flow M77 -> M78 created.
+flow M78 -> M86 created.
+flow M79 -> M80 created.
+flow M80 -> M1 created.
+flow M81 -> M82 created.
+cannot happen -- putExpress
+flow M81 -> M84 created.
+flow M82 -> M83 created.
+flow M83 -> M86 created.
+flow M84 -> M85 created.
+flow M85 -> M1 created.
+flow M86 -> M87 created.
+flow M87 -> M1 created.
+cannot happen -- putExpress
+cannot happen -- putExpress
+cannot happen -- putExpress
+cannot happen -- putExpress
+cannot happen -- putExpress
+cannot happen -- putExpress
+TRANS session finished.
+module DCCP_B wittern finished.
+the NuSMV file produced was saved as file dccp0_s2n.smv
+NuSMV file finished.
+
+all succeeded! Using time 0.006652 seconds
